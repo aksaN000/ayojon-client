@@ -81,7 +81,7 @@ If no category fits, the owner can name a new one in the form. The name is match
 Listings, owners, rentals and reviews are sample data, marked as such on each listing. In the sample data, a varied set of listings with the clearest photos is given the most rentals and the newest dates, so the home page shows a good spread. The ranking code itself is unchanged: "Most rented this season" always sorts by real rental counts, and "Just listed" by the date a listing was added, so with real use the sections fill with real data. Every night at 2 am Dhaka time the sample data is rebuilt around the current date, so there are always upcoming rentals, rentals out now and a year of history, and anything the demo accounts changed is reset. At every reset the admin has work waiting:
 
 - Owner Verification: BuildEasy Tools (sample trade licence) and Green Field Agro Hire (sample NID).
-- All Equipment: three pending listings (diesel irrigation water pump, 43 inch LED TV, plate compactor) and one rejected listing (business laptop).
+- All Equipment: three pending listings (motorised treadmill, 43 inch LED TV, plate compactor) and one rejected listing (business laptop).
 - Disputes: a disputed claim on round banquet tables (burnt tablecloths) and an overdue 20 kVA generator.
 
 The demo renter also has a ৳300 damage claim waiting on the deg cooking pots, so the accept and dispute flow can be tried from My Rentals.
