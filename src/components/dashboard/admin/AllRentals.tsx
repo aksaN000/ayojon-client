@@ -2,13 +2,27 @@
 
 import { Search } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 import Pagination from "@/components/Pagination";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { BOOKING_STATUS, PAYMENT_STATUS, plural, rentalDates, rentalLength, taka } from "@/lib/format";
+import { BOOKING_STATUS, paymentBadge, plural, rentalDates, rentalLength, taka } from "@/lib/format";
 import type { Booking, BookingStatus, Paginated } from "@/lib/types";
+import { sendJson } from "@/lib/use-api";
 import { useApiData } from "@/lib/use-api-data";
 import { StatusBadge, TableCard } from "../ui";
 
@@ -22,7 +36,17 @@ export default function AllRentals() {
   const qs = new URLSearchParams({ page: String(page), limit: "15" });
   if (status !== "all") qs.set("status", status);
   if (query) qs.set("search", query);
-  const { data, error } = useApiData<Paginated<Booking>>(`/admin/rentals?${qs}`);
+  const { data, error, reload } = useApiData<Paginated<Booking>>(`/admin/rentals?${qs}`);
+
+  const cancel = async (booking: Booking) => {
+    try {
+      const { message } = await sendJson<{ message: string }>(`/bookings/${booking._id}/cancel`, "POST", {});
+      toast.success(message);
+      reload();
+    } catch (e) {
+      toast.error((e as Error).message);
+    }
+  };
 
   return (
     <div className="space-y-5">
@@ -59,6 +83,7 @@ export default function AllRentals() {
                   <TableHead className="text-right">Amount</TableHead>
                   <TableHead>Payment</TableHead>
                   <TableHead>Booking</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -81,8 +106,34 @@ export default function AllRentals() {
                       <p className="text-xs text-muted-foreground">{rentalLength(b)}</p>
                     </TableCell>
                     <TableCell className="text-right font-medium tabular-nums">{taka(b.price.total)}</TableCell>
-                    <TableCell><StatusBadge tone={PAYMENT_STATUS[b.paymentStatus].tone}>{PAYMENT_STATUS[b.paymentStatus].label}</StatusBadge></TableCell>
+                    <TableCell><StatusBadge tone={paymentBadge(b).tone}>{paymentBadge(b).label}</StatusBadge></TableCell>
                     <TableCell><StatusBadge tone={BOOKING_STATUS[b.status].tone}>{BOOKING_STATUS[b.status].label}</StatusBadge></TableCell>
+                    <TableCell className="text-right">
+                      {b.status === "confirmed" ? (
+                        <AlertDialog>
+                          <AlertDialogTrigger asChild>
+                            <Button size="sm" variant="outline">Cancel</Button>
+                          </AlertDialogTrigger>
+                          <AlertDialogContent>
+                            <AlertDialogHeader>
+                              <AlertDialogTitle>Cancel this rental for both sides?</AlertDialogTitle>
+                              <AlertDialogDescription>
+                                {b.customer.name} gets a full refund of {taka(b.price.total)} and {b.owner.name}&apos;s stock is released. Use this for
+                                disputes or when an owner cannot supply the equipment.
+                              </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                              <AlertDialogCancel>Keep rental</AlertDialogCancel>
+                              <AlertDialogAction variant="destructive" onClick={() => cancel(b)}>
+                                Cancel and refund
+                              </AlertDialogAction>
+                            </AlertDialogFooter>
+                          </AlertDialogContent>
+                        </AlertDialog>
+                      ) : (
+                        <span className="text-xs text-muted-foreground">-</span>
+                      )}
+                    </TableCell>
                   </TableRow>
                 ))}
               </TableBody>

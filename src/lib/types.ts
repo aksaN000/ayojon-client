@@ -79,7 +79,7 @@ export type PriceBreakdown = {
 export type Quote = { available: number; enough: boolean; price: PriceBreakdown; suggestions: { startDate: string; endDate: string }[] };
 export type CalendarDay = { date: string; available: number };
 
-export type BookingStatus = "pending_payment" | "confirmed" | "handed_over" | "returned" | "completed" | "cancelled" | "expired";
+export type BookingStatus = "pending_payment" | "confirmed" | "handed_over" | "completed" | "cancelled" | "expired";
 export type PaymentStatus = "unpaid" | "paid" | "refunded" | "partially_refunded";
 
 export type Person = { id: string; name: string; email: string; image?: string | null };

@@ -41,7 +41,6 @@ export const BOOKING_STATUS: Record<BookingStatus, { label: string; tone: "info"
   pending_payment: { label: "Awaiting payment", tone: "warning" },
   confirmed: { label: "Confirmed", tone: "info" },
   handed_over: { label: "With customer", tone: "info" },
-  returned: { label: "Returned", tone: "success" },
   completed: { label: "Completed", tone: "success" },
   cancelled: { label: "Cancelled", tone: "danger" },
   expired: { label: "Expired", tone: "muted" },
@@ -73,4 +72,9 @@ export function rentalLength(booking: PeriodBooking) {
 export function rentalDates(booking: PeriodBooking, options: { short?: boolean } = {}) {
   const first = formatDay(booking.startDate, options.short ? { year: undefined } : {});
   return booking.startDate.slice(0, 10) === booking.endDate.slice(0, 10) ? formatDay(booking.startDate) : `${first} to ${formatDay(booking.endDate)}`;
+}
+
+export function paymentBadge(booking: { status: BookingStatus; paymentStatus: PaymentStatus }) {
+  if (booking.paymentStatus === "partially_refunded" && booking.status === "cancelled") return { label: "Partly refunded", tone: "warning" as const };
+  return PAYMENT_STATUS[booking.paymentStatus];
 }

@@ -20,7 +20,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { BOOKING_STATUS, formatDay, PAYMENT_STATUS, rentalLength, taka, todayKey } from "@/lib/format";
+import { BOOKING_STATUS, formatDay, paymentBadge, rentalLength, taka, todayKey } from "@/lib/format";
 import { imageSrc } from "@/lib/images";
 import type { Booking, Paginated } from "@/lib/types";
 import { sendJson } from "@/lib/use-api";
@@ -74,7 +74,7 @@ export default function MyRentals() {
           <TableBody>
             {data.items.map((booking) => {
               const status = BOOKING_STATUS[booking.status];
-              const payment = PAYMENT_STATUS[booking.paymentStatus];
+              const payment = paymentBadge(booking);
               const canCancel = booking.status === "confirmed" && booking.startDate.slice(0, 10) > todayKey();
               return (
                 <TableRow key={booking._id}>

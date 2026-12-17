@@ -18,7 +18,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { BOOKING_STATUS, PAYMENT_STATUS, rentalDates, rentalLength, taka } from "@/lib/format";
+import { BOOKING_STATUS, paymentBadge, rentalDates, rentalLength, taka } from "@/lib/format";
 import type { Booking, Paginated } from "@/lib/types";
 import { sendJson } from "@/lib/use-api";
 import { useApiData } from "@/lib/use-api-data";
@@ -62,7 +62,7 @@ export default function OwnerRentals() {
           <TableBody>
             {data.items.map((booking) => {
               const status = BOOKING_STATUS[booking.status];
-              const payment = PAYMENT_STATUS[booking.paymentStatus];
+              const payment = paymentBadge(booking);
               return (
                 <TableRow key={booking._id}>
                   <TableCell>
@@ -106,7 +106,7 @@ export default function OwnerRentals() {
                               <AlertDialogHeader>
                                 <AlertDialogTitle>Cancel this rental?</AlertDialogTitle>
                                 <AlertDialogDescription>
-                                  {booking.customer.name} gets a full refund of {taka(booking.price.total)}. Cancelling confirmed rentals hurts your rating, so only do this if you really cannot supply the equipment.
+                                  {booking.customer.name} gets a full refund of {taka(booking.price.total)}. Only cancel if you really cannot supply the equipment; the renter has already paid.
                                 </AlertDialogDescription>
                               </AlertDialogHeader>
                               <AlertDialogFooter>
