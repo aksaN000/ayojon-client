@@ -15,17 +15,23 @@ import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field
 import { Switch } from "@/components/ui/switch";
 import { dateKey, fromKey } from "@/lib/dates";
 import { formatDay, RENTAL_UNIT, taka, todayKey } from "@/lib/format";
+import { MAX_HOURS } from "@/lib/types";
 import type { EquipmentDetails, Quote } from "@/lib/types";
 import { authedFetch, sendJson } from "@/lib/use-api";
 import { cn } from "@/lib/utils";
 
 const PHONE = /^(?:\+?88)?01[3-9]\d{8}$/;
 
-function makeSchema(total: number) {
+function makeSchema(total: number, hourly: boolean) {
   return z
     .object({
-      startDate: z.string().min(1, "Choose your rental dates"),
-      endDate: z.string().min(1, "Choose your rental dates"),
+      startDate: z.string().min(1, hourly ? "Choose your rental date" : "Choose your rental dates"),
+      endDate: z.string().min(1, hourly ? "Choose your rental date" : "Choose your rental dates"),
+      hours: z
+        .number({ message: "Enter how many hours you need" })
+        .int("Whole hours only")
+        .min(1, "At least 1 hour")
+        .max(MAX_HOURS, `At most ${MAX_HOURS} hours`),
       quantity: z
         .number({ message: "Enter how many you need" })
         .int("Whole numbers only")
@@ -56,7 +62,8 @@ export default function BookingDialog({ item }: { item: EquipmentDetails }) {
   const [quote, setQuote] = useState<Quote | null>(null);
   const [quoting, setQuoting] = useState(false);
   const [redirecting, setRedirecting] = useState(false);
-  const schema = useMemo(() => makeSchema(item.totalQuantity), [item.totalQuantity]);
+  const hourly = item.rentalType === "hourly";
+  const schema = useMemo(() => makeSchema(item.totalQuantity, hourly), [item.totalQuantity, hourly]);
   const hasService = item.serviceOption.kind !== "none";
   const serviceLabel = item.serviceOption.kind === "operator" ? "Operator included" : "Setup crew included";
 
@@ -65,6 +72,7 @@ export default function BookingDialog({ item }: { item: EquipmentDetails }) {
     defaultValues: {
       startDate: "",
       endDate: "",
+      hours: 2,
       quantity: 1,
       contactNumber: "",
       deliveryAddress: "",
@@ -73,17 +81,19 @@ export default function BookingDialog({ item }: { item: EquipmentDetails }) {
       notes: "",
     },
   });
-  const [startDate, endDate, quantity, delivery, withService] = useWatch({
+  const [startDate, endDate, hours, quantity, delivery, withService] = useWatch({
     control: form.control,
-    name: ["startDate", "endDate", "quantity", "delivery", "withService"],
+    name: ["startDate", "endDate", "hours", "quantity", "delivery", "withService"],
   });
 
   useEffect(() => {
     if (!startDate || !endDate || !quantity || quantity < 1) return;
+    if (hourly && (!hours || hours < 1 || hours > MAX_HOURS)) return;
     let active = true;
     const timer = setTimeout(() => {
       setQuoting(true);
       const query = new URLSearchParams({ startDate, endDate, quantity: String(quantity), delivery: String(delivery), withService: String(withService) });
+      if (hourly) query.set("hours", String(hours));
       authedFetch<Quote>(`/equipment/${item._id}/quote?${query}`)
         .then((data) => active && setQuote(data))
         .catch((error) => active && (setQuote(null), toast.error((error as Error).message)))
@@ -93,7 +103,7 @@ export default function BookingDialog({ item }: { item: EquipmentDetails }) {
       active = false;
       clearTimeout(timer);
     };
-  }, [item._id, startDate, endDate, quantity, delivery, withService]);
+  }, [item._id, hourly, startDate, endDate, hours, quantity, delivery, withService]);
 
   const range: DateRange | undefined = startDate ? { from: fromKey(startDate), to: endDate ? fromKey(endDate) : undefined } : undefined;
   const ready = Boolean(startDate && endDate && quote);
@@ -105,7 +115,9 @@ export default function BookingDialog({ item }: { item: EquipmentDetails }) {
     }
     setRedirecting(true);
     try {
-      const { url } = await sendJson<{ url: string }>("/bookings/checkout", "POST", { equipmentId: item._id, ...values });
+      const { hours: chosenHours, ...rest } = values;
+      const body = { equipmentId: item._id, ...rest, ...(hourly ? { hours: chosenHours } : {}) };
+      const { url } = await sendJson<{ url: string }>("/bookings/checkout", "POST", body);
       toast.success("Your items are held for 30 minutes. Taking you to secure payment...");
       window.location.assign(url);
     } catch (error) {
@@ -137,33 +149,51 @@ export default function BookingDialog({ item }: { item: EquipmentDetails }) {
               name="startDate"
               render={({ fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel>Rental start and end date</FieldLabel>
-                  <Calendar
-                    mode="range"
-                    selected={range}
-                    onSelect={(next) => {
-                      form.setValue("startDate", next?.from ? dateKey(next.from) : "", { shouldValidate: true });
-                      form.setValue("endDate", next?.to ? dateKey(next.to) : next?.from ? dateKey(next.from) : "", { shouldValidate: true });
-                    }}
-                    disabled={{ before: fromKey(todayKey()) }}
-                    className="rounded-xl border"
-                  />
+                  <FieldLabel>{hourly ? "Rental date" : "Rental start and end date"}</FieldLabel>
+                  {hourly ? (
+                    <Calendar
+                      mode="single"
+                      selected={startDate ? fromKey(startDate) : undefined}
+                      onSelect={(next) => {
+                        const key = next ? dateKey(next) : "";
+                        form.setValue("startDate", key, { shouldValidate: true });
+                        form.setValue("endDate", key, { shouldValidate: true });
+                      }}
+                      disabled={{ before: fromKey(todayKey()) }}
+                      className="rounded-xl border"
+                    />
+                  ) : (
+                    <Calendar
+                      mode="range"
+                      selected={range}
+                      onSelect={(next) => {
+                        form.setValue("startDate", next?.from ? dateKey(next.from) : "", { shouldValidate: true });
+                        form.setValue("endDate", next?.to ? dateKey(next.to) : next?.from ? dateKey(next.from) : "", { shouldValidate: true });
+                      }}
+                      disabled={{ before: fromKey(todayKey()) }}
+                      className="rounded-xl border"
+                    />
+                  )}
                   <FieldError errors={[fieldState.error]} />
                 </Field>
               )}
             />
             {startDate && (
               <p className="text-sm text-muted-foreground">
-                {formatDay(startDate)} to {formatDay(endDate || startDate)}
+                {hourly ? formatDay(startDate) : `${formatDay(startDate)} to ${formatDay(endDate || startDate)}`}
               </p>
             )}
-            <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-              <Lock className="size-3" /> Days count by the calendar: pick up Saturday, return Sunday is 2 days.
+            <p className="flex max-w-xs items-center gap-1.5 text-xs text-muted-foreground">
+              <Lock className="size-3 shrink-0" />
+              {hourly
+                ? `Charged by the hour, up to ${MAX_HOURS} hours. The item is kept for you all day.`
+                : "Days count by the calendar: pick up Saturday, return Sunday is 2 days."}
             </p>
           </div>
 
           <div>
             <FieldGroup>
+              {hourly && <TextField control={form.control} name="hours" label="Hours needed" type="number" min={1} />}
               <TextField control={form.control} name="quantity" label="Required quantity" type="number" min={1} />
               <TextField control={form.control} name="contactNumber" label="Contact number" placeholder="01712345678" autoComplete="tel" />
               <TextField control={form.control} name="deliveryAddress" label="Delivery address" placeholder="House, road, area, Dhaka" autoComplete="street-address" />
@@ -205,7 +235,9 @@ export default function BookingDialog({ item }: { item: EquipmentDetails }) {
           <div className="md:col-span-2">
             <div className="rounded-2xl border bg-muted/40 p-5">
               {!startDate || !endDate ? (
-                <p className="text-sm text-muted-foreground">Choose your dates to see availability and the full price.</p>
+                <p className="text-sm text-muted-foreground">
+                  {hourly ? "Choose your date to see availability and the full price." : "Choose your dates to see availability and the full price."}
+                </p>
               ) : quoting && !quote ? (
                 <p className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Loader2 className="size-4 animate-spin" /> Checking availability...
