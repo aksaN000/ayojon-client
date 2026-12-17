@@ -1,4 +1,5 @@
-import type { LucideIcon } from "lucide-react";
+import { ArrowUpRight, type LucideIcon } from "lucide-react";
+import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
@@ -26,9 +27,9 @@ export function StatusBadge({ tone, children }: { tone: keyof typeof TONES; chil
   return <Badge className={cn("whitespace-nowrap border-0 font-medium", TONES[tone])}>{children}</Badge>;
 }
 
-export function StatCard({ icon: Icon, label, value, hint }: { icon: LucideIcon; label: string; value: string; hint?: string }) {
-  return (
-    <div className="rounded-2xl border bg-card p-5">
+export function StatCard({ icon: Icon, label, value, hint, href }: { icon: LucideIcon; label: string; value: string; hint?: string; href?: string }) {
+  const body = (
+    <div className={cn("h-full rounded-2xl border bg-card p-5", href && "transition group-hover:border-turmeric/60 group-hover:bg-accent/40")}>
       <div className="flex items-center justify-between">
         <p className="text-sm text-muted-foreground">{label}</p>
         <span className="flex size-9 items-center justify-center rounded-lg bg-secondary text-primary">
@@ -36,8 +37,19 @@ export function StatCard({ icon: Icon, label, value, hint }: { icon: LucideIcon;
         </span>
       </div>
       <p className="mt-3 font-heading text-3xl font-bold">{value}</p>
-      {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
+      {hint && (
+        <p className="mt-1 flex items-center justify-between gap-2 text-xs text-muted-foreground">
+          {hint}
+          {href && <ArrowUpRight className="size-3.5 shrink-0 opacity-0 transition group-hover:opacity-100" />}
+        </p>
+      )}
     </div>
+  );
+  if (!href) return body;
+  return (
+    <Link href={href} className="group block rounded-2xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+      {body}
+    </Link>
   );
 }
 

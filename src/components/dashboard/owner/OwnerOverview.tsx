@@ -41,12 +41,12 @@ export default function OwnerOverview() {
   return (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        <StatCard icon={Package} label="Total listed equipment" value={String(totals.equipment)} hint={`${totals.approved} approved, ${totals.pending} waiting for approval`} />
-        <StatCard icon={CheckCircle2} label="Completed rentals" value={String(totals.completedRentals)} hint={`${totals.activeRentals} active right now`} />
-        <StatCard icon={Wallet} label="Total earnings" value={taka(totals.earnings)} hint="Paid rentals, minus refunds and deposits still held" />
-        <StatCard icon={ShieldCheck} label="Deposits held" value={taka(totals.depositsHeld)} hint="Returned to customers after a good return" />
-        <StatCard icon={CalendarClock} label="Handovers this week" value={String(totals.upcomingHandovers)} hint="Confirmed rentals starting in the next 7 days" />
-        <StatCard icon={Gauge} label="Average utilisation" value={`${totals.averageUtilisation}%`} hint="Share of your stock rented over the last 30 days" />
+        <StatCard icon={Package} label="Total listed equipment" value={String(totals.equipment)} hint={`${totals.approved} approved, ${totals.pending} waiting for approval`} href="/dashboard/owner/equipment" />
+        <StatCard icon={CheckCircle2} label="Completed rentals" value={String(totals.completedRentals)} hint={`${totals.activeRentals} active right now`} href="/dashboard/owner/rentals" />
+        <StatCard icon={Wallet} label="Total earnings" value={taka(totals.earnings)} hint="Paid rentals, minus refunds and deposits still held" href="/dashboard/owner/rentals" />
+        <StatCard icon={ShieldCheck} label="Deposits held" value={taka(totals.depositsHeld)} hint="Returned to customers after a good return" href="/dashboard/owner/rentals" />
+        <StatCard icon={CalendarClock} label="Handovers this week" value={String(totals.upcomingHandovers)} hint="Confirmed rentals starting in the next 7 days" href="/dashboard/owner/rentals" />
+        <StatCard icon={Gauge} label="Average utilisation" value={`${totals.averageUtilisation}%`} hint="Share of your stock rented over the last 30 days" href="/dashboard/owner/equipment" />
       </div>
       <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
         <ChartCard title="Monthly earnings" description={best && best.earnings > 0 ? `Best month: ${new Date(`${best.month}-01`).toLocaleString("en-GB", { month: "long" })} with ${taka(best.earnings)}` : "Payments received each month"}>
