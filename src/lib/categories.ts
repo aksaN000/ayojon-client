@@ -3,22 +3,25 @@ import {
   Camera,
   CookingPot,
   Cpu,
+  Dumbbell,
   HardHat,
   HeartPulse,
+  LandPlot,
   type LucideIcon,
   PartyPopper,
   Speaker,
   Tent,
   Tractor,
   Truck,
+  Wrench,
   Zap,
 } from "lucide-react";
 import type { Category } from "./types";
 
 export const CATEGORY_META: Record<Category, { icon: LucideIcon; blurb: string; photo: string }> = {
   "Event Equipment": { icon: Armchair, blurb: "Chairs, tables, shamiana and stages", photo: "/gear/round-table.jpg" },
-  "Decoration & Party": { icon: PartyPopper, blurb: "Stage sofas, fairy lights, flower vases and photo booths", photo: "/gear/stage-sofa.jpg" },
-  "Catering & Kitchen": { icon: CookingPot, blurb: "Deg pots, chafing dishes, gas burners and cool boxes", photo: "/gear/deg-cooking-pot.jpg" },
+  "Decoration & Party": { icon: PartyPopper, blurb: "Stage sofas, fairy lights, bouncy castles and photo booths", photo: "/gear/stage-sofa.jpg" },
+  "Catering & Kitchen": { icon: CookingPot, blurb: "Deg pots, chafing dishes, BBQ grills and cool boxes", photo: "/gear/deg-cooking-pot.jpg" },
   "Sound & Lighting": { icon: Speaker, blurb: "PA systems, microphones, stage lights and fog machines", photo: "/gear/moving-head-light.jpg" },
   "Power & Generators": { icon: Zap, blurb: "Generators, IPS, coolers and fans for load-shedding", photo: "/gear/generator-20kva.jpg" },
   "Photography Equipment": { icon: Camera, blurb: "Cameras, lenses, drones, gimbals and studio lights", photo: "/gear/mirrorless-camera.jpg" },
@@ -28,4 +31,7 @@ export const CATEGORY_META: Record<Category, { icon: LucideIcon; blurb: string; 
   "Agriculture Equipment": { icon: Tractor, blurb: "Power tillers, threshers, pumps and sprayers", photo: "/gear/power-tiller.jpg" },
   "Medical & Care": { icon: HeartPulse, blurb: "Hospital beds, wheelchairs and oxygen for care at home", photo: "/gear/hospital-bed.jpg" },
   "Camping & Outdoor": { icon: Tent, blurb: "Tents, sleeping bags, stoves and trekking packs", photo: "/gear/camping-tent.jpg" },
+  "Sports & Fitness": { icon: Dumbbell, blurb: "Cricket and football kits, badminton, table tennis and treadmills", photo: "/gear/cricket-kit.jpg" },
+  "Venues & Spaces": { icon: LandPlot, blurb: "Football fields, community halls and rooftops by the day", photo: "/gear/football-field.jpg" },
+  "Tools & DIY": { icon: Wrench, blurb: "Tool kits, pressure washers and ladders for home jobs", photo: "/gear/toolbox-kit.jpg" },
 };
