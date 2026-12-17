@@ -15,7 +15,7 @@ export const CATEGORIES = [
   "Venues & Spaces",
   "Tools & DIY",
 ] as const;
-export type Category = (typeof CATEGORIES)[number];
+export type Category = string;
 
 export const RENTAL_TYPES = ["hourly", "daily", "weekly", "monthly"] as const;
 export const MAX_HOURS = 12;
@@ -117,7 +117,7 @@ export type Review = {
   createdAt: string;
 };
 
-export type CategoryStat = { name: Category; count: number; minPrice: number | null };
+export type CategoryStat = { name: Category; count: number; minPrice: number | null; image: string | null; builtIn: boolean };
 export type TrustedOwner = { _id: string; name: string; image: string | null; verified: boolean; listings: number; rentals: number; rating: number | null; areas: string[] };
 
 export type Profile = {

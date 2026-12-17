@@ -7,6 +7,7 @@ import {
   HardHat,
   HeartPulse,
   LandPlot,
+  Package,
   type LucideIcon,
   PartyPopper,
   Speaker,
@@ -16,9 +17,9 @@ import {
   Wrench,
   Zap,
 } from "lucide-react";
-import type { Category } from "./types";
+import { CATEGORIES } from "./types";
 
-export const CATEGORY_META: Record<Category, { icon: LucideIcon; blurb: string; photo: string }> = {
+export const CATEGORY_META: Record<(typeof CATEGORIES)[number], { icon: LucideIcon; blurb: string; photo: string }> = {
   "Event Equipment": { icon: Armchair, blurb: "Chairs, tables, shamiana and stages", photo: "/gear/round-table.jpg" },
   "Decoration & Party": { icon: PartyPopper, blurb: "Stage sofas, fairy lights, bouncy castles and photo booths", photo: "/gear/stage-sofa.jpg" },
   "Catering & Kitchen": { icon: CookingPot, blurb: "Deg pots, chafing dishes, BBQ grills and cool boxes", photo: "/gear/deg-cooking-pot.jpg" },
@@ -35,3 +36,20 @@ export const CATEGORY_META: Record<Category, { icon: LucideIcon; blurb: string; 
   "Venues & Spaces": { icon: LandPlot, blurb: "Football fields, community halls and rooftops by the day", photo: "/gear/football-field.jpg" },
   "Tools & DIY": { icon: Wrench, blurb: "Tool kits, pressure washers and ladders for home jobs", photo: "/gear/toolbox-kit.jpg" },
 };
+
+const FALLBACK = { icon: Package, blurb: "Listed by owners on Ayojon", photo: null };
+
+export function categoryMeta(name: string): { icon: LucideIcon; blurb: string; photo: string | null } {
+  return (CATEGORY_META as Record<string, { icon: LucideIcon; blurb: string; photo: string }>)[name] ?? FALLBACK;
+}
+
+export function isBuiltInCategory(name: string) {
+  return (CATEGORIES as readonly string[]).some((category) => category.toLowerCase() === name.trim().toLowerCase());
+}
+
+export function matchesCategory(name: string, query: string) {
+  const needle = query.trim().toLowerCase();
+  if (!needle) return true;
+  const text = `${name} ${categoryMeta(name).blurb}`.toLowerCase();
+  return text.split(/[^a-z0-9]+/).some((word) => word.startsWith(needle)) || (needle.includes(" ") && text.includes(needle));
+}

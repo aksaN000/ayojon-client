@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { perUnit, RENTAL_LABEL, taka } from "@/lib/format";
 import type { Equipment } from "@/lib/types";
-import { CATEGORY_META } from "@/lib/categories";
+import { categoryMeta } from "@/lib/categories";
 import { imageSrc } from "@/lib/images";
 import { cn } from "@/lib/utils";
 import { RatingSummary } from "./Rating";
@@ -21,7 +21,7 @@ export function AvailabilityBadge({ available, total, className }: { available: 
 }
 
 export default function EquipmentCard({ item, priority }: { item: Equipment; priority?: boolean }) {
-  const Icon = CATEGORY_META[item.category].icon;
+  const Icon = categoryMeta(item.category).icon;
   return (
     <article className="group flex h-full flex-col rounded-[1.4rem] border bg-card p-2 transition duration-300 hover:-translate-y-1 hover:border-turmeric/60 hover:shadow-[0_24px_50px_-28px_rgb(0_0_0/0.45)]">
       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
