@@ -192,3 +192,13 @@
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
 }
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+}
