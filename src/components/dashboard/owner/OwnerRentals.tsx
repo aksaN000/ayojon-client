@@ -1,7 +1,7 @@
 "use client";
 
 import { ClipboardList } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import Pagination from "@/components/Pagination";
 import {
@@ -22,7 +22,9 @@ import { BOOKING_STATUS, CLAIM_STATUS, paymentBadge, rentalDates, rentalLength, 
 import type { Booking, Paginated } from "@/lib/types";
 import { sendJson } from "@/lib/use-api";
 import { useApiData } from "@/lib/use-api-data";
-import RentalDetails, { CLICKABLE_ROW, openOnRowClick } from "../RentalDetails";
+import { ChevronHead, ClickHint, CLICKABLE_ROW, openOnRowClick, RowChevron } from "../clickable";
+import RentalDetails from "../RentalDetails";
+import ActiveRentals from "../RentalTracker";
 import { EmptyState, StatusBadge, TableCard } from "../ui";
 import ConditionDialog from "./ConditionDialog";
 
@@ -31,6 +33,12 @@ export default function OwnerRentals() {
   const { data, error, reload } = useApiData<Paginated<Booking>>(`/bookings/owner?page=${page}&limit=10`);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = data?.items.find((b) => b._id === selectedId) ?? null;
+  useEffect(() => {
+    const timer = setInterval(() => {
+      if (document.visibilityState === "visible") reload();
+    }, 30_000);
+    return () => clearInterval(timer);
+  }, [reload]);
 
   const cancel = async (booking: Booking) => {
     try {
@@ -48,6 +56,20 @@ export default function OwnerRentals() {
 
   return (
     <div className="space-y-6">
+      {page === 1 && (
+        <ActiveRentals
+          items={data.items}
+          viewer="owner"
+          onOpen={setSelectedId}
+          actions={(booking) => (
+            <>
+              {booking.status === "confirmed" && <ConditionDialog booking={booking} kind="handover" onDone={reload} />}
+              {booking.status === "handed_over" && <ConditionDialog booking={booking} kind="return" onDone={reload} />}
+            </>
+          )}
+        />
+      )}
+      <ClickHint>Click a rental to see its details, live progress and invoice.</ClickHint>
       <TableCard>
         <Table>
           <TableHeader>
@@ -59,6 +81,7 @@ export default function OwnerRentals() {
               <TableHead className="text-right">Booking amount</TableHead>
               <TableHead>Payment</TableHead>
               <TableHead>Booking</TableHead>
+              <ChevronHead />
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -125,6 +148,7 @@ export default function OwnerRentals() {
                       </div>
                     )}
                   </TableCell>
+                  <RowChevron />
                 </TableRow>
               );
             })}

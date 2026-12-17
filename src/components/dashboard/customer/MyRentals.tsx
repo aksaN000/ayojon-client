@@ -3,7 +3,7 @@
 import { ReceiptText } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import Pagination from "@/components/Pagination";
 import {
@@ -25,7 +25,9 @@ import { imageSrc } from "@/lib/images";
 import type { Booking, Paginated } from "@/lib/types";
 import { sendJson } from "@/lib/use-api";
 import { useApiData } from "@/lib/use-api-data";
-import RentalDetails, { CLICKABLE_ROW, openOnRowClick } from "../RentalDetails";
+import { ChevronHead, ClickHint, CLICKABLE_ROW, openOnRowClick, RowChevron } from "../clickable";
+import RentalDetails from "../RentalDetails";
+import ActiveRentals from "../RentalTracker";
 import { EmptyState, StatusBadge, TableCard } from "../ui";
 import ClaimDialog from "./ClaimDialog";
 import RentalCode from "./RentalCode";
@@ -36,6 +38,12 @@ export default function MyRentals() {
   const { data, error, reload } = useApiData<Paginated<Booking>>(`/bookings/mine?page=${page}&limit=10`);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = data?.items.find((b) => b._id === selectedId) ?? null;
+  useEffect(() => {
+    const timer = setInterval(() => {
+      if (document.visibilityState === "visible") reload();
+    }, 30_000);
+    return () => clearInterval(timer);
+  }, [reload]);
 
   const cancel = async (booking: Booking) => {
     try {
@@ -61,6 +69,20 @@ export default function MyRentals() {
 
   return (
     <div className="space-y-6">
+      {page === 1 && (
+        <ActiveRentals
+          items={data.items}
+          viewer="customer"
+          onOpen={setSelectedId}
+          actions={(booking) => (
+            <>
+              {(booking.status === "confirmed" || booking.status === "handed_over") && <RentalCode booking={booking} />}
+              {booking.claim && <ClaimDialog booking={booking} onDone={reload} />}
+            </>
+          )}
+        />
+      )}
+      <ClickHint>Click a rental to see its details, live progress and invoice.</ClickHint>
       <TableCard>
         <Table>
           <TableHeader>
@@ -72,6 +94,7 @@ export default function MyRentals() {
               <TableHead className="text-right">Total amount</TableHead>
               <TableHead>Payment</TableHead>
               <TableHead>Booking</TableHead>
+              <ChevronHead />
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -142,6 +165,7 @@ export default function MyRentals() {
                       )}
                     </div>
                   </TableCell>
+                  <RowChevron />
                 </TableRow>
               );
             })}

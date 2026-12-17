@@ -10,21 +10,11 @@ import { imageSrc } from "@/lib/images";
 import type { Booking } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import ClaimDetails, { PhotoRow } from "./ClaimDetails";
+import { LiveTracker } from "./RentalTracker";
 import { StatusBadge } from "./ui";
 
 type Viewer = "customer" | "owner" | "admin";
 
-const INTERACTIVE = "a, button, input, textarea, select, label, [role=combobox], [role=checkbox], [role=switch]";
-
-export function openOnRowClick(open: () => void) {
-  return (e: React.MouseEvent<HTMLElement>) => {
-    const target = e.target as HTMLElement;
-    if (!e.currentTarget.contains(target) || target.closest(INTERACTIVE)) return;
-    open();
-  };
-}
-
-export const CLICKABLE_ROW = "cursor-pointer";
 
 function Section({ title, children, className }: { title: string; children: React.ReactNode; className?: string }) {
   return (
@@ -109,6 +99,10 @@ function Details({ booking, viewer }: { booking: Booking; viewer: Viewer }) {
       </SheetHeader>
 
       <div className="space-y-7 px-6 pb-8 pt-4 text-sm">
+        <Section title="Live status">
+          <LiveTracker booking={booking} viewer={viewer} />
+        </Section>
+
         <Section title="When and where">
           <div className="space-y-2.5 rounded-xl border p-4">
             <p className="flex items-start gap-2.5">
@@ -156,7 +150,7 @@ function Details({ booking, viewer }: { booking: Booking; viewer: Viewer }) {
           </Button>
         </Section>
 
-        <Section title="Progress">
+        <Section title="History">
           <ol className="relative space-y-4 border-l border-dashed pl-5">
             {timeline(booking).map((step) => (
               <li key={step.label} className="relative">
