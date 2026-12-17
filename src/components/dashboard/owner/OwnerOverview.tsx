@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { taka } from "@/lib/format";
 import { useApiData } from "@/lib/use-api-data";
-import { ChartCard, HorizontalBars, MoneyAreaChart } from "../charts/charts";
+import { ChartCard, MoneyAreaChart } from "../charts/charts";
 import { StatCard } from "../ui";
 
 type OwnerAnalytics = {
@@ -59,10 +59,29 @@ export default function OwnerOverview() {
               <Button asChild size="sm" variant="link"><Link href="/dashboard/owner/equipment/new">Add equipment</Link></Button>
             </div>
           ) : (
-            <HorizontalBars data={data.utilisation} dataKey="utilisation" nameKey="name" label="Utilisation" suffix="%" />
+            <UtilisationList items={data.utilisation} />
           )}
         </ChartCard>
       </div>
     </div>
+  );
+}
+
+function UtilisationList({ items }: { items: { name: string; utilisation: number }[] }) {
+  const top = Math.max(1, ...items.map((i) => i.utilisation));
+  return (
+    <ul className="space-y-4 pt-1">
+      {items.map((item) => (
+        <li key={item.name}>
+          <div className="flex items-baseline justify-between gap-4 text-sm">
+            <span className="truncate">{item.name}</span>
+            <span className="shrink-0 font-medium tabular-nums">{item.utilisation}%</span>
+          </div>
+          <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-muted">
+            <div className="h-full rounded-full bg-turmeric" style={{ width: `${item.utilisation ? Math.max(3, (item.utilisation / top) * 100) : 0}%` }} />
+          </div>
+        </li>
+      ))}
+    </ul>
   );
 }
