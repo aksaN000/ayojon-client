@@ -3,15 +3,16 @@
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState, useTransition } from "react";
+import CategorySearch from "@/components/CategorySearch";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Switch } from "@/components/ui/switch";
-import { CATEGORY_META } from "@/lib/categories";
+import { categoryMeta, matchesCategory } from "@/lib/categories";
 import { DISTRICTS } from "@/lib/districts";
 import { RENTAL_LABEL } from "@/lib/format";
-import { CATEGORIES, RENTAL_TYPES } from "@/lib/types";
+import { RENTAL_TYPES } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const ALL = "all";
@@ -55,7 +56,11 @@ function FilterFields({ counts }: { counts: Partial<Record<string, number>> }) {
   const [minPrice, setMinPrice] = useState(params.get("minPrice") ?? "");
   const [maxPrice, setMaxPrice] = useState(params.get("maxPrice") ?? "");
 
-  const category = CATEGORIES.find((c) => c === params.get("category"));
+  const category = params.get("category") ?? undefined;
+  const [categoryQuery, setCategoryQuery] = useState("");
+  const needle = categoryQuery.trim().toLowerCase();
+  const names = Object.keys(counts);
+  const visibleNames = names.filter((name) => name === category || matchesCategory(name, needle));
   const rentalType = RENTAL_TYPES.find((t) => t === params.get("rentalType"));
   const district = DISTRICTS.find((d) => d === params.get("district"));
   const available = params.get("availability") === "available";
@@ -64,10 +69,12 @@ function FilterFields({ counts }: { counts: Partial<Record<string, number>> }) {
   return (
     <div className={cn("transition-opacity", pending && "opacity-60")}>
       <Group title="Category">
-        <div className="space-y-0.5">
-          {[null, ...CATEGORIES].map((option) => {
+        {names.length > 8 && <CategorySearch value={categoryQuery} onChange={setCategoryQuery} className="mb-2" />}
+        <div className="scrollbar-thin max-h-80 space-y-0.5 overflow-y-auto pr-1">
+          {visibleNames.length === 0 && <p className="px-2.5 py-2 text-sm text-muted-foreground">No category matches.</p>}
+          {[null, ...visibleNames].filter((option) => option !== null || !needle).map((option) => {
             const selected = (option ?? undefined) === category;
-            const Icon = option ? CATEGORY_META[option].icon : SlidersHorizontal;
+            const Icon = option ? categoryMeta(option).icon : SlidersHorizontal;
             return (
               <button
                 key={option ?? ALL}
