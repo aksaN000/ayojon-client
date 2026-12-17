@@ -5,13 +5,14 @@ import {
   ChartColumn,
   ClipboardList,
   Heart,
-  type LucideIcon,
-  PackagePlus,
   Package,
+  PackagePlus,
   ReceiptText,
+  Scale,
   ShieldCheck,
   UserRound,
   Users,
+  type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -62,6 +63,7 @@ const NAV: Record<Role, { title: string; items: NavItem[] }> = {
       { href: "/dashboard/admin/equipment", label: "All Equipment", icon: Package },
       { href: "/dashboard/admin/rentals", label: "All Rentals", icon: ReceiptText },
       { href: "/dashboard/admin/verifications", label: "Owner Verification", icon: ShieldCheck },
+      { href: "/dashboard/admin/disputes", label: "Disputes", icon: Scale },
       { href: "/dashboard/profile", label: "My Profile", icon: UserRound },
     ],
   },
