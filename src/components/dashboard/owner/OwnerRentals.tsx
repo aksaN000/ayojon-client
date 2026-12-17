@@ -18,7 +18,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { BOOKING_STATUS, paymentBadge, rentalDates, rentalLength, taka } from "@/lib/format";
+import { BOOKING_STATUS, CLAIM_STATUS, paymentBadge, rentalDates, rentalLength, taka } from "@/lib/format";
 import type { Booking, Paginated } from "@/lib/types";
 import { sendJson } from "@/lib/use-api";
 import { useApiData } from "@/lib/use-api-data";
@@ -89,8 +89,11 @@ export default function OwnerRentals() {
                   <TableCell><StatusBadge tone={payment.tone}>{payment.label}</StatusBadge></TableCell>
                   <TableCell>
                     <StatusBadge tone={status.tone}>{status.label}</StatusBadge>
-                    {booking.returned && booking.returned.damageClaim > 0 && (
-                      <p className="mt-1 text-xs text-muted-foreground">Kept {taka(booking.returned.damageClaim)}</p>
+                    {booking.overdue && <p className="mt-1 text-xs font-medium text-destructive">Overdue: record the return or wait for an admin</p>}
+                    {booking.claim && (
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {CLAIM_STATUS[booking.claim.status].label}: {taka(booking.claim.decision ? booking.claim.decision.keep : booking.claim.amount)}
+                      </p>
                     )}
                   </TableCell>
                   <TableCell className="text-right">

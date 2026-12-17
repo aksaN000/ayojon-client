@@ -110,7 +110,10 @@ export default function ConditionDialog({ booking, kind, onDone }: { booking: Bo
                 </div>
               </div>
               <p className="text-sm text-muted-foreground">
-                {taka(Math.max(0, deposit - claim))} will be refunded to the customer&apos;s card{claim > 0 ? ` and ${taka(claim)} kept for damage` : ""}.
+                {taka(Math.max(0, deposit - claim))} will be refunded to the renter&apos;s card now.
+                {claim > 0
+                  ? ` The ${taka(claim)} claim is held: the renter sees your photos and reason and has 48 hours to accept or dispute it. With no reply it is yours; if disputed, an admin decides.`
+                  : ""}
               </p>
             </div>
           )}
