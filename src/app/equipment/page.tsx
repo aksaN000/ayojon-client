@@ -12,7 +12,7 @@ import type { CategoryStat, Equipment, Paginated } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "All equipment",
-  description: "Browse approved event gear, generators, cameras, tools and more for rent across Bangladesh.",
+  description: "Browse approved equipment for rent across Bangladesh: event gear, generators, cameras, tools, vehicles, medical care and more.",
 };
 
 type Params = Record<string, string | undefined>;
@@ -47,7 +47,7 @@ async function Results({ params }: { params: Params }) {
         <span className="font-semibold text-foreground">{from + data.items.length - 1}</span> of{" "}
         <span className="font-semibold text-foreground">{data.total}</span> listings
       </p>
-      <EquipmentGrid items={data.items} className="sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3" />
+      <EquipmentGrid items={data.items} />
       <Pagination page={data.page} pages={data.pages} hrefFor={(page) => `/equipment?${queryFor(params, page).toString()}`} />
     </div>
   );
@@ -65,15 +65,15 @@ export default async function EquipmentPage({ searchParams }: PageProps<"/equipm
         highlight="rent"
         description="Every listing is approved by our team and shows how many units are free to rent today."
       />
-      <div className="mx-auto grid max-w-7xl gap-6 px-4 pt-10 sm:px-6 lg:grid-cols-[17.5rem_1fr]">
-        <Suspense fallback={<Skeleton className="hidden h-[36rem] rounded-[1.4rem] lg:block" />}>
+      <div className="mx-auto grid max-w-7xl gap-6 px-4 pt-10 sm:px-6 xl:grid-cols-[17.5rem_1fr]">
+        <Suspense key={`side-${JSON.stringify(params)}`} fallback={<Skeleton className="hidden h-[36rem] rounded-[1.4rem] xl:block" />}>
           <FilterSidebar counts={counts} />
         </Suspense>
         <div className="min-w-0 space-y-6">
-          <Suspense fallback={<Skeleton className="h-11 w-full rounded-xl" />}>
+          <Suspense key={`bar-${JSON.stringify(params)}`} fallback={<Skeleton className="h-11 w-full rounded-xl" />}>
             <SearchToolbar counts={counts} />
           </Suspense>
-          <Suspense key={JSON.stringify(params)} fallback={<CardGridSkeleton count={9} className="lg:grid-cols-2 xl:grid-cols-3" />}>
+          <Suspense key={JSON.stringify(params)} fallback={<CardGridSkeleton count={9} />}>
             <Results params={params} />
           </Suspense>
         </div>

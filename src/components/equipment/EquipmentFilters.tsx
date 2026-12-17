@@ -176,7 +176,7 @@ function FilterFields({ counts }: { counts: Partial<Record<string, number>> }) {
 
 export function FilterSidebar({ counts }: { counts: Partial<Record<string, number>> }) {
   return (
-    <aside className="hidden lg:block">
+    <aside className="hidden xl:block">
       <div className="scrollbar-thin sticky top-20 max-h-[calc(100svh-6rem)] overflow-y-auto rounded-[1.4rem] border bg-card p-5">
         <FilterFields counts={counts} />
       </div>
@@ -214,7 +214,7 @@ export function SearchToolbar({ counts }: { counts: Partial<Record<string, numbe
       <div className="flex gap-2">
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="outline" className="h-11 flex-1 rounded-xl lg:hidden">
+            <Button variant="outline" className="h-11 flex-1 rounded-xl xl:hidden">
               <SlidersHorizontal /> Filters
               {activeCount > 0 && <span className="rounded-full bg-turmeric px-1.5 text-xs text-turmeric-foreground">{activeCount}</span>}
             </Button>
