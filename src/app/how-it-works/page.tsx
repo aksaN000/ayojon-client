@@ -1,4 +1,4 @@
-import { BadgeCheck, Ban, CalendarCheck2, Camera, CreditCard, KeyRound, PackageCheck, ReceiptText, Undo2 } from "lucide-react";
+import { BadgeCheck, Ban, CalendarCheck2, Camera, CreditCard, EyeOff, KeyRound, LockKeyhole, PackageCheck, ReceiptText, ShieldCheck, Undo2 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
@@ -50,6 +50,29 @@ function Steps({ title, items, id }: { title: string; items: typeof CUSTOMER; id
   );
 }
 
+const SAFETY = [
+  {
+    icon: EyeOff,
+    title: "Codes only the renter sees",
+    text: "Each rental gets a random 6-digit pickup code and return code. Only the renter can see them; they are never shown to owners or admins, except on sample bookings in this demo.",
+  },
+  {
+    icon: LockKeyhole,
+    title: "Guessing is locked out",
+    text: "Codes are checked on our server. After 5 wrong tries the rental is locked for 15 minutes, so a code cannot be guessed.",
+  },
+  {
+    icon: Camera,
+    title: "Timestamped photos",
+    text: "Owners add condition photos at handover and return. Any damage claim needs a written reason and can never exceed the deposit.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Payments through Stripe",
+    text: "Card details never touch Ayojon. Refunds go back to the same card, and each refund can only happen once.",
+  },
+];
+
 const POLICIES = [
   { name: "Flexible", text: "Full refund up to 24 hours before the rental starts, 50% of the rental after that." },
   { name: "Moderate", text: "Full refund up to 5 days before, 50% of the rental up to 24 hours before, no rental refund after that." },
@@ -70,6 +93,22 @@ export default function HowItWorksPage() {
           <Steps title="For renters" items={CUSTOMER} />
           <Steps title="For owners" items={OWNER} id="owners" />
         </div>
+
+        <section className="mt-16">
+          <h2 className="text-2xl font-bold">Keeping both sides safe</h2>
+          <p className="mt-2 text-muted-foreground">How the codes, photos and payments protect renters and owners.</p>
+          <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {SAFETY.map(({ icon: Icon, title, text }) => (
+              <div key={title} className="rounded-[1.4rem] border bg-card p-6">
+                <span className="flex size-10 items-center justify-center rounded-xl bg-turmeric/20">
+                  <Icon className="size-5" />
+                </span>
+                <h3 className="mt-4 font-semibold">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
         <section className="mt-16">
           <h2 className="text-2xl font-bold">Cancellation policies</h2>
