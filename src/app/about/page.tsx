@@ -33,7 +33,7 @@ export default function AboutPage() {
             <h2 className="text-3xl font-bold leading-tight">Renting is everywhere. Trust is not.</h2>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
               A wedding in Dhaka can need three hundred chairs, a shamiana, sound, lights and a generator. A builder needs a mixer for one roof
-              casting, a photographer a drone for one shoot, a farmer a power tiller for one season. Nobody should buy these for a few days of use.
+              casting, a photographer a drone for one shoot, a farmer a tractor for one season. Nobody should buy these for a few days of use.
             </p>
             <p className="mt-4 leading-relaxed text-muted-foreground">
               Yet renting still runs on phone calls, cash advances and arguments over deposits. Ayojon puts it in one place: real stock for your
@@ -49,7 +49,7 @@ export default function AboutPage() {
         <div className="mt-16 grid gap-4 md:grid-cols-3">
           {VALUES.map(({ icon: Icon, title, text }, i) => (
             <Reveal key={title} delay={i * 0.08} className="h-full rounded-[1.4rem] border bg-card p-6">
-              <span className="flex size-11 items-center justify-center rounded-xl bg-turmeric/20">
+              <span className="flex size-11 items-center justify-center rounded-xl bg-turmeric/20 dark:text-turmeric">
                 <Icon className="size-5" />
               </span>
               <h2 className="mt-5 text-lg font-semibold">{title}</h2>

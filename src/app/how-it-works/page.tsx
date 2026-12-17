@@ -1,9 +1,7 @@
 import { BadgeCheck, Ban, CalendarCheck2, Camera, CreditCard, EyeOff, KeyRound, LockKeyhole, PackageCheck, ReceiptText, ShieldCheck, Undo2 } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
 import PageHeader from "@/components/PageHeader";
-import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: "How it works",
@@ -34,7 +32,7 @@ function Steps({ title, items, id }: { title: string; items: typeof CUSTOMER; id
           <Reveal key={stepTitle} delay={i * 0.06}>
             <li className={i < items.length - 1 ? "relative flex gap-5 pb-8" : "relative flex gap-5"}>
               {i < items.length - 1 && <span aria-hidden="true" className="absolute bottom-0 left-5 top-12 border-l-2 border-dashed border-turmeric/60" />}
-              <span className="relative flex size-10 shrink-0 items-center justify-center rounded-xl bg-foreground text-background">
+              <span className="relative flex size-10 shrink-0 items-center justify-center rounded-xl bg-foreground text-background dark:border dark:border-turmeric/40 dark:bg-background dark:text-turmeric">
                 <Icon className="size-5" />
               </span>
               <div>
@@ -100,7 +98,7 @@ export default function HowItWorksPage() {
           <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {SAFETY.map(({ icon: Icon, title, text }) => (
               <div key={title} className="rounded-[1.4rem] border bg-card p-6">
-                <span className="flex size-10 items-center justify-center rounded-xl bg-turmeric/20">
+                <span className="flex size-10 items-center justify-center rounded-xl bg-turmeric/20 dark:text-turmeric">
                   <Icon className="size-5" />
                 </span>
                 <h3 className="mt-4 font-semibold">{title}</h3>
@@ -124,14 +122,6 @@ export default function HowItWorksPage() {
           <p className="mt-4 text-sm text-muted-foreground">Delivery, setup and the deposit are always refunded when you cancel. If an owner cancels, you get everything back.</p>
         </section>
 
-        <div className="mt-12 flex flex-col gap-3 sm:flex-row">
-          <Button asChild size="lg" className="rounded-xl">
-            <Link href="/equipment">Browse rentals</Link>
-          </Button>
-          <Button asChild size="lg" variant="outline" className="rounded-xl">
-            <Link href="/register?type=owner">Rent out your equipment</Link>
-          </Button>
-        </div>
       </div>
     </>
   );

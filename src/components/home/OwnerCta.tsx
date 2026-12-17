@@ -28,7 +28,7 @@ export default function OwnerCta() {
           <ul className="mt-6 space-y-3">
             {PERKS.map(({ icon: Icon, text }) => (
               <li key={text} className="flex items-center gap-3">
-                <span className="flex size-8 items-center justify-center rounded-lg bg-turmeric/20 text-foreground">
+                <span className="flex size-8 items-center justify-center rounded-lg bg-turmeric/20 text-foreground dark:text-turmeric">
                   <Icon className="size-4" />
                 </span>
                 {text}
