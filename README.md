@@ -36,6 +36,7 @@ Anyone who signs up with "I want to rent", and everyone who signs in with Google
 5. When the items arrive, give the owner the **pickup code** shown in My Rentals; when you hand them back, give the **return code**. The owner cannot record either step without your code.
 6. If the owner claims part of the deposit for damage, the rest is refunded at once and the claimed amount is held. My Rentals shows **Review claim** with the owner's reason and the handover (before) and return (after) photos side by side. Accept it, or dispute it with your explanation and photos within 48 hours; with no reply the claim stands. Disputes go to an admin.
 7. Cancel from My Rentals any time before the start date; the refund follows the listing's cancellation policy. After the rental ends, leave one review.
+8. Click any rental to see its details: price breakdown, progress, condition photos and claim. From there, or from the payment success page, open the **invoice** and print it or save it as a PDF.
 
 ### Owner
 
@@ -53,7 +54,7 @@ Admins are created only by another admin; nobody can sign up as one.
 
 - **All Equipment:** approve or reject pending listings, edit or delete any listing.
 - **Owner Verification:** review uploaded documents and verify or reject owners.
-- **All Users:** search users, change roles between renter, owner and admin, and disable or enable accounts. Admins cannot change or disable their own account.
+- **All Users:** search users, change roles between renter, owner and admin, and disable or enable accounts. Admins cannot change or disable their own account. Click a user to see their contact details, listings, rentals, spending and earnings.
 - **All Rentals:** every booking with payment and rental status. A confirmed rental can be cancelled with a full refund to settle a dispute or an owner no-show.
 - **Disputes:** disputed damage claims, each with the before and after photos, both explanations and the owner's claim record (completed rentals, claims made, claims overturned). The admin upholds the claim, refunds the renter, or splits it, with a note shown to both sides; any refund goes back to the card through Stripe. Overdue returns are settled here too: refund the deposit, or release some or all of it to the owner.
 - **Overview:** platform analytics: users, equipment, bookings, pending approvals, completed rentals, revenue, monthly bookings and revenue, and bookings by category.
@@ -99,6 +100,8 @@ The demo renter also has a ৳300 damage claim waiting on the deg cooking pots, 
 - **Verified owners.** Owners upload an NID or trade licence; admins approve it from a queue and every listing gets a verified badge.
 - **Three roles with their own dashboards.** Customers manage rentals, favorites and reviews. Owners add equipment, hand over and take back rentals, and see earnings and utilisation charts. Admins manage users and roles, approve or reject listings, monitor all rentals and see platform analytics.
 - **Cancellation policies.** Flexible, moderate or strict, with the refund calculated automatically.
+- **Invoices.** Every paid rental has an invoice with its own number, the line items, the deposit, the Stripe payment reference, any refunds and the net amount paid. The renter, the owner and admins can open it, and it prints cleanly to one A4 page or saves as a PDF from the browser.
+- **Clickable dashboards.** Rental rows open a details panel, user rows open the account with its history, listing rows open the listing, and overview cards link to the page behind each number.
 - **Reviews only from completed rentals**, so every review comes from a real booking. Each listing shows a rating summary with a star breakdown and the latest three reviews (a swipeable row on phones), with a "Show all" window that filters by stars, so long review lists never push the rest of the page down.
 - **Search, filters, sorting and pagination** on All Equipment, all done on the server: search by name or location, filter by category, district, rental type, price range and availability. Long category lists on the home page and in the filters can be searched and scrolled.
 - **Responsive from phones to very wide screens.** Content widens in steps (1280, 1408 and 1664 px) on large monitors, while the hero, page headers and footer span the full width; dashboards always use the full width.
@@ -107,7 +110,7 @@ The demo renter also has a ৳300 damage claim waiting on the deg cooking pots, 
 ## Pages
 
 - Public: Home, All Equipment, How it works, About, Photo credits, Login, Register
-- Private: Equipment details with booking, payment success
+- Private: Equipment details with booking, payment success, invoice
 - Customer dashboard: My Rentals, Favorites, Profile
 - Owner dashboard: Overview, Add Equipment, My Equipment, My Equipment Rental, My Profile
 - Admin dashboard: Overview, All Users, All Equipment, All Rentals, Owner Verification, Disputes, My Profile
