@@ -16,7 +16,9 @@ import type { Paginated, Role } from "@/lib/types";
 import { sendJson } from "@/lib/use-api";
 import { useApiData } from "@/lib/use-api-data";
 import { initials } from "@/lib/utils";
+import { CLICKABLE_ROW, openOnRowClick } from "../RentalDetails";
 import { StatusBadge, TableCard } from "../ui";
+import UserDetails from "./UserDetails";
 
 type AdminUser = {
   _id: string;
@@ -45,6 +47,7 @@ export default function AllUsers() {
   if (query) params.set("search", query);
   if (role !== "all") params.set("role", role);
   const { data, error, reload } = useApiData<Paginated<AdminUser>>(`/admin/users?${params}`);
+  const [openId, setOpenId] = useState<string | null>(null);
 
   const act = async (path: string, body: unknown) => {
     try {
@@ -103,14 +106,17 @@ export default function AllUsers() {
                 {data.items.map((user) => {
                   const self = session?.user.id === user._id;
                   return (
-                    <TableRow key={user._id} className={user.disabled ? "opacity-60" : undefined}>
+                    <TableRow key={user._id} className={user.disabled ? `${CLICKABLE_ROW} opacity-60` : CLICKABLE_ROW} onClick={openOnRowClick(() => setOpenId(user._id))}>
                       <TableCell>
                         <div className="flex items-center gap-3">
                           <Avatar className="size-9">
                             {user.image && <AvatarImage src={user.image} alt="" />}
                             <AvatarFallback className="bg-secondary text-xs font-semibold">{initials(user.name)}</AvatarFallback>
                           </Avatar>
-                          <span className="font-medium">{user.name}{self && <span className="ml-1 text-xs text-muted-foreground">(you)</span>}</span>
+                          <button type="button" onClick={() => setOpenId(user._id)} className="text-left font-medium hover:underline">
+                            {user.name}
+                            {self && <span className="ml-1 text-xs text-muted-foreground">(you)</span>}
+                          </button>
                         </div>
                       </TableCell>
                       <TableCell className="text-muted-foreground">{user.email}</TableCell>
@@ -143,6 +149,7 @@ export default function AllUsers() {
             </Table>
           </TableCard>
           <Pagination page={data.page} pages={data.pages} onChange={setPage} />
+          <UserDetails userId={openId} onOpenChange={(open) => !open && setOpenId(null)} />
         </>
       )}
     </div>
