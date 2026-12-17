@@ -1,0 +1,133 @@
+"use client";
+
+import { ClipboardList } from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
+import Pagination from "@/components/Pagination";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { BOOKING_STATUS, formatDay, PAYMENT_STATUS, taka } from "@/lib/format";
+import type { Booking, Paginated } from "@/lib/types";
+import { sendJson } from "@/lib/use-api";
+import { useApiData } from "@/lib/use-api-data";
+import { EmptyState, StatusBadge, TableCard } from "../ui";
+import ConditionDialog from "./ConditionDialog";
+
+export default function OwnerRentals() {
+  const [page, setPage] = useState(1);
+  const { data, error, reload } = useApiData<Paginated<Booking>>(`/bookings/owner?page=${page}&limit=10`);
+
+  const cancel = async (booking: Booking) => {
+    try {
+      const { message } = await sendJson<{ message: string }>(`/bookings/${booking._id}/cancel`, "POST");
+      toast.success(message);
+      reload();
+    } catch (e) {
+      toast.error((e as Error).message);
+    }
+  };
+
+  if (error) return <p className="rounded-2xl border border-dashed p-8 text-center text-muted-foreground">{error}</p>;
+  if (!data) return <Skeleton className="h-96 w-full rounded-2xl" />;
+  if (data.items.length === 0) return <EmptyState icon={ClipboardList} title="No rentals yet" text="Bookings for your equipment appear here once customers pay." />;
+
+  return (
+    <div className="space-y-6">
+      <TableCard>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Customer</TableHead>
+              <TableHead>Equipment</TableHead>
+              <TableHead>Rental duration</TableHead>
+              <TableHead className="text-right">Quantity</TableHead>
+              <TableHead className="text-right">Booking amount</TableHead>
+              <TableHead>Payment</TableHead>
+              <TableHead>Booking</TableHead>
+              <TableHead className="text-right">Actions</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {data.items.map((booking) => {
+              const status = BOOKING_STATUS[booking.status];
+              const payment = PAYMENT_STATUS[booking.paymentStatus];
+              return (
+                <TableRow key={booking._id}>
+                  <TableCell>
+                    <p className="font-medium">{booking.customer.name}</p>
+                    <p className="text-xs text-muted-foreground">{booking.contactNumber}</p>
+                    <p className="max-w-48 truncate text-xs text-muted-foreground" title={booking.deliveryAddress}>
+                      {booking.delivery ? "Deliver to " : "Pickup, "}
+                      {booking.deliveryAddress}
+                    </p>
+                  </TableCell>
+                  <TableCell>
+                    <p className="line-clamp-1 font-medium">{booking.equipment.name}</p>
+                    <p className="text-xs text-muted-foreground">{booking.equipment.category}{booking.withService ? " · with service" : ""}</p>
+                  </TableCell>
+                  <TableCell className="whitespace-nowrap">
+                    {formatDay(booking.startDate, { year: undefined })} to {formatDay(booking.endDate)}
+                    <p className="text-xs text-muted-foreground">{booking.price.days} {booking.price.days === 1 ? "day" : "days"}</p>
+                  </TableCell>
+                  <TableCell className="text-right tabular-nums">{booking.quantity}</TableCell>
+                  <TableCell className="text-right tabular-nums">
+                    <p className="font-medium">{taka(booking.price.total)}</p>
+                    <p className="text-xs text-muted-foreground">incl. {taka(booking.price.deposit)} deposit</p>
+                  </TableCell>
+                  <TableCell><StatusBadge tone={payment.tone}>{payment.label}</StatusBadge></TableCell>
+                  <TableCell>
+                    <StatusBadge tone={status.tone}>{status.label}</StatusBadge>
+                    {booking.returned && booking.returned.damageClaim > 0 && (
+                      <p className="mt-1 text-xs text-muted-foreground">Kept {taka(booking.returned.damageClaim)}</p>
+                    )}
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <div className="flex justify-end gap-2">
+                      {booking.status === "confirmed" && (
+                        <>
+                          <ConditionDialog booking={booking} kind="handover" onDone={reload} />
+                          <AlertDialog>
+                            <AlertDialogTrigger asChild>
+                              <Button size="sm" variant="ghost" className="text-destructive hover:text-destructive">Cancel</Button>
+                            </AlertDialogTrigger>
+                            <AlertDialogContent>
+                              <AlertDialogHeader>
+                                <AlertDialogTitle>Cancel this rental?</AlertDialogTitle>
+                                <AlertDialogDescription>
+                                  {booking.customer.name} gets a full refund of {taka(booking.price.total)}. Cancelling confirmed rentals hurts your rating, so only do this if you really cannot supply the equipment.
+                                </AlertDialogDescription>
+                              </AlertDialogHeader>
+                              <AlertDialogFooter>
+                                <AlertDialogCancel>Keep rental</AlertDialogCancel>
+                                <AlertDialogAction variant="destructive" onClick={() => cancel(booking)}>Cancel and refund</AlertDialogAction>
+                              </AlertDialogFooter>
+                            </AlertDialogContent>
+                          </AlertDialog>
+                        </>
+                      )}
+                      {booking.status === "handed_over" && <ConditionDialog booking={booking} kind="return" onDone={reload} />}
+                      {!["confirmed", "handed_over"].includes(booking.status) && <span className="text-xs text-muted-foreground">-</span>}
+                    </div>
+                  </TableCell>
+                </TableRow>
+              );
+            })}
+          </TableBody>
+        </Table>
+      </TableCard>
+      <Pagination page={data.page} pages={data.pages} onChange={setPage} />
+    </div>
+  );
+}
