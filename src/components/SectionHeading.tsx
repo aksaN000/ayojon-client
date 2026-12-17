@@ -1,15 +1,24 @@
 import { cn } from "@/lib/utils";
 
+export function Highlight({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="relative whitespace-nowrap">
+      <span aria-hidden="true" className="absolute inset-x-[-0.12em] bottom-[0.08em] -z-10 h-[0.34em] -skew-x-6 rounded-sm bg-turmeric/80 dark:bg-turmeric/45" />
+      {children}
+    </span>
+  );
+}
+
 export default function SectionHeading({
-  eyebrow,
   title,
+  highlight,
   description,
   align = "left",
   className,
   children,
 }: {
-  eyebrow: string;
   title: string;
+  highlight?: string;
   description?: string;
   align?: "left" | "center";
   className?: string;
@@ -18,15 +27,22 @@ export default function SectionHeading({
   return (
     <div
       className={cn(
-        "flex flex-col gap-4",
+        "flex flex-col gap-5",
         align === "center" ? "items-center text-center" : "md:flex-row md:items-end md:justify-between",
         className,
       )}
     >
-      <div className={cn(align === "center" && "max-w-2xl")}>
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-maroon">{eyebrow}</p>
-        <h2 className="mt-2 text-3xl font-bold sm:text-4xl">{title}</h2>
-        {description && <p className="mt-3 max-w-2xl text-muted-foreground">{description}</p>}
+      <div className={cn("max-w-2xl", align === "center" && "flex flex-col items-center")}>
+        <h2 className="isolate text-3xl font-bold leading-[1.08] sm:text-[2.6rem]">
+          {title}
+          {highlight && (
+            <>
+              {" "}
+              <Highlight>{highlight}</Highlight>
+            </>
+          )}
+        </h2>
+        {description && <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">{description}</p>}
       </div>
       {children}
     </div>

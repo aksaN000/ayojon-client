@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 import SectionHeading from "@/components/SectionHeading";
@@ -6,36 +7,44 @@ import { apiFetch } from "@/lib/api";
 import { CATEGORY_META } from "@/lib/categories";
 import { taka } from "@/lib/format";
 import type { CategoryStat } from "@/lib/types";
-import { cn } from "@/lib/utils";
 
 export default async function Categories() {
   const categories = await apiFetch<CategoryStat[]>("/equipment/categories").catch(() => []);
 
   return (
-    <section className="mx-auto max-w-7xl px-4 pt-24 sm:px-6">
-      <SectionHeading eyebrow="Categories" title="Whatever the occasion needs" description="From a 300-guest walima to a weekend shoot or a roof casting." />
-      <Stagger className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <section className="mx-auto max-w-7xl px-4 pt-28 sm:px-6">
+      <SectionHeading
+        title="Rent by"
+        highlight="category"
+        description="Event gear and generators are the busiest in wedding season, but you can rent cameras, tools, vehicles and farm machines all year."
+      />
+      <Stagger className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {categories.map((category) => {
-          const { icon: Icon, blurb, tint } = CATEGORY_META[category.name];
+          const { icon: Icon, blurb, photo } = CATEGORY_META[category.name];
           return (
             <StaggerItem key={category.name} className="h-full">
               <Link
                 href={`/equipment?category=${encodeURIComponent(category.name)}`}
-                className="group flex h-full flex-col rounded-2xl border bg-card p-5 transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"
+                className="group relative isolate flex aspect-[4/5] h-full flex-col justify-between overflow-hidden rounded-[1.4rem] bg-[#16181d] p-4 text-white sm:aspect-[5/6] sm:p-5"
               >
+                <Image src={photo} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="-z-10 object-cover opacity-80 transition duration-700 group-hover:scale-105 group-hover:opacity-90" />
+                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#121418] via-[#121418]/45 to-transparent" />
                 <div className="flex items-start justify-between">
-                  <span className={cn("flex size-12 items-center justify-center rounded-xl", tint)}>
-                    <Icon className="size-6" />
+                  <span className="flex size-10 items-center justify-center rounded-xl bg-white/90 text-[#16181d] backdrop-blur">
+                    <Icon className="size-5" />
                   </span>
-                  <ArrowUpRight className="size-5 text-muted-foreground transition group-hover:text-primary" />
+                  <span className="flex size-9 items-center justify-center rounded-full bg-turmeric text-turmeric-foreground opacity-0 transition group-hover:opacity-100">
+                    <ArrowUpRight className="size-4" />
+                  </span>
                 </div>
-                <h3 className="mt-4 font-semibold">{category.name}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{blurb}</p>
-                <p className="mt-auto pt-4 text-sm">
-                  <span className="font-semibold">{category.count}</span>{" "}
-                  <span className="text-muted-foreground">{category.count === 1 ? "listing" : "listings"}</span>
-                  {category.minPrice !== null && <span className="text-muted-foreground"> · from {taka(category.minPrice)}</span>}
-                </p>
+                <div>
+                  <h3 className="text-lg font-semibold leading-tight sm:text-xl">{category.name}</h3>
+                  <p className="mt-1 hidden text-sm text-white/70 sm:line-clamp-2">{blurb}</p>
+                  <p className="mt-3 text-sm text-white/85">
+                    <span className="font-semibold">{category.count}</span> {category.count === 1 ? "item" : "items"}
+                    {category.minPrice !== null && <span className="text-white/60"> · from {taka(category.minPrice)}</span>}
+                  </p>
+                </div>
               </Link>
             </StaggerItem>
           );

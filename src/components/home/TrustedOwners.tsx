@@ -11,15 +11,15 @@ export default async function TrustedOwners() {
   if (owners.length === 0) return null;
 
   return (
-    <section className="mx-auto max-w-7xl px-4 pt-24 sm:px-6">
-      <SectionHeading eyebrow="Trusted owners" title="Decorators and rental shops you can count on" description="Every owner here has passed our document check." />
-      <Stagger className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <section className="mx-auto max-w-7xl px-4 pt-28 sm:px-6">
+      <SectionHeading title="Rent from owners" highlight="you can trust" description="Decorators, rental shops and studios that have passed our document check." />
+      <Stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {owners.map((owner) => (
-          <StaggerItem key={owner._id} className="h-full rounded-2xl border bg-card p-5">
+          <StaggerItem key={owner._id} className="h-full rounded-[1.4rem] border bg-card p-5 transition hover:border-turmeric/60">
             <div className="flex items-center gap-3">
-              <Avatar className="size-12">
+              <Avatar className="size-12 ring-2 ring-turmeric/50 ring-offset-2 ring-offset-card">
                 {owner.image && <AvatarImage src={owner.image} alt={owner.name} />}
-                <AvatarFallback className="bg-secondary font-semibold text-secondary-foreground">{initials(owner.name)}</AvatarFallback>
+                <AvatarFallback className="bg-turmeric/25 font-semibold text-foreground">{initials(owner.name)}</AvatarFallback>
               </Avatar>
               <div className="min-w-0">
                 <p className="truncate font-semibold">{owner.name}</p>
@@ -29,15 +29,15 @@ export default async function TrustedOwners() {
               </div>
             </div>
             <dl className="mt-5 grid grid-cols-3 gap-2 text-center">
-              <div className="rounded-lg bg-muted/60 p-2">
+              <div className="rounded-xl bg-muted p-2">
                 <dd className="font-heading font-bold">{owner.listings}</dd>
                 <dt className="text-[11px] text-muted-foreground">listings</dt>
               </div>
-              <div className="rounded-lg bg-muted/60 p-2">
+              <div className="rounded-xl bg-muted p-2">
                 <dd className="font-heading font-bold">{owner.rentals}</dd>
                 <dt className="text-[11px] text-muted-foreground">rentals</dt>
               </div>
-              <div className="rounded-lg bg-muted/60 p-2">
+              <div className="rounded-xl bg-muted p-2">
                 <dd className="flex items-center justify-center gap-0.5 font-heading font-bold">
                   {owner.rating ?? "-"} {owner.rating !== null && <Star className="size-3 fill-turmeric text-turmeric" />}
                 </dd>

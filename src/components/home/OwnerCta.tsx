@@ -1,24 +1,43 @@
-import { ArrowRight, Store } from "lucide-react";
+import { ArrowRight, BadgeCheck, Banknote, Camera } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
+import { Highlight } from "@/components/SectionHeading";
 import { Button } from "@/components/ui/button";
+
+const PERKS = [
+  { icon: Banknote, text: "Set your own rental price, deposit and terms" },
+  { icon: Camera, text: "Handover photos protect your equipment" },
+  { icon: BadgeCheck, text: "A verified badge that renters trust" },
+];
 
 export default function OwnerCta() {
   return (
-    <section className="mx-auto max-w-7xl px-4 pt-24 sm:px-6">
-      <Reveal className="relative overflow-hidden rounded-3xl bg-turmeric px-6 py-12 text-turmeric-foreground sm:px-12">
-        <div className="pointer-events-none absolute -right-16 -top-16 size-64 rounded-full bg-white/25" />
-        <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-xl">
-            <Store className="size-9" />
-            <h2 className="mt-4 text-3xl font-bold">Own chairs, sound or a generator that sits idle between events?</h2>
-            <p className="mt-2 text-turmeric-foreground/80">
-              List it on Ayojon, set your own price and terms, and get paid for every booking. Deposits and handover photos protect your gear.
-            </p>
-          </div>
-          <Button asChild size="lg" className="h-12 shrink-0 bg-[#0b2a30] px-7 text-white hover:bg-[#0b2a30]/90">
+    <section className="mx-auto max-w-7xl px-4 pt-28 sm:px-6">
+      <Reveal className="grid overflow-hidden rounded-[1.8rem] border bg-card lg:grid-cols-2">
+        <div className="relative min-h-64 bg-muted">
+          <Image src="/equipment/pa-sound-system.jpg" alt="A sound system ready to rent out" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+        </div>
+        <div className="p-8 sm:p-12">
+          <h2 className="isolate text-3xl font-bold leading-[1.08] sm:text-[2.6rem]">
+            Rent out your <Highlight>equipment</Highlight>
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+            Chairs, sound, a generator or a camera that sits idle between jobs can earn every week. List it on Ayojon and get paid for every rental.
+          </p>
+          <ul className="mt-6 space-y-3">
+            {PERKS.map(({ icon: Icon, text }) => (
+              <li key={text} className="flex items-center gap-3">
+                <span className="flex size-8 items-center justify-center rounded-lg bg-turmeric/20 text-foreground">
+                  <Icon className="size-4" />
+                </span>
+                {text}
+              </li>
+            ))}
+          </ul>
+          <Button asChild size="lg" className="mt-8 h-12 rounded-xl px-6">
             <Link href="/register?type=owner">
-              List your equipment <ArrowRight />
+              Start renting out <ArrowRight />
             </Link>
           </Button>
         </div>
