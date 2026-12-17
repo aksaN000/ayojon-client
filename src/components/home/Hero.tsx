@@ -117,7 +117,7 @@ export default function Hero({ stats, showcase }: { stats: Stats; showcase: Equi
               <Select value={district} onValueChange={setDistrict}>
                 <SelectTrigger
                   aria-label="District"
-                  className="h-7 w-full border-0 bg-transparent p-0 text-[15px] text-[#16181d] shadow-none focus-visible:ring-0 dark:bg-transparent dark:hover:bg-transparent [&_svg]:text-[#61656e]"
+                  className="h-7 w-full border-0 bg-transparent p-0 text-left text-[15px] *:data-[slot=select-value]:flex-1 text-[#16181d] shadow-none focus-visible:ring-0 dark:bg-transparent dark:hover:bg-transparent [&_svg]:text-[#61656e]"
                 >
                   <MapPin className="size-4" />
                   <SelectValue />

@@ -17,7 +17,7 @@ export default function HowItWorks() {
         <div aria-hidden="true" className="absolute inset-x-[12.5%] top-7 hidden border-t-2 border-dashed border-turmeric/60 lg:block" />
         {STEPS.map(({ icon: Icon, title, text }, i) => (
           <StaggerItem key={title} className="relative flex flex-col items-center text-center">
-            <span className="relative flex size-14 items-center justify-center rounded-2xl bg-foreground text-background shadow-lg ring-8 ring-background">
+            <span className="relative flex size-14 items-center justify-center rounded-2xl bg-foreground text-background shadow-lg ring-8 ring-background dark:border dark:border-turmeric/40 dark:bg-card dark:text-turmeric">
               <Icon className="size-6" />
               <span className="absolute -right-2 -top-2 flex size-6 items-center justify-center rounded-full bg-turmeric text-xs font-bold text-turmeric-foreground">
                 {i + 1}

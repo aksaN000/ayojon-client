@@ -62,7 +62,7 @@ export default function CategoryGrid({ categories, description }: { categories: 
                     </div>
                     <div>
                       <h3 className="text-lg font-semibold leading-tight sm:text-xl">{category.name}</h3>
-                      <p className="mt-1 hidden text-sm text-white/70 sm:line-clamp-2">{blurb}</p>
+                      <p className="mt-1 hidden text-sm leading-snug text-white/75 sm:line-clamp-3">{blurb}</p>
                       <p className="mt-3 text-sm text-white/85">
                         <span className="font-semibold">{category.count}</span> {category.count === 1 ? "item" : "items"}
                         {category.minPrice !== null && <span className="text-white/60"> · from {taka(category.minPrice)}</span>}
