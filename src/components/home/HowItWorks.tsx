@@ -11,7 +11,7 @@ export const STEPS = [
 
 export default function HowItWorks() {
   return (
-    <section className="mx-auto max-w-7xl px-4 pt-28 sm:px-6">
+    <section className="mx-auto max-w-7xl 2xl:max-w-[88rem] 3xl:max-w-[104rem] px-4 pt-28 sm:px-6">
       <SectionHeading align="center" title="How renting" highlight="works" description="From the first search to your deposit back, in four steps." />
       <Stagger className="relative mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
         <div aria-hidden="true" className="absolute inset-x-[12.5%] top-7 hidden border-t-2 border-dashed border-turmeric/60 lg:block" />

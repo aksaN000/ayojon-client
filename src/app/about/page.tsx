@@ -24,7 +24,7 @@ export default function AboutPage() {
         highlight="rent it?"
         description="Ayojon (আয়োজন) means the arrangements made for an occasion. We built it so that anyone in Bangladesh can rent the equipment they need for exactly as long as they need it."
       />
-      <div className="mx-auto max-w-7xl px-4 pt-14 sm:px-6">
+      <div className="mx-auto max-w-7xl 2xl:max-w-[88rem] 3xl:max-w-[104rem] px-4 pt-14 sm:px-6">
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[1.6rem] bg-muted">
             <Image src="/images/about.jpg" alt="A crew building a large bamboo and thatch pandal for an event" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />

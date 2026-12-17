@@ -37,9 +37,9 @@ const SOCIALS = [
 export default function Footer() {
   return (
     <footer className="mt-28 px-2 pb-2 sm:px-4 sm:pb-4 print:hidden">
-      <div className="relative mx-auto max-w-[90rem] overflow-hidden rounded-[2rem] bg-[#121418] text-white/70 dark:ring-1 dark:ring-white/10">
+      <div className="relative mx-auto max-w-none overflow-hidden rounded-[2rem] bg-[#121418] text-white/70 dark:ring-1 dark:ring-white/10">
         <Garland className="absolute inset-x-0 top-0 text-white opacity-70" />
-        <div className="mx-auto max-w-7xl px-4 pt-20 sm:px-6">
+        <div className="mx-auto max-w-7xl 2xl:max-w-[88rem] 3xl:max-w-[104rem] px-4 pt-20 sm:px-6">
           <div className="flex flex-col gap-6 border-b border-white/10 pb-12 md:flex-row md:items-end md:justify-between">
             <h2 className="max-w-xl text-4xl font-bold leading-[1.05] text-white sm:text-5xl">
               Need it for a day? <span className="text-turmeric">Rent it.</span>
@@ -125,7 +125,7 @@ export default function Footer() {
           <p className="text-center font-heading text-[24vw] font-extrabold leading-[0.82] tracking-tighter text-white/[0.05] lg:text-[13rem]">ayojon</p>
         </div>
         <div className="border-t border-white/10">
-          <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="mx-auto flex max-w-7xl 2xl:max-w-[88rem] 3xl:max-w-[104rem] flex-col gap-2 px-4 py-5 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <p>&copy; {new Date().getFullYear()} Ayojon. Made in Dhaka.</p>
             <p>Listings, owners and reviews are sample data. Payments run in Stripe test mode, so no real money moves.</p>
           </div>

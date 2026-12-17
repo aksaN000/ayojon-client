@@ -11,7 +11,7 @@ export default async function TrustedOwners() {
   if (owners.length === 0) return null;
 
   return (
-    <section className="mx-auto max-w-7xl px-4 pt-28 sm:px-6">
+    <section className="mx-auto max-w-7xl 2xl:max-w-[88rem] 3xl:max-w-[104rem] px-4 pt-28 sm:px-6">
       <SectionHeading title="Rent from owners" highlight="you can trust" description="Decorators, rental shops and studios that have passed our document check." />
       <Stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {owners.map((owner) => (

@@ -63,7 +63,7 @@ export default async function EquipmentPage({ params }: PageProps<"/equipment/[i
   const service = item.serviceOption;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
+    <div className="mx-auto max-w-7xl 2xl:max-w-[88rem] 3xl:max-w-[104rem] px-4 pt-6 sm:px-6">
       <PaymentCancelledToast />
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
         <Link href="/" className="hover:text-foreground">

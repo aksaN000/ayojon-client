@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 export default function NotFound() {
   return (
     <div className="px-2 sm:px-4">
-      <div className="relative isolate mx-auto flex min-h-[62vh] max-w-[90rem] flex-col items-center justify-center overflow-hidden rounded-[2rem] bg-muted/70 px-4 py-20 text-center">
+      <div className="relative isolate mx-auto flex min-h-[62vh] max-w-none flex-col items-center justify-center overflow-hidden rounded-[2rem] bg-muted/70 px-4 py-20 text-center">
         <Garland className="absolute inset-x-0 top-0 text-foreground" />
         <p className="font-heading text-[7rem] font-extrabold leading-none tracking-tighter sm:text-[10rem]">
           4<span className="text-turmeric">0</span>4

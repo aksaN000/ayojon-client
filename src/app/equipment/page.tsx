@@ -65,7 +65,7 @@ export default async function EquipmentPage({ searchParams }: PageProps<"/equipm
         highlight="rent"
         description="Every listing is approved by our team and shows how many units are free to rent today."
       />
-      <div className="mx-auto grid max-w-7xl gap-6 px-4 pt-10 sm:px-6 xl:grid-cols-[17.5rem_1fr]">
+      <div className="mx-auto grid max-w-7xl 2xl:max-w-[88rem] 3xl:max-w-[104rem] gap-6 px-4 pt-10 sm:px-6 xl:grid-cols-[17.5rem_1fr]">
         <Suspense key={`side-${JSON.stringify(params)}`} fallback={<Skeleton className="hidden h-[36rem] rounded-[1.4rem] xl:block" />}>
           <FilterSidebar counts={counts} />
         </Suspense>

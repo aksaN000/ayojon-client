@@ -88,7 +88,7 @@ export default function HowItWorksPage() {
         highlight="works"
         description="Most equipment in Bangladesh is still rented through phone calls and a 50% cash advance. Ayojon replaces that with live stock, fixed rental prices, card payments, and pickup and return codes backed by photos."
       />
-      <div className="mx-auto max-w-7xl px-4 pt-14 sm:px-6">
+      <div className="mx-auto max-w-7xl 2xl:max-w-[88rem] 3xl:max-w-[104rem] px-4 pt-14 sm:px-6">
         <div className="grid gap-5 lg:grid-cols-2">
           <Steps title="For renters" items={CUSTOMER} />
           <Steps title="For owners" items={OWNER} id="owners" />

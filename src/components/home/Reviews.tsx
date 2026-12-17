@@ -46,7 +46,7 @@ export default async function Reviews() {
 
   return (
     <section className="pt-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+      <div className="mx-auto max-w-7xl 2xl:max-w-[88rem] 3xl:max-w-[104rem] px-4 sm:px-6">
         <SectionHeading align="center" title="What renters say" highlight="after the return" description="Reviews come only from completed rentals, so every one is from a real booking." />
       </div>
       <Reveal className="mt-12 space-y-4">

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 export default function ErrorPage({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
     <div className="px-2 sm:px-4">
-      <div className="mx-auto flex min-h-[62vh] max-w-[90rem] flex-col items-center justify-center rounded-[2rem] bg-muted/70 px-4 py-20 text-center">
+      <div className="mx-auto flex min-h-[62vh] max-w-none flex-col items-center justify-center rounded-[2rem] bg-muted/70 px-4 py-20 text-center">
         <span className="flex size-16 items-center justify-center rounded-2xl bg-foreground text-background">
           <Unplug className="size-7" />
         </span>

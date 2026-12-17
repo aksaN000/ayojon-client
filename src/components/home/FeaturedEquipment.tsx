@@ -11,7 +11,7 @@ export default async function FeaturedEquipment() {
   const items = await apiFetch<Equipment[]>("/equipment/featured").catch(() => null);
 
   return (
-    <section className="mx-auto max-w-7xl px-4 pt-24 sm:px-6">
+    <section className="mx-auto max-w-7xl 2xl:max-w-[88rem] 3xl:max-w-[104rem] px-4 pt-24 sm:px-6">
       <SectionHeading title="Most rented" highlight="this season" description="Approved listings, ranked by how often they are rented. Stock is live for today.">
         <Button asChild variant="outline" className="rounded-xl">
           <Link href="/equipment">

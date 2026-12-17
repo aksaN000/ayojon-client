@@ -54,6 +54,7 @@
 }
 
 @theme inline {
+  --breakpoint-3xl: 120rem;
   --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
   --animate-twinkle: twinkle 2.4s ease-in-out infinite;
 }

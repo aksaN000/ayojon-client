@@ -75,7 +75,7 @@ export default function Hero({ stats, showcase }: { stats: Stats; showcase: Equi
 
   return (
     <section className="px-2 sm:px-4">
-      <div className="relative isolate mx-auto max-w-[90rem] overflow-hidden rounded-[2rem] bg-[#121418] text-white dark:ring-1 dark:ring-white/10">
+      <div className="relative isolate mx-auto max-w-none overflow-hidden rounded-[2rem] bg-[#121418] text-white dark:ring-1 dark:ring-white/10">
         <motion.div className="absolute inset-0 -z-10" {...(reduce ? {} : { initial: { scale: 1.1 }, animate: { scale: 1 }, transition: { duration: 1.8, ease: "easeOut" } })}>
           <Image src="/images/hero.jpg" alt="Equipment set up for an evening event" fill priority sizes="100vw" className="object-cover opacity-35" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,179,26,0.22),transparent_55%),linear-gradient(to_bottom,rgba(18,20,24,0.55),#121418_88%)]" />

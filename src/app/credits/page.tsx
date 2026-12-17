@@ -18,7 +18,7 @@ export default function CreditsPage() {
         highlight="credits"
         description="Ayojon is a demo, so the equipment and page photos come from photographers who share their work under open licences. Thank you to each of them."
       />
-      <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6">
+      <div className="mx-auto max-w-7xl 2xl:max-w-[88rem] 3xl:max-w-[104rem] px-4 pt-12 sm:px-6">
         {PHOTO_CREDITS.length === 0 ? (
           <p className="rounded-2xl border border-dashed p-10 text-center text-muted-foreground">Photo credits will appear here.</p>
         ) : (
