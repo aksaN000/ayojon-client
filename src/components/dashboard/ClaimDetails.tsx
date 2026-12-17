@@ -9,10 +9,16 @@ function PhotoRow({ title, photos, note }: { title: string; photos: string[]; no
     <div className="min-w-0 rounded-xl border p-3">
       <p className="text-xs font-semibold">{title}</p>
       {photos.length ? (
-        <div className="mt-2 flex flex-wrap gap-2">
+        <div className="mt-2 grid grid-cols-2 gap-2">
           {photos.map((url) => (
-            <a key={url} href={imageSrc(url)} target="_blank" rel="noreferrer" className="relative size-20 overflow-hidden rounded-lg border bg-muted">
-              <Image src={imageSrc(url)} alt={title} fill unoptimized sizes="80px" className="object-cover" />
+            <a
+              key={url}
+              href={imageSrc(url)}
+              target="_blank"
+              rel="noreferrer"
+              className={cn("relative aspect-[4/3] overflow-hidden rounded-lg border bg-muted transition hover:opacity-90", photos.length === 1 && "col-span-2 aspect-auto h-44 w-full sm:h-56")}
+            >
+              <Image src={imageSrc(url)} alt={title} fill unoptimized sizes="320px" className="object-cover" />
             </a>
           ))}
         </div>
