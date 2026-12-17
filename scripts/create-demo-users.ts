@@ -3,8 +3,8 @@ import { auth } from "../src/lib/auth";
 import { DEMO_ACCOUNTS } from "../src/lib/auth-errors";
 
 const ACCOUNTS = [
-  { ...DEMO_ACCOUNTS.customer, name: "Nusrat Jahan", role: "customer", phone: "01711000001", address: "House 12, Road 4, Dhanmondi, Dhaka" },
-  { ...DEMO_ACCOUNTS.owner, name: "Farhan Kabir", role: "owner", phone: "01811000002", address: "Kabir Decorators, Section 10, Mirpur, Dhaka" },
+  { ...DEMO_ACCOUNTS.customer, name: "Nusrat Jahan", role: "customer", phone: null, address: "House 12, Road 4, Dhanmondi, Dhaka" },
+  { ...DEMO_ACCOUNTS.owner, name: "Farhan Kabir", role: "owner", phone: null, address: "Kabir Decorators, Section 10, Mirpur, Dhaka" },
   {
     email: process.env.ADMIN_EMAIL ?? "admin@ayojon.app",
     password: process.env.ADMIN_PASSWORD ?? "",

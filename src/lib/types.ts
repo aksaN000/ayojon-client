@@ -26,6 +26,7 @@ export type ServiceOption = { kind: "none" | "setup" | "operator"; fee: number; 
 
 export type Equipment = {
   _id: string;
+  seed?: boolean;
   name: string;
   description: string;
   category: Category;
@@ -82,6 +83,7 @@ export type Person = { id: string; name: string; email: string; image?: string |
 export type ConditionCheck = { photos: string[]; note: string; at: string };
 
 export type Booking = {
+  seed?: boolean;
   _id: string;
   equipment: { id: string; name: string; image: string; category: Category; rentalType: RentalType };
   customer: Person;

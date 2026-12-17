@@ -67,7 +67,7 @@ export default function OwnerRentals() {
                 <TableRow key={booking._id}>
                   <TableCell>
                     <p className="font-medium">{booking.customer.name}</p>
-                    <p className="text-xs text-muted-foreground">{booking.contactNumber}</p>
+                    <p className="text-xs text-muted-foreground">{booking.seed ? "Sample booking, no real number" : booking.contactNumber}</p>
                     <p className="max-w-48 truncate text-xs text-muted-foreground" title={booking.deliveryAddress}>
                       {booking.delivery ? "Deliver to " : "Pickup, "}
                       {booking.deliveryAddress}

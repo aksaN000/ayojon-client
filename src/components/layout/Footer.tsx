@@ -126,7 +126,7 @@ export default function Footer() {
         <div className="border-t border-white/10">
           <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <p>&copy; {new Date().getFullYear()} Ayojon. Made in Dhaka.</p>
-            <p>Prices in Bangladeshi taka (৳). Payments run in Stripe test mode for this demo.</p>
+            <p>Listings, owners and reviews are sample data. Payments run in Stripe test mode, so no real money moves.</p>
           </div>
         </div>
       </div>

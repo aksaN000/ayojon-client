@@ -1,4 +1,4 @@
-import { BadgeCheck, Box, CalendarClock, ChevronRight, MapPin, Phone, ShieldCheck, Tag, Truck, Wrench } from "lucide-react";
+import { BadgeCheck, Box, CalendarClock, ChevronRight, FlaskConical, MapPin, Phone, ShieldCheck, Tag, Truck, Wrench } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -100,6 +100,11 @@ export default async function EquipmentPage({ params }: PageProps<"/equipment/[i
                 <Badge className="border-0 bg-background/92 text-foreground shadow-sm backdrop-blur">{item.category}</Badge>
                 <AvailabilityBadge available={item.availableToday} total={item.totalQuantity} />
               </div>
+              {item.seed && (
+                <span className="absolute bottom-4 left-4 flex items-center gap-1.5 rounded-full bg-[#16181d]/80 px-3 py-1 text-xs font-medium text-white backdrop-blur">
+                  <FlaskConical className="size-3.5 text-turmeric" /> Sample listing
+                </span>
+              )}
             </div>
           </div>
 
@@ -277,6 +282,12 @@ export default async function EquipmentPage({ params }: PageProps<"/equipment/[i
                 </div>
               )}
             </dl>
+            {item.seed && (
+              <p className="mt-4 flex gap-2 rounded-xl bg-muted p-3 text-xs leading-relaxed text-muted-foreground">
+                <FlaskConical className="mt-0.5 size-3.5 shrink-0" />
+                This owner and listing are sample data for the demo, so no phone number is shown. Bookings still work in Stripe test mode.
+              </p>
+            )}
           </div>
         </aside>
       </div>
