@@ -12,8 +12,8 @@ const POINTS = [
 
 export default function AuthShell({ title, subtitle, children }: { title: string; subtitle: string; children: React.ReactNode }) {
   return (
-    <div className="grid gap-2 px-2 pb-2 sm:px-4 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[1.05fr_1fr]">
-      <aside className="relative isolate hidden overflow-hidden rounded-[2rem] bg-[#121418] text-white lg:flex lg:flex-col lg:justify-between lg:p-12 dark:ring-1 dark:ring-white/10">
+    <div className="grid gap-2 px-2 pb-2 sm:px-4 lg:grid-cols-[1.05fr_1fr]">
+      <aside className="relative isolate hidden h-[calc(100svh-4.5rem)] min-h-[36rem] overflow-hidden rounded-[2rem] bg-[#121418] text-white lg:sticky lg:top-16 lg:flex lg:flex-col lg:justify-between lg:p-12 dark:ring-1 dark:ring-white/10">
         <Image src="/images/hero.jpg" alt="" fill sizes="50vw" className="-z-10 object-cover opacity-30" />
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_left,rgba(255,179,26,0.25),transparent_55%),linear-gradient(to_bottom,transparent,#121418_85%)]" />
         <Garland className="absolute inset-x-0 top-0 text-white" />

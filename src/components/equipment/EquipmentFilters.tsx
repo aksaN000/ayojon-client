@@ -196,7 +196,7 @@ export function SearchToolbar({ counts }: { counts: Partial<Record<string, numbe
         <Input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search by equipment name or location, e.g. generator or Mirpur"
+          placeholder="Search name or location, e.g. generator, Mirpur"
           aria-label="Search equipment"
           className="h-11 rounded-xl pl-10 pr-24"
         />
