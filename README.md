@@ -30,7 +30,7 @@ Payments run in Stripe test mode, so no real money moves. Use the test card `424
 Anyone who signs up with "I want to rent", and everyone who signs in with Google, is a renter.
 
 1. Find equipment on All Equipment with search, filters and sorting, or from the home page.
-2. Open a listing (login required) to see live stock for the next six weeks, the terms and the cancellation policy, and add it to favourites.
+2. Open a listing (login required) to see live stock for the next six weeks, the terms and the cancellation policy, and add it to favorites.
 3. Book Now: choose dates (or a date and hours for hourly items), quantity, contact number and address, and optional delivery or setup. The form shows availability and the full price, including the refundable deposit, before payment.
 4. Pay on Stripe Checkout. The items are held for 30 minutes while paying. After payment the booking is confirmed and appears in My Rentals.
 5. When the items arrive, give the owner the **pickup code** shown in My Rentals; when you hand them back, give the **return code**. The owner cannot record either step without your code.
@@ -41,7 +41,7 @@ Anyone who signs up with "I want to rent", and everyone who signs in with Google
 Anyone who signs up with "I want to list equipment" is an owner. An admin can also change a user's role.
 
 1. **Add equipment** from the dashboard: photos, category (or a new category if none fits), price, rental type (hourly, daily, weekly or monthly), stock, deposit, delivery fee, optional setup or operator fee, terms and cancellation policy.
-2. **Wait for approval.** New listings start as Pending and are not public until an admin approves them (see below).
+2. **Wait for approval.** New listings start as Pending and are not public until an admin approves them (see below). Changing the name, description, photo, brand, model or category of an approved listing sends it back for a quick review; price and stock changes go live at once.
 3. **Get verified (optional but recommended).** On Profile, upload a photo of an NID or trade licence. Once an admin verifies it, every listing shows a Verified owner badge.
 4. **Run rentals** from My Equipment Rental: record the handover by entering the renter's pickup code and adding photos, then record the return with the renter's return code and photos. At return, refund the deposit in full or keep part of it with a written reason; the rest goes back to the renter's card.
 5. **Track the business** on the Overview: listings, completed rentals, earnings, deposits held, monthly earnings and utilisation per item.
@@ -53,7 +53,7 @@ Admins are created only by another admin; nobody can sign up as one.
 - **All Equipment:** approve or reject pending listings, edit or delete any listing.
 - **Owner Verification:** review uploaded documents and verify or reject owners.
 - **All Users:** search users, change roles between renter, owner and admin, and disable or enable accounts. Admins cannot change or disable their own account.
-- **All Rentals:** every booking with payment and rental status.
+- **All Rentals:** every booking with payment and rental status. A confirmed rental can be cancelled with a full refund to settle a dispute or an owner no-show.
 - **Overview:** platform analytics: users, equipment, bookings, pending approvals, completed rentals, revenue, monthly bookings and revenue, and bookings by category.
 
 ### Listing approval
@@ -91,7 +91,7 @@ Listings, owners, rentals and reviews are sample data, marked as such on each li
 - **Hourly rentals.** Excavators, threshers and photo booths are booked for one date and a number of hours, priced per hour and held for that day.
 - **Suggested dates.** If an item is booked out, the booking form suggests the nearest dates that work.
 - **Verified owners.** Owners upload an NID or trade licence; admins approve it from a queue and every listing gets a verified badge.
-- **Three roles with their own dashboards.** Customers manage rentals, favourites and reviews. Owners add equipment, hand over and take back rentals, and see earnings and utilisation charts. Admins manage users and roles, approve or reject listings, monitor all rentals and see platform analytics.
+- **Three roles with their own dashboards.** Customers manage rentals, favorites and reviews. Owners add equipment, hand over and take back rentals, and see earnings and utilisation charts. Admins manage users and roles, approve or reject listings, monitor all rentals and see platform analytics.
 - **Cancellation policies.** Flexible, moderate or strict, with the refund calculated automatically.
 - **Reviews only from completed rentals**, so every review comes from a real booking.
 - **Search, filters, sorting and pagination** on All Equipment, all done on the server: search by name or location, filter by category, district, rental type, price range and availability. Long category lists on the home page and in the filters can be searched and scrolled.
@@ -99,7 +99,7 @@ Listings, owners, rentals and reviews are sample data, marked as such on each li
 
 ## Pages
 
-- Public: Home, All Equipment, How it works, About, Login, Register
+- Public: Home, All Equipment, How it works, About, Photo credits, Login, Register
 - Private: Equipment details with booking, payment success
 - Customer dashboard: My Rentals, Favorites, Profile
 - Owner dashboard: Overview, Add Equipment, My Equipment, My Equipment Rental, My Profile
