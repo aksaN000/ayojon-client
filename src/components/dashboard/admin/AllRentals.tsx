@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { BOOKING_STATUS, formatDay, PAYMENT_STATUS, taka } from "@/lib/format";
+import { BOOKING_STATUS, formatDay, PAYMENT_STATUS, plural, taka } from "@/lib/format";
 import type { Booking, BookingStatus, Paginated } from "@/lib/types";
 import { useApiData } from "@/lib/use-api-data";
 import { StatusBadge, TableCard } from "../ui";
@@ -89,7 +89,7 @@ export default function AllRentals() {
             </Table>
           </TableCard>
           <Pagination page={data.page} pages={data.pages} onChange={setPage} />
-          <p className="text-sm text-muted-foreground">{data.total} rentals in total</p>
+          <p className="text-sm text-muted-foreground">{plural(data.total, "rental")} in total</p>
         </>
       )}
     </div>

@@ -18,7 +18,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { perUnit, taka } from "@/lib/format";
+import { perUnit, plural, taka } from "@/lib/format";
 import { imageSrc } from "@/lib/images";
 import type { Equipment } from "@/lib/types";
 import { sendJson } from "@/lib/use-api";
@@ -96,7 +96,7 @@ export default function MyEquipment() {
                   </div>
                   <div className="min-w-0">
                     <p className="line-clamp-1 font-medium">{item.name}</p>
-                    <p className="text-xs text-muted-foreground">{item.bookingCount} rentals · {item.location.area}</p>
+                    <p className="text-xs text-muted-foreground">{plural(item.bookingCount, "rental")} · {item.location.area}</p>
                   </div>
                 </div>
               </TableCell>

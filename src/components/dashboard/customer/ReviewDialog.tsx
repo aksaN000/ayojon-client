@@ -44,7 +44,7 @@ export default function ReviewDialog({ booking, onDone }: { booking: Booking; on
         </DialogHeader>
         <div className="flex gap-1" role="radiogroup" aria-label="Rating">
           {[1, 2, 3, 4, 5].map((n) => (
-            <button key={n} type="button" role="radio" aria-checked={rating === n} aria-label={`${n} stars`} onClick={() => setRating(n)}>
+            <button key={n} type="button" role="radio" aria-checked={rating === n} aria-label={n === 1 ? "1 star" : `${n} stars`} onClick={() => setRating(n)}>
               <Star className={cn("size-8 transition", n <= rating ? "fill-turmeric text-turmeric" : "text-muted-foreground/40 hover:text-turmeric")} />
             </button>
           ))}

@@ -59,3 +59,7 @@ export const POLICY_TEXT = {
   moderate: "Full refund up to 5 days before, 50% of the rental up to 24 hours before, no rental refund after that.",
   strict: "50% of the rental refunded up to 7 days before, no rental refund after that.",
 } as const;
+
+export function plural(count: number, word: string, many = `${word}s`) {
+  return `${count.toLocaleString("en-IN")} ${count === 1 ? word : many}`;
+}

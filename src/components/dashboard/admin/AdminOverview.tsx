@@ -3,7 +3,7 @@
 import { CheckCircle2, ClipboardList, Hourglass, Package, Users, Wallet } from "lucide-react";
 import Link from "next/link";
 import { Skeleton } from "@/components/ui/skeleton";
-import { taka } from "@/lib/format";
+import { plural, taka } from "@/lib/format";
 import { useApiData } from "@/lib/use-api-data";
 import { ChartCard, DonutChart, HorizontalBars, MoneyAreaChart, MonthlyBookingsChart } from "../charts/charts";
 import { StatCard } from "../ui";
@@ -42,7 +42,7 @@ export default function AdminOverview() {
   return (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        <StatCard icon={Users} label="Total users" value={String(totals.users)} hint={`${totals.customers} customers, ${totals.owners} owners, ${totals.admins} admins`} />
+        <StatCard icon={Users} label="Total users" value={String(totals.users)} hint={`${plural(totals.customers, "customer")}, ${plural(totals.owners, "owner")}, ${plural(totals.admins, "admin")}`} />
         <StatCard icon={Package} label="Total equipment" value={String(totals.equipment)} />
         <StatCard icon={ClipboardList} label="Total bookings" value={String(totals.bookings)} hint={`${totals.activeRentals} active, ${cancellationRate}% cancelled`} />
         <Link href="/dashboard/admin/equipment?status=pending" className="rounded-2xl transition hover:ring-2 hover:ring-turmeric/50">
