@@ -21,20 +21,20 @@ import { CATEGORIES } from "./types";
 
 export const CATEGORY_META: Record<(typeof CATEGORIES)[number], { icon: LucideIcon; blurb: string; photo: string }> = {
   "Event Equipment": { icon: Armchair, blurb: "Chairs, tables, shamiana and stages", photo: "/gear/stage-platform.jpg" },
-  "Decoration & Party": { icon: PartyPopper, blurb: "Stage sofas, fairy lights, bouncy castles and photo booths", photo: "/gear/stage-sofa.jpg" },
+  "Decoration & Party": { icon: PartyPopper, blurb: "Stage sofas, balloon arches, bouncy castles and photo booths", photo: "/gear/stage-sofa.jpg" },
   "Catering & Kitchen": { icon: CookingPot, blurb: "Deg pots, chafing dishes, BBQ grills and cool boxes", photo: "/gear/chafing-dish.jpg" },
-  "Sound & Lighting": { icon: Speaker, blurb: "PA systems, microphones, stage lights and fog machines", photo: "/gear/wireless-microphone.jpg" },
-  "Power & Generators": { icon: Zap, blurb: "Generators, IPS, coolers and fans for load-shedding", photo: "/gear/generator-20kva.jpg" },
+  "Sound & Lighting": { icon: Speaker, blurb: "DJ setups, microphones, stage lights and fog machines", photo: "/gear/wireless-microphone.jpg" },
+  "Power & Generators": { icon: Zap, blurb: "Generators, power stations, coolers and fans for load-shedding", photo: "/gear/generator-20kva.jpg" },
   "Photography Equipment": { icon: Camera, blurb: "Cameras, lenses, drones, gimbals and studio lights", photo: "/gear/mirrorless-camera.jpg" },
   Electronics: { icon: Cpu, blurb: "Projectors, TVs, laptops and game consoles", photo: "/gear/projector.jpg" },
   "Construction Equipment": { icon: HardHat, blurb: "Excavators, mixers, scaffolding and compactors", photo: "/gear/excavator.jpg" },
-  "Vehicles & Transportation": { icon: Truck, blurb: "Microbuses, pickups and covered vans with drivers", photo: "/gear/pickup-van.jpg" },
-  "Agriculture Equipment": { icon: Tractor, blurb: "Power tillers, threshers, pumps and sprayers", photo: "/gear/paddy-thresher.jpg" },
+  "Vehicles & Transportation": { icon: Truck, blurb: "Microbuses and pickups with drivers", photo: "/gear/pickup-van.jpg" },
+  "Agriculture Equipment": { icon: Tractor, blurb: "Tractors, threshers and sprayers", photo: "/gear/paddy-thresher.jpg" },
   "Medical & Care": { icon: HeartPulse, blurb: "Hospital beds, wheelchairs and oxygen for care at home", photo: "/gear/hospital-bed.jpg" },
-  "Camping & Outdoor": { icon: Tent, blurb: "Tents, sleeping bags, stoves and trekking packs", photo: "/gear/camping-tent.jpg" },
+  "Camping & Outdoor": { icon: Tent, blurb: "Tents, camping stoves and trekking packs", photo: "/gear/camping-tent.jpg" },
   "Sports & Fitness": { icon: Dumbbell, blurb: "Cricket kits, badminton, table tennis and treadmills", photo: "/gear/cricket-kit.jpg" },
   "Venues & Spaces": { icon: LandPlot, blurb: "Football fields, community halls and rooftops by the day", photo: "/gear/community-hall.jpg" },
-  "Tools & DIY": { icon: Wrench, blurb: "Tool kits, drills and pressure washers for home jobs", photo: "/gear/pressure-washer.jpg" },
+  "Tools & DIY": { icon: Wrench, blurb: "Drills, tool kits and ladders for home jobs", photo: "/gear/cordless-drill.jpg" },
 };
 
 const FALLBACK = { icon: Package, blurb: "Listed by owners on Ayojon", photo: null };
