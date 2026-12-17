@@ -43,7 +43,7 @@ export const auth = betterAuth({
       },
       update: {
         before: async (user) => {
-          const { accountType: _ignored, role: _role, ...rest } = user;
+          const { accountType, role, ...rest } = user;
           return { data: rest };
         },
       },
