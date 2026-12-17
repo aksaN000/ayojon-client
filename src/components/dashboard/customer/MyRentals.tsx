@@ -1,0 +1,141 @@
+"use client";
+
+import { ReceiptText } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import { toast } from "sonner";
+import Pagination from "@/components/Pagination";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { BOOKING_STATUS, formatDay, PAYMENT_STATUS, taka, todayKey } from "@/lib/format";
+import { imageSrc } from "@/lib/images";
+import type { Booking, Paginated } from "@/lib/types";
+import { sendJson } from "@/lib/use-api";
+import { useApiData } from "@/lib/use-api-data";
+import { EmptyState, StatusBadge, TableCard } from "../ui";
+import ReviewDialog from "./ReviewDialog";
+
+export default function MyRentals() {
+  const [page, setPage] = useState(1);
+  const { data, error, reload } = useApiData<Paginated<Booking>>(`/bookings/mine?page=${page}&limit=10`);
+
+  const cancel = async (booking: Booking) => {
+    try {
+      const { message } = await sendJson<{ message: string }>(`/bookings/${booking._id}/cancel`, "POST");
+      toast.success(message);
+      reload();
+    } catch (e) {
+      toast.error((e as Error).message);
+    }
+  };
+
+  if (error) return <p className="rounded-2xl border border-dashed p-8 text-center text-muted-foreground">{error}</p>;
+  if (!data) return <Skeleton className="h-96 w-full rounded-2xl" />;
+  if (data.items.length === 0) {
+    return (
+      <EmptyState icon={ReceiptText} title="No rentals yet" text="When you book equipment, your rentals and receipts appear here.">
+        <Button asChild>
+          <Link href="/equipment">Browse equipment</Link>
+        </Button>
+      </EmptyState>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      <TableCard>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Equipment</TableHead>
+              <TableHead>Rental start</TableHead>
+              <TableHead>Rental end</TableHead>
+              <TableHead>Booked on</TableHead>
+              <TableHead className="text-right">Total amount</TableHead>
+              <TableHead>Payment</TableHead>
+              <TableHead>Booking</TableHead>
+              <TableHead className="text-right">Actions</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {data.items.map((booking) => {
+              const status = BOOKING_STATUS[booking.status];
+              const payment = PAYMENT_STATUS[booking.paymentStatus];
+              const canCancel = booking.status === "confirmed" && booking.startDate.slice(0, 10) > todayKey();
+              return (
+                <TableRow key={booking._id}>
+                  <TableCell>
+                    <div className="flex items-center gap-3">
+                      <div className="relative size-11 shrink-0 overflow-hidden rounded-lg bg-muted">
+                        <Image src={imageSrc(booking.equipment.image)} alt="" fill sizes="44px" className="object-cover" />
+                      </div>
+                      <div className="min-w-0">
+                        <Link href={`/equipment/${booking.equipment.id}`} className="line-clamp-1 font-medium hover:underline">
+                          {booking.equipment.name}
+                        </Link>
+                        <p className="text-xs text-muted-foreground">Qty {booking.quantity} · from {booking.owner.name}</p>
+                      </div>
+                    </div>
+                  </TableCell>
+                  <TableCell className="whitespace-nowrap">{formatDay(booking.startDate)}</TableCell>
+                  <TableCell className="whitespace-nowrap">{formatDay(booking.endDate)}</TableCell>
+                  <TableCell className="whitespace-nowrap text-muted-foreground">{formatDay(booking.createdAt)}</TableCell>
+                  <TableCell className="text-right font-medium tabular-nums">{taka(booking.price.total)}</TableCell>
+                  <TableCell>
+                    <StatusBadge tone={payment.tone}>{payment.label}</StatusBadge>
+                  </TableCell>
+                  <TableCell>
+                    <StatusBadge tone={status.tone}>{status.label}</StatusBadge>
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <div className="flex justify-end gap-2">
+                      {booking.status === "completed" && !booking.reviewed && <ReviewDialog booking={booking} onDone={reload} />}
+                      {booking.status === "completed" && booking.reviewed && <span className="text-xs text-muted-foreground">Reviewed</span>}
+                      {canCancel && (
+                        <AlertDialog>
+                          <AlertDialogTrigger asChild>
+                            <Button size="sm" variant="outline">Cancel</Button>
+                          </AlertDialogTrigger>
+                          <AlertDialogContent>
+                            <AlertDialogHeader>
+                              <AlertDialogTitle>Cancel this rental?</AlertDialogTitle>
+                              <AlertDialogDescription>
+                                The rental refund follows this listing&apos;s cancellation policy. Delivery, setup and your {taka(booking.price.deposit)} deposit are
+                                always refunded in full.
+                              </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                              <AlertDialogCancel>Keep rental</AlertDialogCancel>
+                              <AlertDialogAction variant="destructive" onClick={() => cancel(booking)}>
+                                Cancel rental
+                              </AlertDialogAction>
+                            </AlertDialogFooter>
+                          </AlertDialogContent>
+                        </AlertDialog>
+                      )}
+                      {!canCancel && booking.status !== "completed" && <span className="text-xs text-muted-foreground">-</span>}
+                    </div>
+                  </TableCell>
+                </TableRow>
+              );
+            })}
+          </TableBody>
+        </Table>
+      </TableCard>
+      <Pagination page={data.page} pages={data.pages} onChange={setPage} />
+    </div>
+  );
+}
