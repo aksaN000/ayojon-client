@@ -102,7 +102,7 @@ export default function ConditionDialog({ booking, kind, onDone }: { booking: Bo
               <div className="grid gap-3 sm:grid-cols-[140px_1fr]">
                 <div className="space-y-1.5">
                   <Label htmlFor="claim">Keep for damage (৳)</Label>
-                  <Input id="claim" type="number" min={0} max={deposit} value={claim} onChange={(e) => setClaim(Math.max(0, Number(e.target.value) || 0))} />
+                  <Input id="claim" type="number" min={0} max={deposit} value={claim} onChange={(e) => setClaim(Math.max(0, Math.floor(Number(e.target.value) || 0)))} />
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="reason">Reason</Label>

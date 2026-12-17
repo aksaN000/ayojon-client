@@ -14,7 +14,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Switch } from "@/components/ui/switch";
 import { dateKey, fromKey } from "@/lib/dates";
-import { formatDay, RENTAL_UNIT, taka, todayKey } from "@/lib/format";
+import { addDaysKey, formatDay, RENTAL_UNIT, taka, todayKey } from "@/lib/format";
 import { MAX_HOURS } from "@/lib/types";
 import type { EquipmentDetails, Quote } from "@/lib/types";
 import { authedFetch, sendJson } from "@/lib/use-api";
@@ -43,7 +43,8 @@ function makeSchema(total: number, hourly: boolean) {
       withService: z.boolean(),
       notes: z.string().trim().max(500, "Notes are too long"),
     })
-    .refine((v) => !v.startDate || v.startDate >= todayKey(), { message: "The rental cannot start in the past", path: ["startDate"] });
+    .refine((v) => !v.startDate || v.startDate >= todayKey(), { message: "The rental cannot start in the past", path: ["startDate"] })
+    .refine((v) => !v.startDate || !v.endDate || v.endDate <= addDaysKey(v.startDate, 89), { message: "Rentals can be at most 90 days", path: ["startDate"] });
 }
 
 type Values = z.infer<ReturnType<typeof makeSchema>>;

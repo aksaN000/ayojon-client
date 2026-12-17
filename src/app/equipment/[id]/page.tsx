@@ -2,7 +2,7 @@ import { BadgeCheck, Box, CalendarClock, ChevronRight, FlaskConical, MapPin, Pho
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import BookingDialog from "@/components/booking/BookingDialog";
 import AvailabilityStrip from "@/components/equipment/AvailabilityStrip";
 import { AvailabilityBadge } from "@/components/equipment/EquipmentCard";
@@ -25,6 +25,7 @@ async function getItem(id: string) {
     return await serverFetch<EquipmentDetails>(`/equipment/${id}`);
   } catch (error) {
     if (error instanceof ApiError && (error.status === 404 || error.status === 400)) notFound();
+    if (error instanceof ApiError && (error.status === 401 || error.status === 403)) redirect(`/login?redirect=${encodeURIComponent(`/equipment/${id}`)}`);
     throw error;
   }
 }

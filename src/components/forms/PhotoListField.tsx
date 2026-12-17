@@ -2,7 +2,7 @@
 
 import { ImagePlus, Link2, Loader2, X } from "lucide-react";
 import Image from "next/image";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,6 +19,10 @@ export default function PhotoListField({
 }) {
   const id = useId();
   const [uploading, setUploading] = useState(0);
+  const latest = useRef(value);
+  useEffect(() => {
+    latest.current = value;
+  }, [value]);
   const [link, setLink] = useState("");
 
   const addLink = () => {
@@ -49,7 +53,7 @@ export default function PhotoListField({
         setUploading((n) => n - 1);
       }
     }
-    onChange([...value, ...urls]);
+    onChange([...latest.current, ...urls]);
   };
 
   return (
