@@ -2,7 +2,7 @@
 
 **Ayojon** (আয়োজন, "the arrangements made for an occasion") is an equipment rental marketplace for Bangladesh. Owners list chairs, shamiana, sound, lights, generators, cameras, excavators, hospital beds, camping gear and more across twelve categories, rented by the hour, day, week or month. Customers see live stock for their dates, pay the full price up front with Stripe, and get a refundable deposit back after returning the gear.
 
-**Live site:** https://ayojon-client.vercel.app
+**Live site:** https://ayojon-rentals.vercel.app
 
 **Server repository:** https://github.com/aksaN000/ayojon-server
 
