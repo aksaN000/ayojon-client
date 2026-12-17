@@ -16,10 +16,67 @@ The login page has two demo buttons:
 
 | Demo account | Email | Password |
 |---|---|---|
-| Customer | demo.customer@ayojon.app | Customer123 |
+| Renter (customer) | demo.customer@ayojon.app | Customer123 |
 | Owner | demo.owner@ayojon.app | Owner1234 |
 
-For payments use Stripe's test card `4242 4242 4242 4242` with any future expiry date and any CVC.
+The admin login is shared privately with the assignment submission, so it is not published here.
+
+Payments run in Stripe test mode, so no real money moves. Use the test card `4242 4242 4242 4242` with any future expiry date and any CVC.
+
+## How each role works
+
+### Renter (customer)
+
+Anyone who signs up with "I want to rent", and everyone who signs in with Google, is a renter.
+
+1. Find equipment on All Equipment with search, filters and sorting, or from the home page.
+2. Open a listing (login required) to see live stock for the next six weeks, the terms and the cancellation policy, and add it to favourites.
+3. Book Now: choose dates (or a date and hours for hourly items), quantity, contact number and address, and optional delivery or setup. The form shows availability and the full price, including the refundable deposit, before payment.
+4. Pay on Stripe Checkout. The items are held for 30 minutes while paying. After payment the booking is confirmed and appears in My Rentals.
+5. Cancel from My Rentals any time before the start date; the refund follows the listing's cancellation policy. After the rental ends, leave one review.
+
+### Owner
+
+Anyone who signs up with "I want to list equipment" is an owner. An admin can also change a user's role.
+
+1. **Add equipment** from the dashboard: photos, category, price, rental type (hourly, daily, weekly or monthly), stock, deposit, delivery fee, optional setup or operator fee, terms and cancellation policy.
+2. **Wait for approval.** New listings start as Pending and are not public until an admin approves them (see below).
+3. **Get verified (optional but recommended).** On Profile, upload a photo of an NID or trade licence. Once an admin verifies it, every listing shows a Verified owner badge.
+4. **Run rentals** from My Equipment Rental: record the handover with photos, then record the return with photos. At return, refund the deposit in full or keep part of it with a written reason; the rest goes back to the renter's card.
+5. **Track the business** on the Overview: listings, completed rentals, earnings, deposits held, monthly earnings and utilisation per item.
+
+### Admin
+
+Admins are created only by another admin; nobody can sign up as one.
+
+- **All Equipment:** approve or reject pending listings, edit or delete any listing.
+- **Owner Verification:** review uploaded documents and verify or reject owners.
+- **All Users:** search users, change roles between renter, owner and admin, and disable or enable accounts. Admins cannot change or disable their own account.
+- **All Rentals:** every booking with payment and rental status.
+- **Overview:** platform analytics: users, equipment, bookings, pending approvals, completed rentals, revenue, monthly bookings and revenue, and bookings by category.
+
+### Listing approval
+
+| Status | Who sees it | What happens next |
+|---|---|---|
+| Pending | The owner and admins | An admin approves it or rejects it |
+| Approved | Everyone | It is live on All Equipment and can be booked |
+| Rejected | The owner and admins | The owner sees the admin's reason, edits the listing, and saving sends it back to Pending |
+
+Owners cannot approve their own listings. Rejecting requires a reason so the owner knows what to fix.
+
+### Owner verification
+
+1. The owner uploads a document on Profile. The status becomes Pending.
+2. An admin opens Owner Verification, views the document and verifies or rejects it with a note.
+3. Verified: the owner and all of their listings show the Verified owner badge. Rejected: the owner sees the note and can upload a new document.
+
+### Demo data and the nightly reset
+
+Listings, owners, rentals and reviews are sample data, marked as such on each listing. Every night at 2 am Dhaka time the sample data is rebuilt around the current date, so there are always upcoming rentals, rentals out now and a year of history, and anything the demo accounts changed is reset. At every reset the admin has work waiting:
+
+- Owner Verification: BuildEasy Tools (sample trade licence) and Green Field Agro Hire (sample NID).
+- All Equipment: three pending listings (diesel irrigation water pump, 43 inch LED TV, plate compactor) and one rejected listing (business laptop).
 
 ## Key features
 

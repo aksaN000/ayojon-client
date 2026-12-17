@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+<rect width="800" height="560" fill="#ffffff"/>
+<rect x="24" y="24" width="752" height="512" fill="none" stroke="#16181d" stroke-width="4" stroke-dasharray="14 10"/>
+<text x="400" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#16181d">SAMPLE DOCUMENT</text>
+<text x="400" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#16181d">National ID placeholder for the Ayojon demo</text>
+<text x="400" y="300" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#61656e">Owner: Green Field Agro Hire, Sadar, Gazipur</text>
+<text x="400" y="340" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#61656e">This is not a real NID. It contains no personal details.</text>
+<text x="400" y="430" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#c92f69">Demo data only</text>
+</svg>
