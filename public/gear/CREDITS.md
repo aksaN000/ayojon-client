@@ -4,7 +4,7 @@ The equipment and page photos on Ayojon are by the photographers below, used und
 
 | Photo | File | Author | Licence | Source |
 |---|---|---|---|---|
-| About page: Islampur Road, Old Dhaka | `public/images/about.jpg` | Francisco Anzola | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://commons.wikimedia.org/wiki/File:Early_morning_in_Islampur_road_(31022421440).jpg) |
+| About page: a crew building a pandal for an event | `public/images/about.jpg` | Biswarup Ganguly | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | [link](https://commons.wikimedia.org/wiki/File:Thatching_-_Jheel_Meel_-_Kolkata_2011-12-22_7658.JPG) |
 | Home page banner: a decorated wedding setup | `public/images/hero.jpg` | David Brossard | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [link](https://commons.wikimedia.org/wiki/File:Wedding_in_India_(7707382358).jpg) |
 | Owner section: a storeroom of event equipment | `public/images/owners.jpg` | 1971markus | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [link](https://commons.wikimedia.org/wiki/File:Die_b%C3%B6rse_Wuppertal,_backstage_(2).jpg) |
 | 43 inch LED TV with table stand | `public/gear/led-tv.jpg` | CHG | Public domain | [link](https://commons.wikimedia.org/wiki/File:Mirai_LCD_TV.JPG) |
@@ -47,7 +47,7 @@ The equipment and page photos on Ayojon are by the photographers below, used und
 | Photo booth with instant prints and operator | `public/gear/photo-booth.jpg` | Yullia.Matviikiv | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [link](https://commons.wikimedia.org/wiki/File:Photobox_party_box_side16.jpg) |
 | Plastic chairs with armrests (white) | `public/gear/plastic-chair.jpg` | Hrrg123 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [link](https://commons.wikimedia.org/wiki/File:Plastic_chairs_openair.jpg) |
 | Plate compactor (petrol) | `public/gear/plate-compactor.jpg` | Mr.checker | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [link](https://commons.wikimedia.org/wiki/File:Plate_compactor.jpg) |
-| PlayStation 5 with two controllers | `public/gear/ps5-console.jpg` | Toukai1017 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [link](https://commons.wikimedia.org/wiki/File:PS5_Stand.jpg) |
+| PlayStation 5 with GTA VI and two controllers | `public/gear/ps5-console.jpg` | Toukai1017 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [link](https://commons.wikimedia.org/wiki/File:PS5_Stand.jpg) |
 | Portable gas camping stove with pot set | `public/gear/camping-stove.jpg` | fxnn | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [link](https://www.flickr.com/photos/10696535@N06/1386923112) |
 | Portable inverter generator 3 kVA | `public/gear/portable-generator-3kva.jpg` | TaurusEmerald | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [link](https://commons.wikimedia.org/wiki/File:DeWalt_Gas-Powered_Portable_Generator.jpg) |
 | Power knapsack sprayer, 20 litre | `public/gear/knapsack-sprayer.jpg` | 玄史生 | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [link](https://commons.wikimedia.org/wiki/File:Field_Sprayer_Display_on_Ground_20121006.jpg) |

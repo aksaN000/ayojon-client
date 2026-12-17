@@ -27,7 +27,7 @@ export default function AboutPage() {
       <div className="mx-auto max-w-7xl px-4 pt-14 sm:px-6">
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[1.6rem] bg-muted">
-            <Image src="/images/about.jpg" alt="A busy street scene in Bangladesh" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+            <Image src="/images/about.jpg" alt="A crew building a large bamboo and thatch pandal for an event" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
           </div>
           <div>
             <h2 className="text-3xl font-bold leading-tight">Renting is everywhere. Trust is not.</h2>
