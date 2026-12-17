@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 
 const PERKS = [
   { icon: Banknote, text: "Set your own rental price, deposit and terms" },
-  { icon: Camera, text: "Handover photos protect your equipment" },
+  { icon: Camera, text: "Pickup codes and photos protect your equipment" },
   { icon: BadgeCheck, text: "A verified badge that renters trust" },
 ];
 

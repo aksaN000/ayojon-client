@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 const VALUES = [
-  { icon: Scale, title: "Fair to both sides", text: "Customers see the full price and the rules. Owners are protected by deposits and photo evidence." },
+  { icon: Scale, title: "Fair to both sides", text: "Customers see the full price and the rules. Owners are protected by deposits, pickup and return codes, and photo evidence." },
   { icon: Sparkles, title: "Built for local needs", text: "Holud and walima gear, generators for load-shedding, tools for a roof casting and farm machines for the season." },
   { icon: HeartHandshake, title: "Trust you can check", text: "Verified owners, reviews only from completed rentals, and payments that go through the platform." },
 ];

@@ -5,8 +5,8 @@ import SectionHeading from "@/components/SectionHeading";
 export const STEPS = [
   { icon: CalendarSearch, title: "Pick your dates", text: "Choose the gear, your rental dates and how many you need. You see exactly how many are free each day." },
   { icon: CreditCard, title: "Pay securely", text: "See the full rental price with delivery and the refundable deposit, then pay by card through Stripe." },
-  { icon: PackageCheck, title: "Handover with photos", text: "The owner delivers or you pick up. Both sides agree the condition with timestamped photos." },
-  { icon: Undo2, title: "Return and get your deposit", text: "After return, the deposit comes back to your card. Any claim needs photos and a reason." },
+  { icon: PackageCheck, title: "Handover with your code", text: "The owner delivers or you pick up. You give your pickup code, and the condition is recorded with timestamped photos." },
+  { icon: Undo2, title: "Return and get your deposit", text: "Give your return code when you hand it back, and the deposit comes back to your card. Any claim needs photos and a reason." },
 ];
 
 export default function HowItWorks() {
