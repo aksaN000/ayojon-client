@@ -23,7 +23,7 @@ export const CATEGORY_META: Record<(typeof CATEGORIES)[number], { icon: LucideIc
   "Event Equipment": { icon: Armchair, blurb: "Chairs, tables, shamiana and stages", photo: "/gear/stage-platform.jpg" },
   "Decoration & Party": { icon: PartyPopper, blurb: "Stage sofas, fairy lights, bouncy castles and photo booths", photo: "/gear/stage-sofa.jpg" },
   "Catering & Kitchen": { icon: CookingPot, blurb: "Deg pots, chafing dishes, BBQ grills and cool boxes", photo: "/gear/chafing-dish.jpg" },
-  "Sound & Lighting": { icon: Speaker, blurb: "PA systems, microphones, stage lights and fog machines", photo: "/gear/moving-head-light.jpg" },
+  "Sound & Lighting": { icon: Speaker, blurb: "PA systems, microphones, stage lights and fog machines", photo: "/gear/wireless-microphone.jpg" },
   "Power & Generators": { icon: Zap, blurb: "Generators, IPS, coolers and fans for load-shedding", photo: "/gear/generator-20kva.jpg" },
   "Photography Equipment": { icon: Camera, blurb: "Cameras, lenses, drones, gimbals and studio lights", photo: "/gear/mirrorless-camera.jpg" },
   Electronics: { icon: Cpu, blurb: "Projectors, TVs, laptops and game consoles", photo: "/gear/projector.jpg" },
