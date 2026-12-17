@@ -8,8 +8,9 @@ import AvailabilityStrip from "@/components/equipment/AvailabilityStrip";
 import { AvailabilityBadge } from "@/components/equipment/EquipmentCard";
 import FavoriteButton from "@/components/equipment/FavoriteButton";
 import PaymentCancelledToast from "@/components/equipment/PaymentCancelledToast";
+import ReviewsSection from "@/components/equipment/ReviewsSection";
 import PhotoCreditLine from "@/components/PhotoCredit";
-import { RatingSummary, Stars } from "@/components/equipment/Rating";
+import { RatingSummary } from "@/components/equipment/Rating";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -182,32 +183,7 @@ export default async function EquipmentPage({ params }: PageProps<"/equipment/[i
             </div>
           </section>
 
-          <section className="mt-12">
-            <h2 className="text-2xl font-bold">Reviews</h2>
-            {reviews.length === 0 ? (
-              <p className="mt-3 text-muted-foreground">No reviews yet. Reviews appear after completed rentals.</p>
-            ) : (
-              <ul className="mt-5 space-y-4">
-                {reviews.map((review) => (
-                  <li key={review._id} className="rounded-[1.4rem] border bg-card p-5">
-                    <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        <Avatar className="size-9">
-                          <AvatarFallback className="bg-secondary text-xs font-semibold">{initials(review.customer.name)}</AvatarFallback>
-                        </Avatar>
-                        <div>
-                          <p className="text-sm font-semibold">{review.customer.name}</p>
-                          <p className="text-xs text-muted-foreground">{formatDay(review.createdAt)}</p>
-                        </div>
-                      </div>
-                      <Stars value={review.rating} />
-                    </div>
-                    <p className="mt-3 text-sm leading-relaxed">{review.comment}</p>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
+          <ReviewsSection reviews={reviews} average={item.ratingAvg} total={item.ratingCount} />
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
