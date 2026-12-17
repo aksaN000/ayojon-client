@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: PageProps<"/equipment/[id]">)
 function Info({ icon: Icon, label, value }: { icon: typeof Tag; label: string; value: React.ReactNode }) {
   return (
     <div className="flex gap-3 rounded-[1.2rem] border bg-card p-4">
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-turmeric/20">
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-turmeric/20 dark:text-turmeric">
         <Icon className="size-4" />
       </span>
       <div className="min-w-0">
@@ -178,7 +178,7 @@ export default async function EquipmentPage({ params }: PageProps<"/equipment/[i
           <section className="mt-10">
             <h2 className="text-2xl font-bold">Availability for the next 6 weeks</h2>
             <p className="mt-1 text-sm text-muted-foreground">Units free on each day, including the days kept for cleaning.</p>
-            <div className="mt-4 max-w-xl">
+            <div className="mt-5">
               <AvailabilityStrip equipmentId={item._id} total={item.totalQuantity} />
             </div>
           </section>
