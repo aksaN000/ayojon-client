@@ -8,6 +8,7 @@ import AvailabilityStrip from "@/components/equipment/AvailabilityStrip";
 import { AvailabilityBadge } from "@/components/equipment/EquipmentCard";
 import FavoriteButton from "@/components/equipment/FavoriteButton";
 import PaymentCancelledToast from "@/components/equipment/PaymentCancelledToast";
+import PhotoCreditLine from "@/components/PhotoCredit";
 import { RatingSummary, Stars } from "@/components/equipment/Rating";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -107,6 +108,8 @@ export default async function EquipmentPage({ params }: PageProps<"/equipment/[i
               )}
             </div>
           </div>
+
+          <PhotoCreditLine url={item.image} className="mt-2 px-2" />
 
           <h1 className="mt-8 text-3xl font-bold leading-tight sm:text-4xl">{item.name}</h1>
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
