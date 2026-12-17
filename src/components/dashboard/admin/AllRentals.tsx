@@ -1,0 +1,97 @@
+"use client";
+
+import { Search } from "lucide-react";
+import { useState } from "react";
+import Pagination from "@/components/Pagination";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { BOOKING_STATUS, formatDay, PAYMENT_STATUS, taka } from "@/lib/format";
+import type { Booking, BookingStatus, Paginated } from "@/lib/types";
+import { useApiData } from "@/lib/use-api-data";
+import { StatusBadge, TableCard } from "../ui";
+
+const FILTERS: BookingStatus[] = ["confirmed", "handed_over", "completed", "cancelled"];
+
+export default function AllRentals() {
+  const [page, setPage] = useState(1);
+  const [status, setStatus] = useState("all");
+  const [search, setSearch] = useState("");
+  const [query, setQuery] = useState("");
+  const qs = new URLSearchParams({ page: String(page), limit: "15" });
+  if (status !== "all") qs.set("status", status);
+  if (query) qs.set("search", query);
+  const { data, error } = useApiData<Paginated<Booking>>(`/admin/rentals?${qs}`);
+
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <form className="relative flex-1" onSubmit={(e) => { e.preventDefault(); setPage(1); setQuery(search.trim()); }}>
+          <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search equipment, customer or owner" className="h-10 pl-9" aria-label="Search rentals" />
+        </form>
+        <Select value={status} onValueChange={(v) => { setPage(1); setStatus(v); }}>
+          <SelectTrigger className="w-full data-[size=default]:h-10 sm:w-52" aria-label="Filter by status">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All statuses</SelectItem>
+            {FILTERS.map((s) => <SelectItem key={s} value={s}>{BOOKING_STATUS[s].label}</SelectItem>)}
+          </SelectContent>
+        </Select>
+      </div>
+
+      {error ? (
+        <p className="rounded-2xl border border-dashed p-8 text-center text-muted-foreground">{error}</p>
+      ) : !data ? (
+        <Skeleton className="h-96 w-full rounded-2xl" />
+      ) : (
+        <>
+          <TableCard>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Customer</TableHead>
+                  <TableHead>Owner</TableHead>
+                  <TableHead>Equipment</TableHead>
+                  <TableHead>Rental duration</TableHead>
+                  <TableHead className="text-right">Amount</TableHead>
+                  <TableHead>Payment</TableHead>
+                  <TableHead>Booking</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {data.items.map((b) => (
+                  <TableRow key={b._id}>
+                    <TableCell>
+                      <p className="font-medium">{b.customer.name}</p>
+                      <p className="text-xs text-muted-foreground">{b.customer.email}</p>
+                    </TableCell>
+                    <TableCell>
+                      <p className="font-medium">{b.owner.name}</p>
+                      <p className="text-xs text-muted-foreground">{b.owner.email}</p>
+                    </TableCell>
+                    <TableCell>
+                      <p className="line-clamp-1">{b.equipment.name}</p>
+                      <p className="text-xs text-muted-foreground">Qty {b.quantity}</p>
+                    </TableCell>
+                    <TableCell className="whitespace-nowrap">
+                      {formatDay(b.startDate, { year: undefined })} to {formatDay(b.endDate)}
+                      <p className="text-xs text-muted-foreground">{b.price.days} {b.price.days === 1 ? "day" : "days"}</p>
+                    </TableCell>
+                    <TableCell className="text-right font-medium tabular-nums">{taka(b.price.total)}</TableCell>
+                    <TableCell><StatusBadge tone={PAYMENT_STATUS[b.paymentStatus].tone}>{PAYMENT_STATUS[b.paymentStatus].label}</StatusBadge></TableCell>
+                    <TableCell><StatusBadge tone={BOOKING_STATUS[b.status].tone}>{BOOKING_STATUS[b.status].label}</StatusBadge></TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableCard>
+          <Pagination page={data.page} pages={data.pages} onChange={setPage} />
+          <p className="text-sm text-muted-foreground">{data.total} rentals in total</p>
+        </>
+      )}
+    </div>
+  );
+}
