@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, Sora } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import { Suspense } from "react";
 import WelcomeToast from "@/components/auth/WelcomeToast";
 import Footer from "@/components/layout/Footer";
@@ -8,8 +8,8 @@ import Navbar from "@/components/layout/Navbar";
 import Providers from "@/components/Providers";
 import "./globals.css";
 
-const sora = Sora({ variable: "--font-sora", subsets: ["latin"] });
-const dmSans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"] });
+const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"] });
+const instrument = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: { default: "Ayojon | Event and equipment rental in Bangladesh", template: "%s | Ayojon" },
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${sora.variable} ${dmSans.variable} h-full antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${bricolage.variable} ${instrument.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <Providers>
           <Navbar />
