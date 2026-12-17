@@ -1,4 +1,4 @@
-import { BadgeCheck, Ban, Camera, CalendarCheck2, CreditCard, PackageCheck, ReceiptText, Undo2 } from "lucide-react";
+import { BadgeCheck, Ban, CalendarCheck2, Camera, CreditCard, KeyRound, PackageCheck, ReceiptText, Undo2 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
@@ -7,20 +7,21 @@ import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: "How it works",
-  description: "How renting, payment, handover photos and refundable deposits work on Ayojon.",
+  description: "How renting, payment, pickup and return codes, handover photos and refundable deposits work on Ayojon.",
 };
 
 const CUSTOMER = [
   { icon: CalendarCheck2, title: "Check live stock", text: "Pick dates and a quantity. Ayojon counts every confirmed booking, so the number you see is the number that is actually free on those days." },
   { icon: ReceiptText, title: "See the full price", text: "Rental, delivery, setup or operator, and the refundable deposit are added up before you pay. Prices are in taka, with nothing to negotiate." },
   { icon: CreditCard, title: "Pay with Stripe", text: "Your items are held for 30 minutes while you pay by card. If you do not finish, the hold is released automatically." },
+  { icon: KeyRound, title: "Give your code at pickup and return", text: "My Rentals shows a pickup code and a return code. Give each one to the owner only when the items reach you and when you hand them back. Without your code the owner cannot record either step." },
   { icon: Undo2, title: "Get your deposit back", text: "After the return, the deposit goes back to your card. An owner can only keep part of it with photos and a written reason." },
 ];
 
 const OWNER = [
   { icon: BadgeCheck, title: "Get verified", text: "Upload your NID or trade licence. Our admins check it and add the verified badge to every listing." },
-  { icon: PackageCheck, title: "List with your own terms", text: "Set price per day, week or month, quantity, buffer days for cleaning, delivery fee, setup or operator fee and a cancellation policy." },
-  { icon: Camera, title: "Hand over with photos", text: "Photograph the gear at handover and return. The photos are timestamped and settle any dispute about damage." },
+  { icon: PackageCheck, title: "List with your own terms", text: "Set price per hour, day, week or month, quantity, buffer days for cleaning, delivery fee, setup or operator fee and a cancellation policy." },
+  { icon: Camera, title: "Hand over with the renter's code", text: "At delivery, enter the renter's pickup code and add condition photos; at return, enter their return code. The code proves the renter was there, and the timestamped photos settle any dispute about damage." },
   { icon: Ban, title: "Never double booked", text: "Bookings are checked inside a database transaction, so two customers can never take the last of your stock at the same time." },
 ];
 
@@ -31,7 +32,7 @@ function Steps({ title, items, id }: { title: string; items: typeof CUSTOMER; id
       <ol className="mt-8 space-y-0">
         {items.map(({ icon: Icon, title: stepTitle, text }, i) => (
           <Reveal key={stepTitle} delay={i * 0.06}>
-            <li className="relative flex gap-5 pb-8 last:pb-0">
+            <li className={i < items.length - 1 ? "relative flex gap-5 pb-8" : "relative flex gap-5"}>
               {i < items.length - 1 && <span aria-hidden="true" className="absolute bottom-0 left-5 top-12 border-l-2 border-dashed border-turmeric/60" />}
               <span className="relative flex size-10 shrink-0 items-center justify-center rounded-xl bg-foreground text-background">
                 <Icon className="size-5" />
@@ -62,7 +63,7 @@ export default function HowItWorksPage() {
         crumb="How it works"
         title="How renting on Ayojon"
         highlight="works"
-        description="Most equipment in Bangladesh is still rented through phone calls and a 50% cash advance. Ayojon replaces that with live stock, fixed rental prices, card payments and photo evidence at handover."
+        description="Most equipment in Bangladesh is still rented through phone calls and a 50% cash advance. Ayojon replaces that with live stock, fixed rental prices, card payments, and pickup and return codes backed by photos."
       />
       <div className="mx-auto max-w-7xl px-4 pt-14 sm:px-6">
         <div className="grid gap-5 lg:grid-cols-2">
