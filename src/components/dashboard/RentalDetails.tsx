@@ -1,8 +1,9 @@
 "use client";
 
-import { ArrowUpRight, CalendarRange, MapPin, Phone, UserRound } from "lucide-react";
+import { ArrowUpRight, CalendarRange, MapPin, Phone, ReceiptText, UserRound } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { BOOKING_STATUS, formatDateTime, paymentBadge, RENTAL_LABEL, rentalDates, rentalLength, taka } from "@/lib/format";
 import { imageSrc } from "@/lib/images";
@@ -148,6 +149,11 @@ function Details({ booking, viewer }: { booking: Booking; viewer: Viewer }) {
             <Row label="Refundable deposit" value={taka(price.deposit)} />
             <Row label="Total paid" value={taka(price.total)} strong />
           </div>
+          <Button asChild variant="outline" className="w-full">
+            <Link href={`/invoice/${booking._id}`}>
+              <ReceiptText /> View invoice
+            </Link>
+          </Button>
         </Section>
 
         <Section title="Progress">

@@ -73,6 +73,9 @@ export default function PaymentResult({ sessionId }: { sessionId: string | null 
           <Link href="/dashboard/rentals">View my rentals</Link>
         </Button>
         <Button asChild variant="outline">
+          <Link href={`/invoice/${booking._id}`}>View invoice</Link>
+        </Button>
+        <Button asChild variant="ghost">
           <Link href="/equipment">Browse more equipment</Link>
         </Button>
       </div>
