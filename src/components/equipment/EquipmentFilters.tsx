@@ -89,7 +89,7 @@ function FilterFields({ counts }: { counts: Partial<Record<string, number>> }) {
       </Group>
 
       <Group title="Rental type">
-        <div className="grid grid-cols-4 gap-1 rounded-xl bg-muted p-1">
+        <div className="grid grid-cols-5 gap-0.5 rounded-xl bg-muted p-1">
           {[null, ...RENTAL_TYPES].map((option) => {
             const selected = (option ?? undefined) === rentalType;
             return (
@@ -99,7 +99,7 @@ function FilterFields({ counts }: { counts: Partial<Record<string, number>> }) {
                 aria-pressed={selected}
                 onClick={() => update({ rentalType: option })}
                 className={cn(
-                  "rounded-lg py-1.5 text-xs font-medium transition",
+                  "rounded-lg px-0.5 py-1.5 text-[11px] font-medium transition",
                   selected ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground",
                 )}
               >

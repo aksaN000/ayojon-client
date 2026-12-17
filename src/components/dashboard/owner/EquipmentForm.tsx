@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { DISTRICTS } from "@/lib/districts";
-import { POLICY_TEXT, RENTAL_LABEL } from "@/lib/format";
+import { POLICY_TEXT, RENTAL_LABEL, RENTAL_UNIT } from "@/lib/format";
 import { CATEGORIES, CONDITIONS, type Equipment, RENTAL_TYPES } from "@/lib/types";
 import { sendJson } from "@/lib/use-api";
 
@@ -183,7 +183,7 @@ export default function EquipmentForm({
             <TextField control={control} name="area" label="Area" placeholder="e.g. Mirpur 10" />
             {select("district", "District", asOptions(DISTRICTS))}
             <TextField control={control} name="rentalPrice" label="Rental price (৳)" type="number" min={1} />
-            {select("rentalType", "Rental type", RENTAL_TYPES.map((value) => ({ value, label: `${RENTAL_LABEL[value]} (price per ${value === "daily" ? "day" : value === "weekly" ? "week" : "month"})` })))}
+            {select("rentalType", "Rental type", RENTAL_TYPES.map((value) => ({ value, label: `${RENTAL_LABEL[value]} (price per ${RENTAL_UNIT[value]})` })))}
             <TextField control={control} name="totalQuantity" label="Available quantity" type="number" min={1} description="How many identical units you have" />
             <TextField control={control} name="bufferDays" label="Buffer days after each rental" type="number" min={0} description="Days kept free for cleaning or teardown" />
             <TextField control={control} name="deposit" label="Refundable deposit (৳)" type="number" min={0} />
