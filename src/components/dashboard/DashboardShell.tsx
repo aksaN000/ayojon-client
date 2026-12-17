@@ -88,7 +88,7 @@ export default function DashboardShell({
     .sort((a, b) => b.length - a.length)[0];
 
   return (
-    <SidebarProvider className="min-h-[calc(100svh-4rem)]">
+    <SidebarProvider className="min-h-[calc(100svh-4rem)] [--sidebar-width:15rem]! 2xl:[--sidebar-width:16rem]!">
       <Sidebar className="top-16 !h-[calc(100svh-4rem)]">
         <SidebarContent>
           <SidebarGroup>
@@ -128,7 +128,7 @@ export default function DashboardShell({
           <SidebarTrigger />
           <span className="text-sm font-medium">{nav.title} menu</span>
         </div>
-        <div className="w-full px-4 py-8 sm:px-6 lg:px-10">{children}</div>
+        <div className="w-full px-4 py-8 sm:px-6 xl:px-8 2xl:px-10">{children}</div>
       </SidebarInset>
     </SidebarProvider>
   );

@@ -20,7 +20,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { BOOKING_STATUS, CLAIM_STATUS, formatDay, paymentBadge, rentalLength, taka, todayKey } from "@/lib/format";
+import { BOOKING_STATUS, CLAIM_STATUS, paymentBadge, rentalLength, tableDay, taka, todayKey } from "@/lib/format";
 import { imageSrc } from "@/lib/images";
 import type { Booking, Paginated } from "@/lib/types";
 import { sendJson } from "@/lib/use-api";
@@ -69,7 +69,6 @@ export default function MyRentals() {
               <TableHead className="text-right">Total amount</TableHead>
               <TableHead>Payment</TableHead>
               <TableHead>Booking</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -79,7 +78,7 @@ export default function MyRentals() {
               const canCancel = booking.status === "confirmed" && booking.startDate.slice(0, 10) > todayKey();
               return (
                 <TableRow key={booking._id}>
-                  <TableCell className="min-w-56 max-w-64 whitespace-normal">
+                  <TableCell className="min-w-48 max-w-60 whitespace-normal">
                     <div className="flex items-center gap-3">
                       <div className="relative size-11 shrink-0 overflow-hidden rounded-lg bg-muted">
                         <Image src={imageSrc(booking.equipment.image)} alt="" fill sizes="44px" className="object-cover" />
@@ -92,17 +91,17 @@ export default function MyRentals() {
                       </div>
                     </div>
                   </TableCell>
-                  <TableCell className="whitespace-nowrap">{formatDay(booking.startDate)}</TableCell>
+                  <TableCell className="whitespace-nowrap">{tableDay(booking.startDate)}</TableCell>
                   <TableCell className="whitespace-nowrap">
-                    {formatDay(booking.endDate)}
+                    {tableDay(booking.endDate)}
                     <p className="text-xs text-muted-foreground">{rentalLength(booking)}</p>
                   </TableCell>
-                  <TableCell className="whitespace-nowrap text-muted-foreground">{formatDay(booking.createdAt)}</TableCell>
+                  <TableCell className="whitespace-nowrap text-muted-foreground">{tableDay(booking.createdAt)}</TableCell>
                   <TableCell className="text-right font-medium tabular-nums">{taka(booking.price.total)}</TableCell>
                   <TableCell>
                     <StatusBadge tone={payment.tone}>{payment.label}</StatusBadge>
                   </TableCell>
-                  <TableCell className="min-w-36 whitespace-normal">
+                  <TableCell className="min-w-44 whitespace-normal">
                     <StatusBadge tone={status.tone}>{status.label}</StatusBadge>
                     {booking.overdue && <p className="mt-1 text-xs font-medium text-destructive">Overdue: please return it to the owner</p>}
                     {booking.claim && (
@@ -111,9 +110,7 @@ export default function MyRentals() {
                         {booking.claim.decision ? `${taka(booking.claim.decision.keep)} kept of ${taka(booking.claim.amount)}` : taka(booking.claim.amount)}
                       </p>
                     )}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <div className="flex flex-col items-end gap-1.5">
+                    <div className="mt-2 flex flex-wrap items-center gap-1.5 empty:hidden">
                       {(booking.status === "confirmed" || booking.status === "handed_over") && <RentalCode booking={booking} />}
                       {booking.claim && <ClaimDialog booking={booking} onDone={reload} />}
                       {booking.status === "completed" && !booking.reviewed && <ReviewDialog booking={booking} onDone={reload} />}
@@ -140,7 +137,6 @@ export default function MyRentals() {
                           </AlertDialogContent>
                         </AlertDialog>
                       )}
-                      {booking.status === "cancelled" && <span className="text-xs text-muted-foreground">-</span>}
                     </div>
                   </TableCell>
                 </TableRow>

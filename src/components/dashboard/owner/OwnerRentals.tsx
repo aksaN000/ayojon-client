@@ -56,7 +56,6 @@ export default function OwnerRentals() {
               <TableHead className="text-right">Booking amount</TableHead>
               <TableHead>Payment</TableHead>
               <TableHead>Booking</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -65,19 +64,19 @@ export default function OwnerRentals() {
               const payment = paymentBadge(booking);
               return (
                 <TableRow key={booking._id}>
-                  <TableCell>
+                  <TableCell className="max-w-36 whitespace-normal 2xl:max-w-48">
                     <p className="font-medium">{booking.customer.name}</p>
-                    <p className="text-xs text-muted-foreground">{booking.seed ? "Sample booking, no real number" : booking.contactNumber}</p>
-                    <p className="max-w-48 truncate text-xs text-muted-foreground" title={booking.deliveryAddress}>
+                    <p className="text-xs text-muted-foreground">{booking.seed ? "Sample booking" : booking.contactNumber}</p>
+                    <p className="truncate text-xs text-muted-foreground" title={booking.deliveryAddress}>
                       {booking.delivery ? "Deliver to " : "Pickup, "}
                       {booking.deliveryAddress}
                     </p>
                   </TableCell>
-                  <TableCell>
-                    <p className="line-clamp-1 font-medium">{booking.equipment.name}</p>
+                  <TableCell className="min-w-40 max-w-52 whitespace-normal">
+                    <p className="line-clamp-2 font-medium leading-snug">{booking.equipment.name}</p>
                     <p className="text-xs text-muted-foreground">{booking.equipment.category}{booking.withService ? " · with service" : ""}</p>
                   </TableCell>
-                  <TableCell className="whitespace-nowrap">
+                  <TableCell className="min-w-28 whitespace-normal 2xl:whitespace-nowrap">
                     {rentalDates(booking, { short: true })}
                     <p className="text-xs text-muted-foreground">{rentalLength(booking)}</p>
                   </TableCell>
@@ -87,7 +86,7 @@ export default function OwnerRentals() {
                     <p className="text-xs text-muted-foreground">incl. {taka(booking.price.deposit)} deposit</p>
                   </TableCell>
                   <TableCell><StatusBadge tone={payment.tone}>{payment.label}</StatusBadge></TableCell>
-                  <TableCell>
+                  <TableCell className="min-w-36 whitespace-normal">
                     <StatusBadge tone={status.tone}>{status.label}</StatusBadge>
                     {booking.overdue && <p className="mt-1 text-xs font-medium text-destructive">Overdue: record the return or wait for an admin</p>}
                     {booking.claim && (
@@ -95,34 +94,33 @@ export default function OwnerRentals() {
                         {CLAIM_STATUS[booking.claim.status].label}: {taka(booking.claim.decision ? booking.claim.decision.keep : booking.claim.amount)}
                       </p>
                     )}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <div className="flex justify-end gap-2">
-                      {booking.status === "confirmed" && (
-                        <>
-                          <ConditionDialog booking={booking} kind="handover" onDone={reload} />
-                          <AlertDialog>
-                            <AlertDialogTrigger asChild>
-                              <Button size="sm" variant="ghost" className="text-destructive hover:text-destructive">Cancel</Button>
-                            </AlertDialogTrigger>
-                            <AlertDialogContent>
-                              <AlertDialogHeader>
-                                <AlertDialogTitle>Cancel this rental?</AlertDialogTitle>
-                                <AlertDialogDescription>
-                                  {booking.customer.name} gets a full refund of {taka(booking.price.total)}. Only cancel if you really cannot supply the equipment; the renter has already paid.
-                                </AlertDialogDescription>
-                              </AlertDialogHeader>
-                              <AlertDialogFooter>
-                                <AlertDialogCancel>Keep rental</AlertDialogCancel>
-                                <AlertDialogAction variant="destructive" onClick={() => cancel(booking)}>Cancel and refund</AlertDialogAction>
-                              </AlertDialogFooter>
-                            </AlertDialogContent>
-                          </AlertDialog>
-                        </>
-                      )}
-                      {booking.status === "handed_over" && <ConditionDialog booking={booking} kind="return" onDone={reload} />}
-                      {!["confirmed", "handed_over"].includes(booking.status) && <span className="text-xs text-muted-foreground">-</span>}
-                    </div>
+                    {["confirmed", "handed_over"].includes(booking.status) && (
+                      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                        {booking.status === "confirmed" && (
+                          <>
+                            <ConditionDialog booking={booking} kind="handover" onDone={reload} />
+                            <AlertDialog>
+                              <AlertDialogTrigger asChild>
+                                <Button size="sm" variant="ghost" className="text-destructive hover:text-destructive">Cancel</Button>
+                              </AlertDialogTrigger>
+                              <AlertDialogContent>
+                                <AlertDialogHeader>
+                                  <AlertDialogTitle>Cancel this rental?</AlertDialogTitle>
+                                  <AlertDialogDescription>
+                                    {booking.customer.name} gets a full refund of {taka(booking.price.total)}. Only cancel if you really cannot supply the equipment; the renter has already paid.
+                                  </AlertDialogDescription>
+                                </AlertDialogHeader>
+                                <AlertDialogFooter>
+                                  <AlertDialogCancel>Keep rental</AlertDialogCancel>
+                                  <AlertDialogAction variant="destructive" onClick={() => cancel(booking)}>Cancel and refund</AlertDialogAction>
+                                </AlertDialogFooter>
+                              </AlertDialogContent>
+                            </AlertDialog>
+                          </>
+                        )}
+                        {booking.status === "handed_over" && <ConditionDialog booking={booking} kind="return" onDone={reload} />}
+                      </div>
+                    )}
                   </TableCell>
                 </TableRow>
               );

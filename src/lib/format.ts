@@ -16,6 +16,11 @@ export function formatDay(value: string | Date, options: Intl.DateTimeFormatOpti
   return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC", ...options }).format(date);
 }
 
+export function tableDay(value: string | Date) {
+  const sameYear = formatDay(value, { day: undefined, month: undefined }) === String(new Date().getUTCFullYear());
+  return formatDay(value, sameYear ? { year: undefined } : {});
+}
+
 export function formatDateTime(value: string | Date) {
   return new Intl.DateTimeFormat("en-GB", {
     day: "numeric",

@@ -89,13 +89,13 @@ export default function MyEquipment() {
         <TableBody>
           {data.map((item) => (
             <TableRow key={item._id}>
-              <TableCell>
+              <TableCell className="min-w-56 max-w-72 whitespace-normal">
                 <div className="flex items-center gap-3">
                   <div className="relative size-11 shrink-0 overflow-hidden rounded-lg bg-muted">
                     <Image src={imageSrc(item.image)} alt="" fill sizes="44px" className="object-cover" />
                   </div>
                   <div className="min-w-0">
-                    <p className="line-clamp-1 font-medium">{item.name}</p>
+                    <p className="line-clamp-2 font-medium leading-snug">{item.name}</p>
                     <p className="text-xs text-muted-foreground">{plural(item.bookingCount, "rental")} · {item.location.area}</p>
                   </div>
                 </div>

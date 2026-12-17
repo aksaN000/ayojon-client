@@ -83,22 +83,21 @@ export default function AllRentals() {
                   <TableHead className="text-right">Amount</TableHead>
                   <TableHead>Payment</TableHead>
                   <TableHead>Booking</TableHead>
-                  <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {data.items.map((b) => (
                   <TableRow key={b._id}>
-                    <TableCell>
-                      <p className="font-medium">{b.customer.name}</p>
-                      <p className="text-xs text-muted-foreground">{b.customer.email}</p>
+                    <TableCell className="max-w-36 2xl:max-w-48">
+                      <p className="truncate font-medium">{b.customer.name}</p>
+                      <p className="truncate text-xs text-muted-foreground" title={b.customer.email}>{b.customer.email}</p>
                     </TableCell>
-                    <TableCell>
-                      <p className="font-medium">{b.owner.name}</p>
-                      <p className="text-xs text-muted-foreground">{b.owner.email}</p>
+                    <TableCell className="max-w-36 2xl:max-w-48">
+                      <p className="truncate font-medium">{b.owner.name}</p>
+                      <p className="truncate text-xs text-muted-foreground" title={b.owner.email}>{b.owner.email}</p>
                     </TableCell>
-                    <TableCell>
-                      <p className="line-clamp-1">{b.equipment.name}</p>
+                    <TableCell className="min-w-40 max-w-52 whitespace-normal">
+                      <p className="line-clamp-2 leading-snug">{b.equipment.name}</p>
                       <p className="text-xs text-muted-foreground">Qty {b.quantity}</p>
                     </TableCell>
                     <TableCell className="whitespace-nowrap">
@@ -107,31 +106,31 @@ export default function AllRentals() {
                     </TableCell>
                     <TableCell className="text-right font-medium tabular-nums">{taka(b.price.total)}</TableCell>
                     <TableCell><StatusBadge tone={paymentBadge(b).tone}>{paymentBadge(b).label}</StatusBadge></TableCell>
-                    <TableCell><StatusBadge tone={BOOKING_STATUS[b.status].tone}>{BOOKING_STATUS[b.status].label}</StatusBadge></TableCell>
-                    <TableCell className="text-right">
-                      {b.status === "confirmed" ? (
-                        <AlertDialog>
-                          <AlertDialogTrigger asChild>
-                            <Button size="sm" variant="outline">Cancel</Button>
-                          </AlertDialogTrigger>
-                          <AlertDialogContent>
-                            <AlertDialogHeader>
-                              <AlertDialogTitle>Cancel this rental for both sides?</AlertDialogTitle>
-                              <AlertDialogDescription>
-                                {b.customer.name} gets a full refund of {taka(b.price.total)} and {b.owner.name}&apos;s stock is released. Use this for
-                                disputes or when an owner cannot supply the equipment.
-                              </AlertDialogDescription>
-                            </AlertDialogHeader>
-                            <AlertDialogFooter>
-                              <AlertDialogCancel>Keep rental</AlertDialogCancel>
-                              <AlertDialogAction variant="destructive" onClick={() => cancel(b)}>
-                                Cancel and refund
-                              </AlertDialogAction>
-                            </AlertDialogFooter>
-                          </AlertDialogContent>
-                        </AlertDialog>
-                      ) : (
-                        <span className="text-xs text-muted-foreground">-</span>
+                    <TableCell>
+                      <StatusBadge tone={BOOKING_STATUS[b.status].tone}>{BOOKING_STATUS[b.status].label}</StatusBadge>
+                      {b.status === "confirmed" && (
+                        <div className="mt-2">
+                          <AlertDialog>
+                            <AlertDialogTrigger asChild>
+                              <Button size="sm" variant="outline">Cancel</Button>
+                            </AlertDialogTrigger>
+                            <AlertDialogContent>
+                              <AlertDialogHeader>
+                                <AlertDialogTitle>Cancel this rental for both sides?</AlertDialogTitle>
+                                <AlertDialogDescription>
+                                  {b.customer.name} gets a full refund of {taka(b.price.total)} and {b.owner.name}&apos;s stock is released. Use this for
+                                  disputes or when an owner cannot supply the equipment.
+                                </AlertDialogDescription>
+                              </AlertDialogHeader>
+                              <AlertDialogFooter>
+                                <AlertDialogCancel>Keep rental</AlertDialogCancel>
+                                <AlertDialogAction variant="destructive" onClick={() => cancel(b)}>
+                                  Cancel and refund
+                                </AlertDialogAction>
+                              </AlertDialogFooter>
+                            </AlertDialogContent>
+                          </AlertDialog>
+                        </div>
                       )}
                     </TableCell>
                   </TableRow>

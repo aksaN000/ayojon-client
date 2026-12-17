@@ -118,13 +118,13 @@ export default function AllEquipment() {
               <TableBody>
                 {data.items.map((item) => (
                   <TableRow key={item._id}>
-                    <TableCell>
+                    <TableCell className="min-w-56 max-w-72 whitespace-normal">
                       <div className="flex items-center gap-3">
                         <div className="relative size-11 shrink-0 overflow-hidden rounded-lg bg-muted">
                           <Image src={imageSrc(item.image)} alt="" fill sizes="44px" className="object-cover" />
                         </div>
                         <div className="min-w-0">
-                          <Link href={`/equipment/${item._id}`} className="line-clamp-1 font-medium hover:underline">{item.name}</Link>
+                          <Link href={`/equipment/${item._id}`} className="line-clamp-2 font-medium leading-snug hover:underline">{item.name}</Link>
                           <p className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
                             {item.category}
                             {item.status === "pending" && !isBuiltInCategory(item.category) && (
