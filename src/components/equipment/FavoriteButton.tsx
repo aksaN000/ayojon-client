@@ -37,7 +37,7 @@ export default function FavoriteButton({ equipmentId }: { equipmentId: string })
   };
 
   return (
-    <Button variant="outline" size="lg" onClick={toggle} disabled={busy || saved === null} aria-pressed={Boolean(saved)} className="h-11">
+    <Button variant="outline" size="lg" onClick={toggle} disabled={busy || saved === null} aria-pressed={Boolean(saved)} className="h-11 w-full">
       <Heart className={cn("size-4", saved && "fill-maroon text-maroon")} />
       {saved ? "Saved to favourites" : "Add to favourites"}
     </Button>
