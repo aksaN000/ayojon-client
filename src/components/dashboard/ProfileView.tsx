@@ -70,7 +70,7 @@ function VerificationCard({ profile, onDone }: { profile: Profile; onDone: () =>
               ? `Your last document was not accepted: ${note}. Please upload a clearer one.`
               : "Verified owners get a badge on every listing and more bookings. Upload a photo of your NID or trade licence. Only our admins can see it."}
           </p>
-          <ImageField control={form.control} name="documentUrl" label="NID or trade licence" allowLink={false} />
+          <ImageField control={form.control} name="documentUrl" label="NID or trade licence" />
           <Button type="submit" disabled={form.formState.isSubmitting}>
             {form.formState.isSubmitting ? "Submitting..." : "Submit for verification"}
           </Button>

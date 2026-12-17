@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Info } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -13,17 +14,22 @@ import { Field, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet } from
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { DISTRICTS } from "@/lib/districts";
 import { POLICY_TEXT, RENTAL_LABEL, RENTAL_UNIT } from "@/lib/format";
-import { CATEGORIES, CONDITIONS, type Equipment, RENTAL_TYPES } from "@/lib/types";
+import { apiFetch } from "@/lib/api";
+import { CATEGORIES, type CategoryStat, CONDITIONS, type Equipment, RENTAL_TYPES } from "@/lib/types";
 import { sendJson } from "@/lib/use-api";
 
 const whole = (label: string, min: number, max: number) =>
   z.number({ message: `Enter the ${label}` }).int(`${label[0].toUpperCase()}${label.slice(1)} must be a whole number`).min(min, `${label[0].toUpperCase()}${label.slice(1)} must be at least ${min}`).max(max, `${label[0].toUpperCase()}${label.slice(1)} is too high`);
 
+const NEW_CATEGORY = "__new__";
+const CATEGORY_NAME = /^[\p{L}\p{N}][\p{L}\p{N} &,'-]*$/u;
+
 const schema = z
   .object({
     name: z.string().trim().min(3, "Name must be at least 3 characters").max(100, "Name is too long"),
     description: z.string().trim().min(30, "Description must be at least 30 characters").max(2000, "Description is too long"),
-    category: z.enum(CATEGORIES, { message: "Choose a category" }),
+    category: z.string().min(1, "Choose a category"),
+    newCategory: z.string().trim(),
     brand: z.string().trim().min(1, "Enter the brand").max(60),
     model: z.string().trim().min(1, "Enter the model").max(60),
     condition: z.enum(CONDITIONS, { message: "Choose the condition" }),
@@ -42,7 +48,13 @@ const schema = z
     terms: z.string().trim().min(20, "Rental terms must be at least 20 characters").max(2000, "Terms are too long"),
     cancellationPolicy: z.enum(["flexible", "moderate", "strict"]),
   })
-  .refine((v) => v.serviceKind === "none" || v.serviceFee > 0, { message: "Enter the fee for this service", path: ["serviceFee"] });
+  .refine((v) => v.serviceKind === "none" || v.serviceFee > 0, { message: "Enter the fee for this service", path: ["serviceFee"] })
+  .superRefine((v, ctx) => {
+    if (v.category !== NEW_CATEGORY) return;
+    const name = v.newCategory;
+    if (name.length < 3 || name.length > 40) ctx.addIssue({ code: "custom", message: "Category name must be 3 to 40 characters", path: ["newCategory"] });
+    else if (!CATEGORY_NAME.test(name)) ctx.addIssue({ code: "custom", message: "Use letters, numbers, spaces and & , ' - only", path: ["newCategory"] });
+  });
 
 type Values = z.infer<typeof schema>;
 
@@ -50,7 +62,8 @@ function defaults(item?: Equipment): Values {
   return {
     name: item?.name ?? "",
     description: item?.description ?? "",
-    category: item?.category ?? (undefined as unknown as Values["category"]),
+    category: item?.category ?? "",
+    newCategory: "",
     brand: item?.brand ?? "",
     model: item?.model ?? "",
     condition: item?.condition ?? "Good",
@@ -115,13 +128,25 @@ export default function EquipmentForm({
   const editing = Boolean(item);
   const form = useForm<Values>({ resolver: zodResolver(schema), defaultValues: defaults(item) });
   const { control } = form;
-  const [serviceKind, policy] = useWatch({ control, name: ["serviceKind", "cancellationPolicy"] });
+  const [serviceKind, policy, category] = useWatch({ control, name: ["serviceKind", "cancellationPolicy", "category"] });
+  const [categoryNames, setCategoryNames] = useState<string[]>([...CATEGORIES]);
+
+  useEffect(() => {
+    apiFetch<CategoryStat[]>("/equipment/categories")
+      .then((rows) => setCategoryNames(rows.map((row) => row.name)))
+      .catch(() => {});
+  }, []);
+
+  const categoryOptions = [
+    ...asOptions(item && !categoryNames.includes(item.category) ? [...categoryNames, item.category] : categoryNames),
+    { value: NEW_CATEGORY, label: "+ New category" },
+  ];
 
   const onSubmit = async (v: Values) => {
     const payload = {
       name: v.name,
       description: v.description,
-      category: v.category,
+      category: v.category === NEW_CATEGORY ? v.newCategory : v.category,
       brand: v.brand,
       model: v.model,
       condition: v.condition,
@@ -167,12 +192,21 @@ export default function EquipmentForm({
           <TextField control={control} name="name" label="Equipment name" placeholder="e.g. Silent diesel generator 20 kVA" />
           <TextField control={control} name="description" label="Description" multiline placeholder="What it is, what it is good for, what is included" description="At least 30 characters" />
           <div className="grid gap-6 md:grid-cols-2">
-            {select("category", "Category", asOptions(CATEGORIES), "Choose a category")}
+            {select("category", "Category", categoryOptions, "Choose a category")}
             {select("condition", "Equipment condition", asOptions(CONDITIONS))}
             <TextField control={control} name="brand" label="Brand" placeholder="e.g. Cummins" />
             <TextField control={control} name="model" label="Model" placeholder="e.g. C22 D5" />
           </div>
-          <ImageField control={control} name="image" label="Equipment image" allowLink={false} description="A clear photo of the actual item. Uploaded to imgbb." />
+          {category === NEW_CATEGORY && (
+            <TextField
+              control={control}
+              name="newCategory"
+              label="New category name"
+              placeholder="e.g. Musical Instruments"
+              description="No category fits? Name a new one. An admin reviews it together with your listing, and it goes public once the listing is approved."
+            />
+          )}
+          <ImageField control={control} name="image" label="Equipment image" description="A clear photo of the actual item. Upload it (stored on imgbb) or paste an image link." />
         </FieldGroup>
       </FieldSet>
 
