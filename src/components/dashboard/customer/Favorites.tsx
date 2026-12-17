@@ -3,6 +3,7 @@
 import { Heart } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { AvailabilityBadge } from "@/components/equipment/EquipmentCard";
 import { Button } from "@/components/ui/button";
@@ -13,10 +14,12 @@ import { imageSrc } from "@/lib/images";
 import type { Equipment } from "@/lib/types";
 import { sendJson } from "@/lib/use-api";
 import { useApiData } from "@/lib/use-api-data";
+import { CLICKABLE_ROW, openOnRowClick } from "../RentalDetails";
 import { EmptyState, TableCard } from "../ui";
 
 export default function Favorites() {
   const { data, error, reload } = useApiData<{ _id: string; equipment: Equipment; createdAt: string }[]>("/favorites");
+  const router = useRouter();
 
   const remove = async (equipmentId: string) => {
     try {
@@ -55,7 +58,7 @@ export default function Favorites() {
         </TableHeader>
         <TableBody>
           {data.map(({ equipment: item }) => (
-            <TableRow key={item._id}>
+            <TableRow key={item._id} className={CLICKABLE_ROW} onClick={openOnRowClick(() => router.push(`/equipment/${item._id}`))}>
               <TableCell className="min-w-56 max-w-72 whitespace-normal">
                 <div className="flex items-center gap-3">
                   <div className="relative size-11 shrink-0 overflow-hidden rounded-lg bg-muted">

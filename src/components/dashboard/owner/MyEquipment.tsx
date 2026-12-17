@@ -3,6 +3,7 @@
 import { Package, PackagePlus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
   AlertDialog,
@@ -23,6 +24,7 @@ import { imageSrc } from "@/lib/images";
 import type { Equipment } from "@/lib/types";
 import { sendJson } from "@/lib/use-api";
 import { useApiData } from "@/lib/use-api-data";
+import { CLICKABLE_ROW, openOnRowClick } from "../RentalDetails";
 import { EmptyState, StatusBadge, TableCard } from "../ui";
 
 export const EQUIPMENT_STATUS = {
@@ -62,6 +64,7 @@ export function DeleteEquipment({ item, onDone }: { item: Equipment; onDone: () 
 
 export default function MyEquipment() {
   const { data, error, reload } = useApiData<Equipment[]>("/equipment/mine");
+  const router = useRouter();
 
   if (error) return <p className="rounded-2xl border border-dashed p-8 text-center text-muted-foreground">{error}</p>;
   if (!data) return <Skeleton className="h-96 w-full rounded-2xl" />;
@@ -88,7 +91,7 @@ export default function MyEquipment() {
         </TableHeader>
         <TableBody>
           {data.map((item) => (
-            <TableRow key={item._id}>
+            <TableRow key={item._id} className={CLICKABLE_ROW} onClick={openOnRowClick(() => router.push(`/equipment/${item._id}`))}>
               <TableCell className="min-w-56 max-w-72 whitespace-normal">
                 <div className="flex items-center gap-3">
                   <div className="relative size-11 shrink-0 overflow-hidden rounded-lg bg-muted">

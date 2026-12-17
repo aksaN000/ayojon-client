@@ -20,6 +20,7 @@ import { imageSrc } from "@/lib/images";
 import type { Equipment, Paginated } from "@/lib/types";
 import { sendJson } from "@/lib/use-api";
 import { useApiData } from "@/lib/use-api-data";
+import { CLICKABLE_ROW, openOnRowClick } from "../RentalDetails";
 import { DeleteEquipment, EQUIPMENT_STATUS } from "../owner/MyEquipment";
 import { StatusBadge, TableCard } from "../ui";
 
@@ -117,7 +118,7 @@ export default function AllEquipment() {
               </TableHeader>
               <TableBody>
                 {data.items.map((item) => (
-                  <TableRow key={item._id}>
+                  <TableRow key={item._id} className={CLICKABLE_ROW} onClick={openOnRowClick(() => router.push(`/equipment/${item._id}`))}>
                     <TableCell className="min-w-56 max-w-72 whitespace-normal">
                       <div className="flex items-center gap-3">
                         <div className="relative size-11 shrink-0 overflow-hidden rounded-lg bg-muted">
