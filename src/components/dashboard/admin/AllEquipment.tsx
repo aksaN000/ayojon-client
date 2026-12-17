@@ -14,6 +14,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
+import { isBuiltInCategory } from "@/lib/categories";
 import { perUnit, taka } from "@/lib/format";
 import { imageSrc } from "@/lib/images";
 import type { Equipment, Paginated } from "@/lib/types";
@@ -124,7 +125,12 @@ export default function AllEquipment() {
                         </div>
                         <div className="min-w-0">
                           <Link href={`/equipment/${item._id}`} className="line-clamp-1 font-medium hover:underline">{item.name}</Link>
-                          <p className="text-xs text-muted-foreground">{item.category}</p>
+                          <p className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+                            {item.category}
+                            {item.status === "pending" && !isBuiltInCategory(item.category) && (
+                              <span className="rounded-full bg-turmeric/25 px-1.5 py-px font-medium text-foreground">New category</span>
+                            )}
+                          </p>
                         </div>
                       </div>
                     </TableCell>
