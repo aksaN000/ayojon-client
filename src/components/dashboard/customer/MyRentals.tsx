@@ -79,16 +79,16 @@ export default function MyRentals() {
               const canCancel = booking.status === "confirmed" && booking.startDate.slice(0, 10) > todayKey();
               return (
                 <TableRow key={booking._id}>
-                  <TableCell>
+                  <TableCell className="min-w-56 max-w-64 whitespace-normal">
                     <div className="flex items-center gap-3">
                       <div className="relative size-11 shrink-0 overflow-hidden rounded-lg bg-muted">
                         <Image src={imageSrc(booking.equipment.image)} alt="" fill sizes="44px" className="object-cover" />
                       </div>
                       <div className="min-w-0">
-                        <Link href={`/equipment/${booking.equipment.id}`} className="line-clamp-1 font-medium hover:underline">
+                        <Link href={`/equipment/${booking.equipment.id}`} className="line-clamp-2 font-medium leading-snug hover:underline">
                           {booking.equipment.name}
                         </Link>
-                        <p className="text-xs text-muted-foreground">Qty {booking.quantity} · from {booking.owner.name}</p>
+                        <p className="mt-0.5 truncate text-xs text-muted-foreground">Qty {booking.quantity} · from {booking.owner.name}</p>
                       </div>
                     </div>
                   </TableCell>
@@ -102,7 +102,7 @@ export default function MyRentals() {
                   <TableCell>
                     <StatusBadge tone={payment.tone}>{payment.label}</StatusBadge>
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="min-w-36 whitespace-normal">
                     <StatusBadge tone={status.tone}>{status.label}</StatusBadge>
                     {booking.overdue && <p className="mt-1 text-xs font-medium text-destructive">Overdue: please return it to the owner</p>}
                     {booking.claim && (
@@ -113,7 +113,7 @@ export default function MyRentals() {
                     )}
                   </TableCell>
                   <TableCell className="text-right">
-                    <div className="flex justify-end gap-2">
+                    <div className="flex flex-col items-end gap-1.5">
                       {(booking.status === "confirmed" || booking.status === "handed_over") && <RentalCode booking={booking} />}
                       {booking.claim && <ClaimDialog booking={booking} onDone={reload} />}
                       {booking.status === "completed" && !booking.reviewed && <ReviewDialog booking={booking} onDone={reload} />}
