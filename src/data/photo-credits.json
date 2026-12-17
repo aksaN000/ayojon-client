@@ -40,6 +40,14 @@
     "source": "https://commons.wikimedia.org/wiki/File:Weekend_trip_to_Vancouver_Island,_for_the_Nanaimo_Open_-_Dawn_and_Reesa_in_action_-_(19354850999).jpg"
   },
   {
+    "path": "/gear/balloon-arch.jpg",
+    "subject": "Balloon arch with stand",
+    "author": "Affairs in the Air Balloon Decorating",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Organic_Arch_2016_balloon_decorations.jpg"
+  },
+  {
     "path": "/gear/bouncy-castle.jpg",
     "subject": "Bouncy castle with blower",
     "author": "sk8geek",
@@ -104,14 +112,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:DZ6_0468_Spacious_elegantly_lit_banquet_hall_set_up_with_rows_of_white-covered_chairs_facing_a_stage_ready_for_a_large_conference_or_formal_event.jpg"
   },
   {
-    "path": "/gear/nebulizer.jpg",
-    "subject": "Compressor nebulizer machine",
-    "author": "Air fans",
-    "licence": "CC BY-SA 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Aerosol_Boreal.jpg"
-  },
-  {
     "path": "/gear/concrete-mixer.jpg",
     "subject": "Concrete mixer, 1 bag",
     "author": "Antonio.solera",
@@ -120,20 +120,20 @@
     "source": "https://commons.wikimedia.org/wiki/File:Batidora_de_Cemento.JPG"
   },
   {
+    "path": "/gear/cordless-drill.jpg",
+    "subject": "Cordless drill driver kit (20V)",
+    "author": "Tony Webster",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cordless_Electric_Drill.jpg"
+  },
+  {
     "path": "/gear/pickup-van.jpg",
     "subject": "Covered pickup van with driver",
     "author": "Mr Thinktank (cropped by Mr.choppers)",
     "licence": "CC BY 2.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Tata_MiniAce_in_Bangalore.jpg"
-  },
-  {
-    "path": "/gear/covered-van.jpg",
-    "subject": "Covered van, 1.5 ton, with driver",
-    "author": "Biswarup Ganguly",
-    "licence": "CC BY 3.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Strand_Road_-_Kolkata_2012-01-14_0794.JPG"
   },
   {
     "path": "/gear/cricket-kit.jpg",
@@ -160,12 +160,12 @@
     "source": "https://commons.wikimedia.org/wiki/File:Biryani_Cooking_-_Bangal_Para_-_Howrah_2011-11-20_00847.jpg"
   },
   {
-    "path": "/gear/water-pump.jpg",
-    "subject": "Diesel irrigation water pump",
-    "author": "Longhair",
-    "licence": "CC BY 2.5",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.5/",
-    "source": "https://commons.wikimedia.org/wiki/File:Diesel_pump_irrigation.jpg"
+    "path": "/gear/dj-controller.jpg",
+    "subject": "DJ mixer and controller setup",
+    "author": "Aurélien (Designatic) from Évreux, France",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Pioneer_DJM900_Nexus_DJ_Mixer_tweaked_(2015-04-25_by_Aur%C3%A9lien)_pixabay.jpg"
   },
   {
     "path": "/gear/camera-drone.jpg",
@@ -190,6 +190,14 @@
     "licence": "CC0",
     "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Air_cooler_standing_type.jpg"
+  },
+  {
+    "path": "/gear/step-ladder.jpg",
+    "subject": "Fibreglass step ladder, 8 ft",
+    "author": "Alexis Jazz",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Las_Vegas,_Nevada_-_Caesars_Palace_36,_Backrooms,_ladder_under_a_hatch.jpg"
   },
   {
     "path": "/gear/fog-machine.jpg",
@@ -248,14 +256,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:1961_Rambler_Classic_Cross_Country_(28828006956).jpg"
   },
   {
-    "path": "/gear/ips-inverter.jpg",
-    "subject": "IPS inverter with battery, 1,000 VA",
-    "author": "Deepanshu.sr9",
-    "licence": "CC BY-SA 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Inverter_%26_Battery-_The_power_cut_fighter.jpg"
-  },
-  {
     "path": "/gear/led-par-light.jpg",
     "subject": "LED par lights (RGBW)",
     "author": "Jeff Wilcox",
@@ -302,14 +302,6 @@
     "licence": "CC BY-SA 3.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Invacare_Perfecto_2_Oxygen_Concentrator.JPG"
-  },
-  {
-    "path": "/gear/pa-sound-system.jpg",
-    "subject": "PA sound system 2,000 W with operator",
-    "author": "ben dalton",
-    "licence": "CC BY-SA 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:Breaking_the_Illusion.jpg"
   },
   {
     "path": "/gear/paddy-thresher.jpg",
@@ -368,28 +360,20 @@
     "source": "https://commons.wikimedia.org/wiki/File:DeWalt_Gas-Powered_Portable_Generator.jpg"
   },
   {
+    "path": "/gear/power-station.jpg",
+    "subject": "Portable power station, 1,000 Wh",
+    "author": "Qurren",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Jackery_Explorer_1000_New_JE-1000D.jpg"
+  },
+  {
     "path": "/gear/knapsack-sprayer.jpg",
     "subject": "Power knapsack sprayer, 20 litre",
     "author": "玄史生",
     "licence": "CC0",
     "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Field_Sprayer_Display_on_Ground_20121006.jpg"
-  },
-  {
-    "path": "/gear/power-tiller.jpg",
-    "subject": "Power tiller (two-wheel tractor)",
-    "author": "Scott E. Justice",
-    "licence": "Public domain",
-    "licenceUrl": null,
-    "source": "https://commons.wikimedia.org/wiki/File:2011_Dec_Bangladesh_014.JPG"
-  },
-  {
-    "path": "/gear/pressure-washer.jpg",
-    "subject": "Pressure washer, 150 bar",
-    "author": "panramiodiazbarreda",
-    "licence": "CC BY-SA 3.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:-_panoramio_-_panramiodiazbarreda.jpg"
   },
   {
     "path": "/gear/rooftop-space.jpg",
@@ -438,14 +422,6 @@
     "licence": "CC BY 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Cummins_Generator.jpg"
-  },
-  {
-    "path": "/gear/sleeping-bag.jpg",
-    "subject": "Sleeping bag, comfort 10°C",
-    "author": "Mike Burns",
-    "licence": "CC BY-SA 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
-    "source": "https://commons.wikimedia.org/wiki/File:A_person_adjusting_a_sleeping_bag_inside_a_tent.jpg"
   },
   {
     "path": "/gear/mirrorless-camera.jpg",
@@ -502,6 +478,14 @@
     "licence": "CC BY-SA 3.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Courtyard_wedding.jpg"
+  },
+  {
+    "path": "/gear/tractor.jpg",
+    "subject": "Tractor with rotavator and operator",
+    "author": "abhiriksh",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Farmer_in_Chinawal_ploughing_field_by_using_tractor_2.jpg"
   },
   {
     "path": "/gear/trekking-backpack.jpg",
