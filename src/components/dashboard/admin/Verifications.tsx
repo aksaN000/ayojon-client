@@ -1,6 +1,7 @@
 "use client";
 
 import { ShieldCheck } from "lucide-react";
+import Image from "next/image";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -27,9 +28,8 @@ function RequestCard({ request, onDone }: { request: Request; onDone: () => void
   };
   return (
     <div className="grid gap-5 rounded-2xl border bg-card p-5 md:grid-cols-[260px_1fr]">
-      <a href={request.ownerVerification.documentUrl} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-xl border bg-muted">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={request.ownerVerification.documentUrl} alt={`Document from ${request.name}`} className="aspect-[4/3] w-full object-cover" />
+      <a href={request.ownerVerification.documentUrl} target="_blank" rel="noreferrer" className="relative block aspect-[4/3] overflow-hidden rounded-xl border bg-muted">
+        <Image src={request.ownerVerification.documentUrl} alt={`Document from ${request.name}`} fill unoptimized sizes="260px" className="object-cover" />
       </a>
       <div className="flex flex-col">
         <p className="text-lg font-semibold">{request.name}</p>

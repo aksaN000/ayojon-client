@@ -1,6 +1,7 @@
 "use client";
 
 import { ImagePlus, Link2, Loader2, X } from "lucide-react";
+import Image from "next/image";
 import { useId, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -56,8 +57,7 @@ export default function PhotoListField({
       <div className="flex flex-wrap gap-2">
         {value.map((url) => (
           <div key={url} className="relative size-20 overflow-hidden rounded-xl border bg-muted">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={url} alt="Condition photo" className="size-full object-cover" />
+            <Image src={url} alt="Condition photo" fill unoptimized sizes="80px" className="object-cover" />
             <button
               type="button"
               onClick={() => onChange(value.filter((v) => v !== url))}

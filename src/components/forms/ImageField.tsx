@@ -1,6 +1,7 @@
 "use client";
 
 import { ImageUp, Link2, Loader2, X } from "lucide-react";
+import Image from "next/image";
 import { useId, useState } from "react";
 import { type Control, Controller, type FieldPath, type FieldValues } from "react-hook-form";
 import { toast } from "sonner";
@@ -67,8 +68,7 @@ export default function ImageField<T extends FieldValues>({ control, name, label
                 {uploading ? (
                   <Loader2 className="size-5 animate-spin text-muted-foreground" />
                 ) : field.value ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={field.value} alt="Selected" className="size-full object-cover" />
+                  <Image src={field.value} alt="Selected" fill unoptimized sizes="96px" className="object-cover" />
                 ) : (
                   <ImageUp className="size-6 text-muted-foreground" />
                 )}
