@@ -20,7 +20,7 @@ import {
 import { CATEGORIES } from "./types";
 
 export const CATEGORY_META: Record<(typeof CATEGORIES)[number], { icon: LucideIcon; blurb: string; photo: string }> = {
-  "Event Equipment": { icon: Armchair, blurb: "Chairs, tables, shamiana and stages", photo: "/gear/round-table.jpg" },
+  "Event Equipment": { icon: Armchair, blurb: "Chairs, tables, shamiana and stages", photo: "/gear/stage-platform.jpg" },
   "Decoration & Party": { icon: PartyPopper, blurb: "Stage sofas, fairy lights, bouncy castles and photo booths", photo: "/gear/stage-sofa.jpg" },
   "Catering & Kitchen": { icon: CookingPot, blurb: "Deg pots, chafing dishes, BBQ grills and cool boxes", photo: "/gear/chafing-dish.jpg" },
   "Sound & Lighting": { icon: Speaker, blurb: "PA systems, microphones, stage lights and fog machines", photo: "/gear/moving-head-light.jpg" },
@@ -33,8 +33,8 @@ export const CATEGORY_META: Record<(typeof CATEGORIES)[number], { icon: LucideIc
   "Medical & Care": { icon: HeartPulse, blurb: "Hospital beds, wheelchairs and oxygen for care at home", photo: "/gear/hospital-bed.jpg" },
   "Camping & Outdoor": { icon: Tent, blurb: "Tents, sleeping bags, stoves and trekking packs", photo: "/gear/camping-tent.jpg" },
   "Sports & Fitness": { icon: Dumbbell, blurb: "Cricket kits, badminton, table tennis and treadmills", photo: "/gear/cricket-kit.jpg" },
-  "Venues & Spaces": { icon: LandPlot, blurb: "Football fields, community halls and rooftops by the day", photo: "/gear/football-field.jpg" },
-  "Tools & DIY": { icon: Wrench, blurb: "Tool kits, drills and pressure washers for home jobs", photo: "/gear/toolbox-kit.jpg" },
+  "Venues & Spaces": { icon: LandPlot, blurb: "Football fields, community halls and rooftops by the day", photo: "/gear/community-hall.jpg" },
+  "Tools & DIY": { icon: Wrench, blurb: "Tool kits, drills and pressure washers for home jobs", photo: "/gear/pressure-washer.jpg" },
 };
 
 const FALLBACK = { icon: Package, blurb: "Listed by owners on Ayojon", photo: null };
