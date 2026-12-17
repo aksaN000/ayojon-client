@@ -43,12 +43,12 @@ export default function AdminOverview() {
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <StatCard icon={Users} label="Total users" value={String(totals.users)} hint={`${plural(totals.customers, "customer")}, ${plural(totals.owners, "owner")}, ${plural(totals.admins, "admin")}`} />
-        <StatCard icon={Package} label="Total equipment" value={String(totals.equipment)} />
+        <StatCard icon={Package} label="Total equipment" value={String(totals.equipment)} hint={`${totals.equipment - totals.pendingApprovals} reviewed, ${totals.pendingApprovals} waiting`} />
         <StatCard icon={ClipboardList} label="Total bookings" value={String(totals.bookings)} hint={`${totals.activeRentals} active, ${cancellationRate}% cancelled`} />
         <Link href="/dashboard/admin/equipment?status=pending" className="rounded-2xl transition hover:ring-2 hover:ring-turmeric/50">
           <StatCard icon={Hourglass} label="Pending approvals" value={String(totals.pendingApprovals)} hint="Listings waiting for review" />
         </Link>
-        <StatCard icon={CheckCircle2} label="Completed rentals" value={String(totals.completedRentals)} />
+        <StatCard icon={CheckCircle2} label="Completed rentals" value={String(totals.completedRentals)} hint="Returned, with the deposit settled" />
         <StatCard icon={Wallet} label="Total revenue" value={taka(totals.revenue)} hint="Payments received minus refunds" />
       </div>
       <div className="grid gap-6 xl:grid-cols-2">
