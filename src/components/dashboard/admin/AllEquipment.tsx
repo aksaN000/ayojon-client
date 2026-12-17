@@ -47,7 +47,7 @@ function RejectDialog({ item, onDone }: { item: Equipment; onDone: () => void })
           <DialogTitle>Reject {item.name}?</DialogTitle>
           <DialogDescription>The owner sees this reason and can fix the listing and resubmit it.</DialogDescription>
         </DialogHeader>
-        <Textarea value={reason} onChange={(e) => setReason(e.target.value)} rows={3} placeholder="e.g. The photo does not show the actual equipment" />
+        <Textarea aria-label="Reason for rejecting" value={reason} onChange={(e) => setReason(e.target.value)} rows={3} placeholder="e.g. The photo does not show the actual equipment" />
         <DialogFooter>
           <Button variant="destructive" onClick={submit}>Reject listing</Button>
         </DialogFooter>

@@ -31,11 +31,11 @@ function RequestCard({ request, onDone }: { request: Request; onDone: () => void
       <a href={request.ownerVerification.documentUrl} target="_blank" rel="noreferrer" className="relative block aspect-[4/3] overflow-hidden rounded-xl border bg-muted">
         <Image src={request.ownerVerification.documentUrl} alt={`Document from ${request.name}`} fill unoptimized sizes="260px" className="object-cover" />
       </a>
-      <div className="flex flex-col">
+      <div className="flex min-w-0 flex-col">
         <p className="text-lg font-semibold">{request.name}</p>
-        <p className="text-sm text-muted-foreground">{request.email} · joined {formatDay(request.createdAt)}</p>
+        <p className="break-words text-sm text-muted-foreground">{request.email} · joined {formatDay(request.createdAt)}</p>
         <p className="mt-3 text-sm">Check that the name on the NID or trade licence matches the account and the business name shown on listings.</p>
-        <Input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Reason, if rejecting" className="mt-4" />
+        <Input aria-label="Note for the owner" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Reason, if rejecting" className="mt-4" />
         <div className="mt-3 flex gap-2">
           <Button onClick={() => decide("verified")}><ShieldCheck /> Verify owner</Button>
           <Button variant="outline" className="text-destructive hover:text-destructive" onClick={() => decide("rejected")}>Reject</Button>

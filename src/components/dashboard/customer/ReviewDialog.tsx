@@ -49,7 +49,7 @@ export default function ReviewDialog({ booking, onDone }: { booking: Booking; on
             </button>
           ))}
         </div>
-        <Textarea value={comment} onChange={(e) => setComment(e.target.value)} rows={4} placeholder="How was the equipment, the delivery and the owner?" maxLength={600} />
+        <Textarea aria-label="Your review" value={comment} onChange={(e) => setComment(e.target.value)} rows={4} placeholder="How was the equipment, the delivery and the owner?" maxLength={600} />
         <DialogFooter>
           <Button onClick={submit} disabled={busy}>
             {busy ? "Posting..." : "Post review"}
