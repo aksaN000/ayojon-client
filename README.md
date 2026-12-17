@@ -39,7 +39,7 @@ Anyone who signs up with "I want to rent", and everyone who signs in with Google
 
 Anyone who signs up with "I want to list equipment" is an owner. An admin can also change a user's role.
 
-1. **Add equipment** from the dashboard: photos, category, price, rental type (hourly, daily, weekly or monthly), stock, deposit, delivery fee, optional setup or operator fee, terms and cancellation policy.
+1. **Add equipment** from the dashboard: photos, category (or a new category if none fits), price, rental type (hourly, daily, weekly or monthly), stock, deposit, delivery fee, optional setup or operator fee, terms and cancellation policy.
 2. **Wait for approval.** New listings start as Pending and are not public until an admin approves them (see below).
 3. **Get verified (optional but recommended).** On Profile, upload a photo of an NID or trade licence. Once an admin verifies it, every listing shows a Verified owner badge.
 4. **Run rentals** from My Equipment Rental: record the handover with photos, then record the return with photos. At return, refund the deposit in full or keep part of it with a written reason; the rest goes back to the renter's card.
@@ -64,6 +64,8 @@ Admins are created only by another admin; nobody can sign up as one.
 | Rejected | The owner and admins | The owner sees the admin's reason, edits the listing, and saving sends it back to Pending |
 
 Owners cannot approve their own listings. Rejecting requires a reason so the owner knows what to fix.
+
+If no category fits, the owner can name a new one in the form. The name is matched without regard to case or extra spaces, so "sports & fitness" joins the existing category instead of creating a duplicate. A new category stays private while its listing is pending; admins see a "New category" tag on that listing and can approve it or move the listing to an existing category. Once approved, the category appears on the home page, in the filters and in search.
 
 ### Owner verification
 
@@ -90,7 +92,7 @@ Listings, owners, rentals and reviews are sample data, marked as such on each li
 - **Three roles with their own dashboards.** Customers manage rentals, favourites and reviews. Owners add equipment, hand over and take back rentals, and see earnings and utilisation charts. Admins manage users and roles, approve or reject listings, monitor all rentals and see platform analytics.
 - **Cancellation policies.** Flexible, moderate or strict, with the refund calculated automatically.
 - **Reviews only from completed rentals**, so every review comes from a real booking.
-- **Search, filters, sorting and pagination** on All Equipment, all done on the server: search by name or location, filter by category, district, rental type, price range and availability.
+- **Search, filters, sorting and pagination** on All Equipment, all done on the server: search by name or location, filter by category, district, rental type, price range and availability. Long category lists on the home page and in the filters can be searched and scrolled.
 - **Light and dark themes**, saved in local storage, and Framer Motion animations on the home page.
 
 ## Pages
