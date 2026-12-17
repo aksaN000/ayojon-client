@@ -33,7 +33,8 @@ Anyone who signs up with "I want to rent", and everyone who signs in with Google
 2. Open a listing (login required) to see live stock for the next six weeks, the terms and the cancellation policy, and add it to favourites.
 3. Book Now: choose dates (or a date and hours for hourly items), quantity, contact number and address, and optional delivery or setup. The form shows availability and the full price, including the refundable deposit, before payment.
 4. Pay on Stripe Checkout. The items are held for 30 minutes while paying. After payment the booking is confirmed and appears in My Rentals.
-5. Cancel from My Rentals any time before the start date; the refund follows the listing's cancellation policy. After the rental ends, leave one review.
+5. When the items arrive, give the owner the **pickup code** shown in My Rentals; when you hand them back, give the **return code**. The owner cannot record either step without your code.
+6. Cancel from My Rentals any time before the start date; the refund follows the listing's cancellation policy. After the rental ends, leave one review.
 
 ### Owner
 
@@ -42,7 +43,7 @@ Anyone who signs up with "I want to list equipment" is an owner. An admin can al
 1. **Add equipment** from the dashboard: photos, category (or a new category if none fits), price, rental type (hourly, daily, weekly or monthly), stock, deposit, delivery fee, optional setup or operator fee, terms and cancellation policy.
 2. **Wait for approval.** New listings start as Pending and are not public until an admin approves them (see below).
 3. **Get verified (optional but recommended).** On Profile, upload a photo of an NID or trade licence. Once an admin verifies it, every listing shows a Verified owner badge.
-4. **Run rentals** from My Equipment Rental: record the handover with photos, then record the return with photos. At return, refund the deposit in full or keep part of it with a written reason; the rest goes back to the renter's card.
+4. **Run rentals** from My Equipment Rental: record the handover by entering the renter's pickup code and adding photos, then record the return with the renter's return code and photos. At return, refund the deposit in full or keep part of it with a written reason; the rest goes back to the renter's card.
 5. **Track the business** on the Overview: listings, completed rentals, earnings, deposits held, monthly earnings and utilisation per item.
 
 ### Admin
@@ -85,6 +86,7 @@ Listings, owners, rentals and reviews are sample data, marked as such on each li
 - **Live stock that cannot be double booked.** Every listing knows how many units are booked on each day, including buffer days for cleaning. A booking is checked and held inside a MongoDB transaction, so two customers can never take the last 50 chairs at the same time. A test with 100 simultaneous requests proves it.
 - **The full price before you pay.** Rental by the hour, day, week or month, the optional setup crew or operator, delivery and pickup, and the refundable deposit, all in taka with lakh formatting.
 - **Stripe Checkout.** Items are held for 30 minutes while the customer pays. A Stripe webhook confirms the booking and records the transaction; abandoned checkouts release the stock.
+- **Pickup and return codes.** Each booking has two 6-digit codes that only the renter sees. The owner must enter them to record the handover and the return, so photos are backed by proof that the renter was there. Five wrong tries lock the booking for 15 minutes.
 - **Handover and return photos with deposit settlement.** The owner photographs the gear at handover and return, then either refunds the deposit in full or keeps part of it with a written reason. Refunds go back to the card through Stripe.
 - **Hourly rentals.** Excavators, threshers and photo booths are booked for one date and a number of hours, priced per hour and held for that day.
 - **Suggested dates.** If an item is booked out, the booking form suggests the nearest dates that work.
