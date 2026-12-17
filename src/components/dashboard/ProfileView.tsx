@@ -68,7 +68,7 @@ function VerificationCard({ profile, onDone }: { profile: Profile; onDone: () =>
             <ShieldAlert className="mt-0.5 size-5 shrink-0 text-turmeric" />
             {status === "rejected"
               ? `Your last document was not accepted: ${note}. Please upload a clearer one.`
-              : "Verified owners get a badge on every listing and more bookings. Upload a photo of your NID or trade licence. Only our admins can see it."}
+              : "Verified owners get a badge on every listing and more bookings. Upload a photo of your NID or trade licence. Only admins review it, through a private link that is not shown on the site."}
           </p>
           <ImageField control={form.control} name="documentUrl" label="NID or trade licence" />
           <Button type="submit" disabled={form.formState.isSubmitting}>
@@ -129,7 +129,11 @@ export default function ProfileView() {
       <div className="space-y-6">
         <section className="rounded-2xl border bg-card p-6">
           <h2 className="text-lg font-bold">Profile information</h2>
-          <p className="text-sm text-muted-foreground">Owners see your name and phone number when you book. Your email stays private.</p>
+          <p className="text-sm text-muted-foreground">
+            {profile.role === "owner"
+              ? "Renters see your name and phone number on your listings. Your email stays private."
+              : "Owners see your name and the contact number you enter when you book. Your email stays private."}
+          </p>
           <form onSubmit={form.handleSubmit(save, () => toast.error("Please fix the highlighted fields"))} noValidate className="mt-6">
             <FieldGroup>
               <div className="grid gap-6 md:grid-cols-2">

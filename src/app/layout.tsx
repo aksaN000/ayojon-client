@@ -12,9 +12,9 @@ const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: [
 const instrument = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: "Ayojon | Event and equipment rental in Bangladesh", template: "%s | Ayojon" },
+  title: { default: "Ayojon | Equipment rental in Bangladesh", template: "%s | Ayojon" },
   description:
-    "Rent chairs, shamiana, sound, lights, generators and more from verified owners in Bangladesh. Live stock, fixed prices and refundable deposits.",
+    "Rent event gear, generators, cameras, tools, vehicles, medical equipment and more from verified owners in Bangladesh, by the hour, day, week or month. Live stock, fixed prices and refundable deposits.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

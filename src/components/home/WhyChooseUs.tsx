@@ -19,7 +19,7 @@ const POINTS = [
     icon: CalendarRange,
     title: "Flexible rental periods",
     usual: "A 50% cash advance for stock that may already be taken",
-    text: "Rent by the day, week or month. Live stock for every date means you never pay for gear that is already rented out.",
+    text: "Rent by the hour, day, week or month. Live stock for every date means you never pay for gear that is already rented out.",
   },
   {
     icon: ShieldCheck,

@@ -32,7 +32,7 @@ export default function Favorites() {
   if (!data) return <Skeleton className="h-72 w-full rounded-2xl" />;
   if (data.length === 0) {
     return (
-      <EmptyState icon={Heart} title="No favourites yet" text="Tap Add to favourites on any equipment page to keep it here for later.">
+      <EmptyState icon={Heart} title="No favorites yet" text="Tap Add to favorites on any equipment page to keep it here for later.">
         <Button asChild>
           <Link href="/equipment">Browse equipment</Link>
         </Button>

@@ -50,7 +50,7 @@ export default function PaymentResult({ sessionId }: { sessionId: string | null 
         <CheckCircle2 className="mx-auto size-16 text-success" />
         <h1 className="mt-6 text-3xl font-bold sm:text-4xl">Payment successful. You are booked!</h1>
         <p className="mt-3 text-muted-foreground">
-          {booking.owner.name} has been notified. You will get your {taka(price.deposit)} deposit back after returning the equipment.
+          The booking now shows in {booking.owner.name}&apos;s dashboard.{price.deposit > 0 ? ` You will get your ${taka(price.deposit)} deposit back after returning the equipment.` : ""}
         </p>
       </div>
       <div className="mt-10 rounded-2xl border bg-card p-6">
@@ -66,7 +66,7 @@ export default function PaymentResult({ sessionId }: { sessionId: string | null 
           {price.deposit > 0 && <div className="flex justify-between text-muted-foreground"><dt>Refundable deposit</dt><dd className="font-medium">{taka(price.deposit)}</dd></div>}
           <div className="flex justify-between border-t pt-3 font-heading text-lg font-bold"><dt>Paid</dt><dd>{taka(price.total)}</dd></div>
         </dl>
-        <p className="mt-4 text-xs text-muted-foreground">Delivery to: {booking.deliveryAddress}</p>
+        <p className="mt-4 text-xs text-muted-foreground">{booking.delivery ? "Delivery to" : "Pickup by renter, contact address"}: {booking.deliveryAddress}</p>
       </div>
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
         <Button asChild>

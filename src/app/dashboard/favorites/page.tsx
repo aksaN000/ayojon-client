@@ -3,7 +3,7 @@ import Favorites from "@/components/dashboard/customer/Favorites";
 import { PageTitle } from "@/components/dashboard/ui";
 import { requireRole } from "@/lib/require-role";
 
-export const metadata: Metadata = { title: "Favourites" };
+export const metadata: Metadata = { title: "Favorites" };
 
 export default async function FavoritesPage() {
   await requireRole("customer");
