@@ -46,8 +46,8 @@ export default function EquipmentCard({ item, priority }: { item: Equipment; pri
           </span>
           <RatingSummary avg={item.ratingAvg} count={item.ratingCount} />
         </div>
-        <h3 className="mt-2 line-clamp-2 min-h-[2.9rem] text-[1.08rem] font-semibold leading-snug">{item.name}</h3>
-        <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground">
+        <h3 className="mt-2 line-clamp-2 text-[1.08rem] font-semibold leading-snug">{item.name}</h3>
+        <p className="mt-1.5 flex items-center gap-1.5 text-sm text-muted-foreground">
           <MapPin className="size-3.5 shrink-0" />
           <span className="truncate">
             {item.location.area}, {item.location.district}
