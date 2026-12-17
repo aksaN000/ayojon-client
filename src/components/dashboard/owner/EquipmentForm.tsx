@@ -97,7 +97,7 @@ function SelectField({ label, value, onChange, options, error, id, placeholder }
     <Field data-invalid={Boolean(error)}>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <Select value={value} onValueChange={onChange}>
-        <SelectTrigger id={id} className="w-full" aria-invalid={Boolean(error)}>
+        <SelectTrigger id={id} className="w-full rounded-xl px-3.5 data-[size=default]:h-10" aria-invalid={Boolean(error)}>
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent className="max-h-72">
@@ -186,74 +186,80 @@ export default function EquipmentForm({
 
   return (
     <form onSubmit={form.handleSubmit(onSubmit, () => toast.error("Please fix the highlighted fields"))} noValidate className="space-y-8">
-      <FieldSet className="rounded-2xl border bg-card p-6">
-        <FieldLegend className="font-heading text-xl">Equipment details</FieldLegend>
-        <FieldGroup>
-          <TextField control={control} name="name" label="Equipment name" placeholder="e.g. Silent diesel generator 20 kVA" />
-          <TextField control={control} name="description" label="Description" multiline placeholder="What it is, what it is good for, what is included" description="At least 30 characters" />
-          <div className="grid gap-6 md:grid-cols-2">
-            {select("category", "Category", categoryOptions, "Choose a category")}
-            {select("condition", "Equipment condition", asOptions(CONDITIONS))}
-            <TextField control={control} name="brand" label="Brand" placeholder="e.g. Cummins" />
-            <TextField control={control} name="model" label="Model" placeholder="e.g. C22 D5" />
-          </div>
-          {category === NEW_CATEGORY && (
-            <TextField
-              control={control}
-              name="newCategory"
-              label="New category name"
-              placeholder="e.g. Musical Instruments"
-              description="No category fits? Name a new one. An admin reviews it together with your listing, and it goes public once the listing is approved."
-            />
-          )}
-          <ImageField control={control} name="image" label="Equipment image" description="A clear photo of the actual item. Upload it (stored on imgbb) or paste an image link." />
-        </FieldGroup>
-      </FieldSet>
-
-      <FieldSet className="rounded-2xl border bg-card p-6">
-        <FieldLegend className="font-heading text-xl">Location and pricing</FieldLegend>
-        <FieldGroup>
-          <div className="grid gap-6 md:grid-cols-2">
-            <TextField control={control} name="area" label="Area" placeholder="e.g. Mirpur 10" />
-            {select("district", "District", asOptions(DISTRICTS))}
-            <TextField control={control} name="rentalPrice" label="Rental price (৳)" type="number" min={1} />
-            {select("rentalType", "Rental type", RENTAL_TYPES.map((value) => ({ value, label: `${RENTAL_LABEL[value]} (price per ${RENTAL_UNIT[value]})` })))}
-            <TextField control={control} name="totalQuantity" label="Available quantity" type="number" min={1} description="How many identical units you have" />
-            <TextField control={control} name="bufferDays" label="Buffer days after each rental" type="number" min={0} description="Days kept free for cleaning or teardown" />
-            <TextField control={control} name="deposit" label="Refundable deposit (৳)" type="number" min={0} />
-            <TextField control={control} name="deliveryFee" label="Delivery and pickup fee (৳)" type="number" min={0} description="Use 0 for self pickup only" />
-          </div>
-        </FieldGroup>
-      </FieldSet>
-
-      <FieldSet className="rounded-2xl border bg-card p-6">
-        <FieldLegend className="font-heading text-xl">Service, terms and policy</FieldLegend>
-        <FieldGroup>
-          <div className="grid gap-6 md:grid-cols-3">
-            {select("serviceKind", "Setup or operator", [
-              { value: "none", label: "Not offered" },
-              { value: "setup", label: "Setup crew" },
-              { value: "operator", label: "Operator" },
-            ])}
-            {serviceKind !== "none" && (
-              <>
-                <TextField control={control} name="serviceFee" label="Service fee (৳)" type="number" min={0} />
-                {select("serviceFeeType", "Charged", [
-                  { value: "per_booking", label: "Once per booking" },
-                  { value: "per_day", label: "Per day" },
-                ])}
-              </>
+      <div className="rounded-2xl border bg-card p-6">
+        <FieldSet>
+          <FieldLegend className="mb-5 font-heading font-semibold data-[variant=legend]:text-xl">Equipment details</FieldLegend>
+          <FieldGroup>
+            <TextField control={control} name="name" label="Equipment name" placeholder="e.g. Silent diesel generator 20 kVA" />
+            <TextField control={control} name="description" label="Description" multiline placeholder="What it is, what it is good for, what is included" description="At least 30 characters" />
+            <div className="grid gap-6 md:grid-cols-2">
+              {select("category", "Category", categoryOptions, "Choose a category")}
+              {select("condition", "Equipment condition", asOptions(CONDITIONS))}
+              <TextField control={control} name="brand" label="Brand" placeholder="e.g. Cummins" />
+              <TextField control={control} name="model" label="Model" placeholder="e.g. C22 D5" />
+            </div>
+            {category === NEW_CATEGORY && (
+              <TextField
+                control={control}
+                name="newCategory"
+                label="New category name"
+                placeholder="e.g. Musical Instruments"
+                description="No category fits? Name a new one. An admin reviews it together with your listing, and it goes public once the listing is approved."
+              />
             )}
-          </div>
-          <TextField control={control} name="terms" label="Rental terms and conditions" multiline placeholder="Damage charges, how it must be used, what the customer must provide" />
-          {select("cancellationPolicy", "Cancellation policy", [
-            { value: "flexible", label: "Flexible" },
-            { value: "moderate", label: "Moderate" },
-            { value: "strict", label: "Strict" },
-          ])}
-          <p className="-mt-3 text-sm text-muted-foreground">{POLICY_TEXT[policy]}</p>
-        </FieldGroup>
-      </FieldSet>
+            <ImageField control={control} name="image" label="Equipment image" description="A clear photo of the actual item. Upload it (stored on imgbb) or paste an image link." />
+          </FieldGroup>
+        </FieldSet>
+      </div>
+
+      <div className="rounded-2xl border bg-card p-6">
+        <FieldSet>
+          <FieldLegend className="mb-5 font-heading font-semibold data-[variant=legend]:text-xl">Location and pricing</FieldLegend>
+          <FieldGroup>
+            <div className="grid gap-6 md:grid-cols-2">
+              <TextField control={control} name="area" label="Area" placeholder="e.g. Mirpur 10" />
+              {select("district", "District", asOptions(DISTRICTS))}
+              <TextField control={control} name="rentalPrice" label="Rental price (৳)" type="number" min={1} />
+              {select("rentalType", "Rental type", RENTAL_TYPES.map((value) => ({ value, label: `${RENTAL_LABEL[value]} (price per ${RENTAL_UNIT[value]})` })))}
+              <TextField control={control} name="totalQuantity" label="Available quantity" type="number" min={1} description="How many identical units you have" />
+              <TextField control={control} name="bufferDays" label="Buffer days after each rental" type="number" min={0} description="Days kept free for cleaning or teardown" />
+              <TextField control={control} name="deposit" label="Refundable deposit (৳)" type="number" min={0} />
+              <TextField control={control} name="deliveryFee" label="Delivery and pickup fee (৳)" type="number" min={0} description="Use 0 for self pickup only" />
+            </div>
+          </FieldGroup>
+        </FieldSet>
+      </div>
+
+      <div className="rounded-2xl border bg-card p-6">
+        <FieldSet>
+          <FieldLegend className="mb-5 font-heading font-semibold data-[variant=legend]:text-xl">Service, terms and policy</FieldLegend>
+          <FieldGroup>
+            <div className="grid gap-6 md:grid-cols-3">
+              {select("serviceKind", "Setup or operator", [
+                { value: "none", label: "Not offered" },
+                { value: "setup", label: "Setup crew" },
+                { value: "operator", label: "Operator" },
+              ])}
+              {serviceKind !== "none" && (
+                <>
+                  <TextField control={control} name="serviceFee" label="Service fee (৳)" type="number" min={0} />
+                  {select("serviceFeeType", "Charged", [
+                    { value: "per_booking", label: "Once per booking" },
+                    { value: "per_day", label: "Per day" },
+                  ])}
+                </>
+              )}
+            </div>
+            <TextField control={control} name="terms" label="Rental terms and conditions" multiline placeholder="Damage charges, how it must be used, what the customer must provide" />
+            {select("cancellationPolicy", "Cancellation policy", [
+              { value: "flexible", label: "Flexible" },
+              { value: "moderate", label: "Moderate" },
+              { value: "strict", label: "Strict" },
+            ])}
+            <p className="-mt-3 text-sm text-muted-foreground">{POLICY_TEXT[policy]}</p>
+          </FieldGroup>
+        </FieldSet>
+      </div>
 
       <div className="flex flex-col gap-4 rounded-2xl border bg-muted/40 p-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3 text-sm">
