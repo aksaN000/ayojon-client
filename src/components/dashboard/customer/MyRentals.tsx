@@ -26,6 +26,7 @@ import type { Booking, Paginated } from "@/lib/types";
 import { sendJson } from "@/lib/use-api";
 import { useApiData } from "@/lib/use-api-data";
 import { EmptyState, StatusBadge, TableCard } from "../ui";
+import RentalCode from "./RentalCode";
 import ReviewDialog from "./ReviewDialog";
 
 export default function MyRentals() {
@@ -105,6 +106,7 @@ export default function MyRentals() {
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="flex justify-end gap-2">
+                      {(booking.status === "confirmed" || booking.status === "handed_over") && <RentalCode booking={booking} />}
                       {booking.status === "completed" && !booking.reviewed && <ReviewDialog booking={booking} onDone={reload} />}
                       {booking.status === "completed" && booking.reviewed && <span className="text-xs text-muted-foreground">Reviewed</span>}
                       {canCancel && (
@@ -129,7 +131,7 @@ export default function MyRentals() {
                           </AlertDialogContent>
                         </AlertDialog>
                       )}
-                      {!canCancel && booking.status !== "completed" && <span className="text-xs text-muted-foreground">-</span>}
+                      {booking.status === "cancelled" && <span className="text-xs text-muted-foreground">-</span>}
                     </div>
                   </TableCell>
                 </TableRow>

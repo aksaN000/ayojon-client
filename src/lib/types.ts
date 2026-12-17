@@ -106,6 +106,9 @@ export type Booking = {
   returned: (ConditionCheck & { damageClaim: number; claimReason: string }) | null;
   reviewed: boolean;
   createdAt: string;
+  pickupCode?: string;
+  returnCode?: string;
+  sampleCodes?: { pickup: string; return: string };
 };
 
 export type Review = {
