@@ -4,8 +4,8 @@ export function taka(amount: number) {
   return `৳${Math.round(amount).toLocaleString("en-IN")}`;
 }
 
-export const RENTAL_UNIT: Record<RentalType, string> = { daily: "day", weekly: "week", monthly: "month" };
-export const RENTAL_LABEL: Record<RentalType, string> = { daily: "Daily", weekly: "Weekly", monthly: "Monthly" };
+export const RENTAL_UNIT: Record<RentalType, string> = { hourly: "hour", daily: "day", weekly: "week", monthly: "month" };
+export const RENTAL_LABEL: Record<RentalType, string> = { hourly: "Hourly", daily: "Daily", weekly: "Weekly", monthly: "Monthly" };
 
 export function perUnit(rentalType: RentalType) {
   return `/ ${RENTAL_UNIT[rentalType]}`;
@@ -62,4 +62,15 @@ export const POLICY_TEXT = {
 
 export function plural(count: number, word: string, many = `${word}s`) {
   return `${count.toLocaleString("en-IN")} ${count === 1 ? word : many}`;
+}
+
+type PeriodBooking = { startDate: string; endDate: string; equipment: { rentalType: RentalType }; price: { days: number; units: number } };
+
+export function rentalLength(booking: PeriodBooking) {
+  return booking.equipment.rentalType === "hourly" ? plural(booking.price.units, "hour") : plural(booking.price.days, "day");
+}
+
+export function rentalDates(booking: PeriodBooking, options: { short?: boolean } = {}) {
+  const first = formatDay(booking.startDate, options.short ? { year: undefined } : {});
+  return booking.startDate.slice(0, 10) === booking.endDate.slice(0, 10) ? formatDay(booking.startDate) : `${first} to ${formatDay(booking.endDate)}`;
 }
