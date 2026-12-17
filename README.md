@@ -34,7 +34,8 @@ Anyone who signs up with "I want to rent", and everyone who signs in with Google
 3. Book Now: choose dates (or a date and hours for hourly items), quantity, contact number and address, and optional delivery or setup. The form shows availability and the full price, including the refundable deposit, before payment.
 4. Pay on Stripe Checkout. The items are held for 30 minutes while paying. After payment the booking is confirmed and appears in My Rentals.
 5. When the items arrive, give the owner the **pickup code** shown in My Rentals; when you hand them back, give the **return code**. The owner cannot record either step without your code.
-6. Cancel from My Rentals any time before the start date; the refund follows the listing's cancellation policy. After the rental ends, leave one review.
+6. If the owner claims part of the deposit for damage, the rest is refunded at once and the claimed amount is held. My Rentals shows **Review claim** with the owner's reason and the handover (before) and return (after) photos side by side. Accept it, or dispute it with your explanation and photos within 48 hours; with no reply the claim stands. Disputes go to an admin.
+7. Cancel from My Rentals any time before the start date; the refund follows the listing's cancellation policy. After the rental ends, leave one review.
 
 ### Owner
 
@@ -43,7 +44,7 @@ Anyone who signs up with "I want to list equipment" is an owner. An admin can al
 1. **Add equipment** from the dashboard: photos, category (or a new category if none fits), price, rental type (hourly, daily, weekly or monthly), stock, deposit, delivery fee, optional setup or operator fee, terms and cancellation policy.
 2. **Wait for approval.** New listings start as Pending and are not public until an admin approves them (see below). Changing the name, description, photo, brand, model or category of an approved listing sends it back for a quick review; price and stock changes go live at once.
 3. **Get verified (optional but recommended).** On Profile, upload a photo of an NID or trade licence. Once an admin verifies it, every listing shows a Verified owner badge.
-4. **Run rentals** from My Equipment Rental: record the handover by entering the renter's pickup code and adding photos, then record the return with the renter's return code and photos. At return, refund the deposit in full or keep part of it with a written reason; the rest goes back to the renter's card.
+4. **Run rentals** from My Equipment Rental: record the handover by entering the renter's pickup code and adding photos, then record the return with the renter's return code and photos. At return, refund the deposit in full or claim part of it for damage with a written reason; the rest goes back to the renter's card straight away. The claimed amount is held until the renter accepts it, 48 hours pass without a reply, or an admin decides a dispute. Rentals not returned within 3 days of the end date are marked Overdue; the owner can still record the return, or an admin settles it.
 5. **Track the business** on the Overview: listings, completed rentals, earnings, deposits held, monthly earnings and utilisation per item.
 
 ### Admin
@@ -54,6 +55,7 @@ Admins are created only by another admin; nobody can sign up as one.
 - **Owner Verification:** review uploaded documents and verify or reject owners.
 - **All Users:** search users, change roles between renter, owner and admin, and disable or enable accounts. Admins cannot change or disable their own account.
 - **All Rentals:** every booking with payment and rental status. A confirmed rental can be cancelled with a full refund to settle a dispute or an owner no-show.
+- **Disputes:** disputed damage claims, each with the before and after photos, both explanations and the owner's claim record (completed rentals, claims made, claims overturned). The admin upholds the claim, refunds the renter, or splits it, with a note shown to both sides; any refund goes back to the card through Stripe. Overdue returns are settled here too: refund the deposit, or release some or all of it to the owner.
 - **Overview:** platform analytics: users, equipment, bookings, pending approvals, completed rentals, revenue, monthly bookings and revenue, and bookings by category.
 
 ### Listing approval
@@ -80,6 +82,9 @@ Listings, owners, rentals and reviews are sample data, marked as such on each li
 
 - Owner Verification: BuildEasy Tools (sample trade licence) and Green Field Agro Hire (sample NID).
 - All Equipment: three pending listings (diesel irrigation water pump, 43 inch LED TV, plate compactor) and one rejected listing (business laptop).
+- Disputes: a disputed claim on round banquet tables (burnt tablecloths) and an overdue 20 kVA generator.
+
+The demo renter also has a ৳300 damage claim waiting on the deg cooking pots, so the accept and dispute flow can be tried from My Rentals.
 
 ## Key features
 
@@ -87,7 +92,8 @@ Listings, owners, rentals and reviews are sample data, marked as such on each li
 - **The full price before you pay.** Rental by the hour, day, week or month, the optional setup crew or operator, delivery and pickup, and the refundable deposit, all in taka with lakh formatting.
 - **Stripe Checkout.** Items are held for 30 minutes while the customer pays. A Stripe webhook confirms the booking and records the transaction; abandoned checkouts release the stock.
 - **Pickup and return codes.** Each booking has two random 6-digit codes that only the renter sees; the API never sends them to owners or admins (the only exception is sample bookings by sample renters, who cannot log in, so the demo can be tried). The owner must enter them to record the handover and the return, so photos are backed by proof that the renter was there. Codes are checked on the server, every attempt is counted before checking, and five wrong tries lock the booking for 15 minutes. The How it works page explains this under "Keeping both sides safe".
-- **Handover and return photos with deposit settlement.** The owner photographs the gear at handover and return, then either refunds the deposit in full or keeps part of it with a written reason. Refunds go back to the card through Stripe.
+- **Deposit settlement with disputable damage claims.** The owner photographs the gear at handover and return, then refunds the deposit in full or claims part of it with a written reason. A claim is held, never paid out one-sidedly: the renter sees the before and after photos, can accept or dispute within 48 hours, and an admin decides disputes, with the owner's claim record in view. Refunds go back to the card through Stripe, and each refund can only happen once.
+- **Overdue returns.** A rental not returned within 3 days of its end date is marked Overdue instead of auto-refunding the deposit, so an owner whose item never came back is protected. The owner can still record the return, or an admin settles it. A rental that was never handed over is cancelled with a full refund (an owner no-show).
 - **Hourly rentals.** Excavators, threshers and photo booths are booked for one date and a number of hours, priced per hour and held for that day.
 - **Suggested dates.** If an item is booked out, the booking form suggests the nearest dates that work.
 - **Verified owners.** Owners upload an NID or trade licence; admins approve it from a queue and every listing gets a verified badge.
@@ -103,7 +109,7 @@ Listings, owners, rentals and reviews are sample data, marked as such on each li
 - Private: Equipment details with booking, payment success
 - Customer dashboard: My Rentals, Favorites, Profile
 - Owner dashboard: Overview, Add Equipment, My Equipment, My Equipment Rental, My Profile
-- Admin dashboard: Overview, All Users, All Equipment, All Rentals, Owner Verification, My Profile
+- Admin dashboard: Overview, All Users, All Equipment, All Rentals, Owner Verification, Disputes, My Profile
 
 ## Tech stack
 
