@@ -44,8 +44,8 @@ function useFilters() {
 
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="border-b py-5 first:pt-0 last:border-0 last:pb-0">
-      <h3 className="mb-3 text-sm font-semibold">{title}</h3>
+    <div className="border-b py-4 first:pt-0 last:border-0 last:pb-0">
+      <h3 className="mb-2.5 text-sm font-semibold">{title}</h3>
       {children}
     </div>
   );
@@ -70,7 +70,7 @@ function FilterFields({ counts }: { counts: Partial<Record<string, number>> }) {
     <div className={cn("transition-opacity", pending && "opacity-60")}>
       <Group title="Category">
         {names.length > 8 && <CategorySearch value={categoryQuery} onChange={setCategoryQuery} className="mb-2" />}
-        <div className="scrollbar-thin max-h-80 space-y-0.5 overflow-y-auto pr-1">
+        <div className="scrollbar-thin -mr-1 max-h-64 space-y-px overflow-y-auto pr-1">
           {visibleNames.length === 0 && <p className="px-2.5 py-2 text-sm text-muted-foreground">No category matches.</p>}
           {[null, ...visibleNames].filter((option) => option !== null || !needle).map((option) => {
             const selected = (option ?? undefined) === category;
@@ -82,7 +82,7 @@ function FilterFields({ counts }: { counts: Partial<Record<string, number>> }) {
                 aria-pressed={selected}
                 onClick={() => update({ category: option })}
                 className={cn(
-                  "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition",
+                  "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-sm transition",
                   selected ? "bg-foreground font-medium text-background" : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
@@ -96,7 +96,7 @@ function FilterFields({ counts }: { counts: Partial<Record<string, number>> }) {
       </Group>
 
       <Group title="Rental type">
-        <div className="grid grid-cols-5 gap-0.5 rounded-xl bg-muted p-1">
+        <div className="flex flex-wrap gap-1.5">
           {[null, ...RENTAL_TYPES].map((option) => {
             const selected = (option ?? undefined) === rentalType;
             return (
@@ -106,8 +106,8 @@ function FilterFields({ counts }: { counts: Partial<Record<string, number>> }) {
                 aria-pressed={selected}
                 onClick={() => update({ rentalType: option })}
                 className={cn(
-                  "rounded-lg px-0.5 py-1.5 text-[11px] font-medium transition",
-                  selected ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground",
+                  "rounded-full border px-3 py-1 text-xs font-medium transition",
+                  selected ? "border-foreground bg-foreground text-background" : "text-muted-foreground hover:border-foreground/40 hover:text-foreground",
                 )}
               >
                 {option ? RENTAL_LABEL[option] : "Any"}
@@ -177,7 +177,7 @@ function FilterFields({ counts }: { counts: Partial<Record<string, number>> }) {
 export function FilterSidebar({ counts }: { counts: Partial<Record<string, number>> }) {
   return (
     <aside className="hidden lg:block">
-      <div className="sticky top-20 rounded-[1.4rem] border bg-card p-5">
+      <div className="scrollbar-thin sticky top-20 max-h-[calc(100svh-6rem)] overflow-y-auto rounded-[1.4rem] border bg-card p-5">
         <FilterFields counts={counts} />
       </div>
     </aside>
