@@ -1,5 +1,7 @@
-import { CreditCard, MapPin, MessageSquare, ShieldCheck } from "lucide-react";
+import { ArrowRight, CreditCard, MapPin, MessageSquare } from "lucide-react";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import Garland from "./Garland";
 import { LogoMark } from "./Logo";
 import { FacebookLogo, GitHubLogo, LinkedInLogo, XLogo } from "./SocialIcons";
 
@@ -33,77 +35,99 @@ const SOCIALS = [
 
 export default function Footer() {
   return (
-    <footer className="mt-24 bg-[#0b2a30] text-[#d7e6e5] print:hidden">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
-        <div>
-          <Link href="/" className="flex items-center gap-2.5 text-white">
-            <LogoMark />
-            <span className="font-heading text-xl font-bold">Ayojon</span>
-          </Link>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#a9c2c1]">
-            Rent event gear and equipment from verified owners across Bangladesh. Live stock, fixed prices and refundable
-            deposits, so every booking is a sure thing.
-          </p>
-          <div className="mt-6 flex gap-2">
-            {SOCIALS.map(({ href, label, Icon }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={label}
-                className="flex size-9 items-center justify-center rounded-lg bg-white/8 text-white transition hover:bg-[#f2a516] hover:text-[#2a1c00]"
-              >
-                <Icon className="size-4" />
-              </a>
+    <footer className="mt-28 px-2 pb-2 sm:px-4 sm:pb-4 print:hidden">
+      <div className="relative mx-auto max-w-[90rem] overflow-hidden rounded-[2rem] bg-[#121418] text-white/70 dark:ring-1 dark:ring-white/10">
+        <Garland className="absolute inset-x-0 top-0 text-white opacity-70" />
+        <div className="mx-auto max-w-7xl px-4 pt-20 sm:px-6">
+          <div className="flex flex-col gap-6 border-b border-white/10 pb-12 md:flex-row md:items-end md:justify-between">
+            <h2 className="max-w-xl text-4xl font-bold leading-[1.05] text-white sm:text-5xl">
+              Need it for a day? <span className="text-turmeric">Rent it.</span>
+            </h2>
+            <div className="flex flex-wrap gap-3">
+              <Button asChild size="lg" className="h-12 rounded-xl bg-turmeric px-6 text-turmeric-foreground hover:bg-turmeric/90">
+                <Link href="/equipment">
+                  Browse rentals <ArrowRight />
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="h-12 rounded-xl border-white/20 bg-transparent px-6 text-white hover:bg-white/10 hover:text-white dark:bg-transparent">
+                <Link href="/register?type=owner">Rent out your gear</Link>
+              </Button>
+            </div>
+          </div>
+
+          <div className="grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
+            <div>
+              <Link href="/" className="flex items-center gap-2 text-white">
+                <LogoMark />
+                <span className="font-heading text-[1.45rem] font-extrabold leading-none tracking-tight">ayojon</span>
+              </Link>
+              <p className="mt-4 max-w-xs text-sm leading-relaxed">
+                Equipment rental from verified owners across Bangladesh. Live stock, fixed prices and refundable deposits, so every rental is a
+                sure thing.
+              </p>
+              <div className="mt-6 flex gap-2">
+                {SOCIALS.map(({ href, label, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={label}
+                    className="flex size-9 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-turmeric hover:bg-turmeric hover:text-turmeric-foreground"
+                  >
+                    <Icon className="size-4" />
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {COLUMNS.map((column) => (
+              <div key={column.title}>
+                <h3 className="font-semibold text-white">{column.title}</h3>
+                <ul className="mt-4 space-y-2.5 text-sm">
+                  {column.links.map((link) => (
+                    <li key={link.label}>
+                      <Link href={link.href} className="transition hover:text-turmeric">
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </div>
-        </div>
 
-        {COLUMNS.map((column) => (
-          <div key={column.title}>
-            <h2 className="text-sm font-semibold uppercase tracking-widest text-[#f2a516]">{column.title}</h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {column.links.map((link) => (
-                <li key={link.label}>
-                  <Link href={link.href} className="text-[#c4d7d6] transition hover:text-white">
-                    {link.label}
-                  </Link>
+            <div>
+              <h3 className="font-semibold text-white">Contact us</h3>
+              <ul className="mt-4 space-y-3 text-sm">
+                <li className="flex items-center gap-2">
+                  <MapPin className="size-4 shrink-0 text-turmeric" /> Dhaka, Bangladesh
                 </li>
-              ))}
-            </ul>
+                <li>
+                  <a
+                    href="https://github.com/aksaN000/ayojon-client/issues"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-2 transition hover:text-turmeric"
+                  >
+                    <MessageSquare className="size-4 shrink-0 text-turmeric" /> Suggest a feature or report a bug
+                  </a>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CreditCard className="size-4 shrink-0 text-turmeric" /> Secure payments with Stripe
+                </li>
+              </ul>
+            </div>
           </div>
-        ))}
-
-        <div>
-          <h2 className="text-sm font-semibold uppercase tracking-widest text-[#f2a516]">Get in touch</h2>
-          <ul className="mt-4 space-y-3 text-sm text-[#c4d7d6]">
-            <li className="flex items-center gap-2">
-              <MapPin className="size-4 shrink-0" /> Dhaka, Bangladesh
-            </li>
-            <li>
-              <a
-                href="https://github.com/aksaN000/ayojon-client/issues"
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 transition hover:text-white"
-              >
-                <MessageSquare className="size-4 shrink-0" /> Suggest a feature or report a bug
-              </a>
-            </li>
-            <li className="flex items-center gap-2">
-              <ShieldCheck className="size-4 shrink-0" /> Owners verified by document check
-            </li>
-            <li className="flex items-center gap-2">
-              <CreditCard className="size-4 shrink-0" /> Secure payments with Stripe
-            </li>
-          </ul>
         </div>
-      </div>
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-[#8fabaa] sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p>&copy; {new Date().getFullYear()} Ayojon. Made in Dhaka.</p>
-          <p>Prices in Bangladeshi taka (৳). Payments run in Stripe test mode for this demo.</p>
+
+        <p aria-hidden="true" className="select-none text-center font-heading text-[22vw] font-extrabold leading-[0.75] tracking-tighter text-white/[0.04] lg:text-[17rem]">
+          ayojon
+        </p>
+        <div className="border-t border-white/10">
+          <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <p>&copy; {new Date().getFullYear()} Ayojon. Made in Dhaka.</p>
+            <p>Prices in Bangladeshi taka (৳). Payments run in Stripe test mode for this demo.</p>
+          </div>
         </div>
       </div>
     </footer>
