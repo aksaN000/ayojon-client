@@ -148,7 +148,7 @@ export default function BookingDialog({ item }: { item: EquipmentDetails }) {
               control={form.control}
               name="startDate"
               render={({ fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
+                <Field>
                   <FieldLabel>{hourly ? "Rental date" : "Rental start and end date"}</FieldLabel>
                   {hourly ? (
                     <Calendar

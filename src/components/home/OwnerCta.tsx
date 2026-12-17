@@ -16,7 +16,7 @@ export default function OwnerCta() {
     <section className="mx-auto max-w-7xl px-4 pt-28 sm:px-6">
       <Reveal className="grid overflow-hidden rounded-[1.8rem] border bg-card lg:grid-cols-2">
         <div className="relative min-h-64 bg-muted">
-          <Image src="/gear/pa-sound-system.jpg" alt="A sound system ready to rent out" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+          <Image src="/images/owners.jpg" alt="Event equipment stacked in a storeroom between jobs" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         </div>
         <div className="p-8 sm:p-12">
           <h2 className="isolate text-3xl font-bold leading-[1.08] sm:text-[2.6rem]">
