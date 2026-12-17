@@ -43,7 +43,7 @@ export default function TextField<T extends FieldValues>({
         <Field data-invalid={fieldState.invalid}>
           <FieldLabel htmlFor={name}>{label}</FieldLabel>
           {multiline ? (
-            <Textarea {...field} id={name} rows={5} placeholder={placeholder} aria-invalid={fieldState.invalid} />
+            <Textarea {...field} id={name} rows={5} placeholder={placeholder} aria-invalid={fieldState.invalid} className="rounded-xl px-3.5 py-2.5" />
           ) : (
             <div className="relative">
               <Input
