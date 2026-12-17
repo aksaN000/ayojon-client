@@ -2,12 +2,13 @@ import { PackageSearch } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { EquipmentGrid } from "@/components/equipment/EquipmentCard";
-import EquipmentFilters from "@/components/equipment/EquipmentFilters";
+import { FilterSidebar, SearchToolbar } from "@/components/equipment/EquipmentFilters";
 import { CardGridSkeleton } from "@/components/equipment/Skeletons";
+import PageHeader from "@/components/PageHeader";
 import Pagination from "@/components/Pagination";
 import { Skeleton } from "@/components/ui/skeleton";
 import { apiFetch } from "@/lib/api";
-import type { Equipment, Paginated } from "@/lib/types";
+import type { CategoryStat, Equipment, Paginated } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "All equipment",
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 type Params = Record<string, string | undefined>;
-const KEYS = ["search", "category", "rentalType", "minPrice", "maxPrice", "availability", "sort", "page"] as const;
+const KEYS = ["search", "category", "district", "rentalType", "minPrice", "maxPrice", "availability", "sort", "page"] as const;
 
 function queryFor(params: Params, page?: number) {
   const query = new URLSearchParams();
@@ -40,13 +41,13 @@ async function Results({ params }: { params: Params }) {
   }
   const from = (data.page - 1) * 9 + 1;
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <p className="text-sm text-muted-foreground">
         Showing <span className="font-semibold text-foreground">{from}</span> to{" "}
         <span className="font-semibold text-foreground">{from + data.items.length - 1}</span> of{" "}
         <span className="font-semibold text-foreground">{data.total}</span> listings
       </p>
-      <EquipmentGrid items={data.items} />
+      <EquipmentGrid items={data.items} className="sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3" />
       <Pagination page={data.page} pages={data.pages} hrefFor={(page) => `/equipment?${queryFor(params, page).toString()}`} />
     </div>
   );
@@ -54,21 +55,29 @@ async function Results({ params }: { params: Params }) {
 
 export default async function EquipmentPage({ searchParams }: PageProps<"/equipment">) {
   const params = (await searchParams) as Params;
+  const categories = await apiFetch<CategoryStat[]>("/equipment/categories").catch(() => []);
+  const counts = Object.fromEntries(categories.map((c) => [c.name, c.count]));
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-      <p className="text-sm font-semibold uppercase tracking-[0.18em] text-maroon">All equipment</p>
-      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Find the right gear for your dates</h1>
-      <p className="mt-3 max-w-2xl text-lg text-muted-foreground">Every listing is approved by our team and shows how many units are free today.</p>
-      <div className="mt-8">
-        <Suspense fallback={<Skeleton className="h-36 w-full rounded-2xl" />}>
-          <EquipmentFilters />
+    <>
+      <PageHeader
+        crumb="All equipment"
+        title="Everything you can"
+        highlight="rent"
+        description="Every listing is approved by our team and shows how many units are free to rent today."
+      />
+      <div className="mx-auto grid max-w-7xl gap-6 px-4 pt-10 sm:px-6 lg:grid-cols-[17.5rem_1fr]">
+        <Suspense fallback={<Skeleton className="hidden h-[36rem] rounded-[1.4rem] lg:block" />}>
+          <FilterSidebar counts={counts} />
         </Suspense>
+        <div className="min-w-0 space-y-6">
+          <Suspense fallback={<Skeleton className="h-11 w-full rounded-xl" />}>
+            <SearchToolbar counts={counts} />
+          </Suspense>
+          <Suspense key={JSON.stringify(params)} fallback={<CardGridSkeleton count={9} className="lg:grid-cols-2 xl:grid-cols-3" />}>
+            <Results params={params} />
+          </Suspense>
+        </div>
       </div>
-      <div className="mt-8">
-        <Suspense key={JSON.stringify(params)} fallback={<CardGridSkeleton count={9} />}>
-          <Results params={params} />
-        </Suspense>
-      </div>
-    </div>
+    </>
   );
 }
