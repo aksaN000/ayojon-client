@@ -21,7 +21,7 @@ import GoogleButton from "./GoogleButton";
 type Values = z.infer<typeof registerSchema>;
 
 const TYPES = [
-  { value: "customer", title: "I want to rent", text: "Book equipment for events and projects", icon: PackageSearch },
+  { value: "customer", title: "I want to rent", text: "Rent equipment for events, work and home", icon: PackageSearch },
   { value: "owner", title: "I want to list equipment", text: "Rent out gear you own and get paid", icon: Store },
 ] as const;
 
@@ -29,7 +29,7 @@ export default function RegisterForm() {
   const router = useRouter();
   const params = useSearchParams();
   const redirect = params.get("redirect");
-  const destination = redirect?.startsWith("/") ? redirect : "/";
+  const destination = redirect?.startsWith("/") && !redirect.startsWith("//") && !redirect.startsWith("/\\") ? redirect : "/";
 
   const form = useForm<Values>({
     resolver: zodResolver(registerSchema),
@@ -58,7 +58,7 @@ export default function RegisterForm() {
             render={({ field }) => (
               <Field>
                 <FieldLabel>Account type</FieldLabel>
-                <div className="grid gap-3 sm:grid-cols-2" role="radiogroup">
+                <div className="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Account type">
                   {TYPES.map(({ value, title, text, icon: Icon }) => (
                     <button
                       key={value}
