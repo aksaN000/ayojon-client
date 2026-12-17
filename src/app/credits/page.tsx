@@ -24,11 +24,11 @@ export default function CreditsPage() {
         ) : (
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {PHOTO_CREDITS.map((credit) => (
-              <li key={credit.path} className="flex gap-4 rounded-[1.2rem] border bg-card p-3">
+              <li key={credit.path} className="flex min-w-0 gap-4 rounded-[1.2rem] border bg-card p-3">
                 <div className="relative size-20 shrink-0 overflow-hidden rounded-xl bg-muted">
                   <Image src={credit.path} alt={credit.subject} fill sizes="80px" className="object-cover" />
                 </div>
-                <div className="min-w-0 text-sm">
+                <div className="min-w-0 flex-1 text-sm">
                   <p className="truncate font-semibold">{credit.subject}</p>
                   <p className="mt-0.5 truncate text-muted-foreground">by {credit.author}</p>
                   <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">

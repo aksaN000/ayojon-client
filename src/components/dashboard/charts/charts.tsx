@@ -9,7 +9,7 @@ const compact = (value: number) => (value >= 100000 ? `${Math.round(value / 1000
 
 export function ChartCard({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border bg-card p-5">
+    <section className="min-w-0 rounded-2xl border bg-card p-5">
       <h2 className="font-heading text-lg font-bold">{title}</h2>
       {description && <p className="text-sm text-muted-foreground">{description}</p>}
       <div className="mt-4">{children}</div>
