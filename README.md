@@ -21,7 +21,7 @@ The login page has two demo buttons:
 
 The admin login is shared privately with the assignment submission, so it is not published here.
 
-Payments run in Stripe test mode, so no real money moves. Use the test card `4242 4242 4242 4242` with any future expiry date and any CVC.
+Payments run in Stripe test mode, so no real money moves. Use the test card `4242 4242 4242 4242` with any future expiry date (for example `12/34`), any 3-digit CVC (for example `123`) and any name.
 
 ## How each role works
 

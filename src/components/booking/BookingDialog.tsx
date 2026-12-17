@@ -300,7 +300,11 @@ export default function BookingDialog({ item }: { item: EquipmentDetails }) {
               {redirecting ? <Loader2 className="animate-spin" /> : <CreditCard />}
               {redirecting ? "Opening secure payment..." : quote ? `Confirm and pay ${taka(quote.price.total)}` : "Confirm booking"}
             </Button>
-            <p className="mt-2 text-center text-xs text-muted-foreground">Payments are processed by Stripe. Test mode: use card 4242 4242 4242 4242.</p>
+            <p className="mt-2 text-center text-xs text-muted-foreground">
+              Payments are processed by Stripe in test mode, so no real money moves. Use card <span className="font-medium text-foreground">4242 4242 4242 4242</span>, any
+              future expiry date such as <span className="font-medium text-foreground">12/34</span> and any 3-digit CVC such as{" "}
+              <span className="font-medium text-foreground">123</span>.
+            </p>
           </div>
         </form>
       </DialogContent>
