@@ -56,7 +56,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
+          <div className="grid gap-10 pb-6 pt-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
             <div>
               <Link href="/" className="flex items-center gap-2 text-white">
                 <LogoMark />
@@ -121,9 +121,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <p aria-hidden="true" className="select-none text-center font-heading text-[22vw] font-extrabold leading-[0.75] tracking-tighter text-white/[0.04] lg:text-[17rem]">
-          ayojon
-        </p>
+        <div aria-hidden="true" className="pointer-events-none h-[20vw] select-none overflow-hidden lg:h-44">
+          <p className="text-center font-heading text-[24vw] font-extrabold leading-[0.82] tracking-tighter text-white/[0.05] lg:text-[13rem]">ayojon</p>
+        </div>
         <div className="border-t border-white/10">
           <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <p>&copy; {new Date().getFullYear()} Ayojon. Made in Dhaka.</p>
