@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { BOOKING_STATUS, formatDay, PAYMENT_STATUS, plural, taka } from "@/lib/format";
+import { BOOKING_STATUS, PAYMENT_STATUS, plural, rentalDates, rentalLength, taka } from "@/lib/format";
 import type { Booking, BookingStatus, Paginated } from "@/lib/types";
 import { useApiData } from "@/lib/use-api-data";
 import { StatusBadge, TableCard } from "../ui";
@@ -77,8 +77,8 @@ export default function AllRentals() {
                       <p className="text-xs text-muted-foreground">Qty {b.quantity}</p>
                     </TableCell>
                     <TableCell className="whitespace-nowrap">
-                      {formatDay(b.startDate, { year: undefined })} to {formatDay(b.endDate)}
-                      <p className="text-xs text-muted-foreground">{b.price.days} {b.price.days === 1 ? "day" : "days"}</p>
+                      {rentalDates(b, { short: true })}
+                      <p className="text-xs text-muted-foreground">{rentalLength(b)}</p>
                     </TableCell>
                     <TableCell className="text-right font-medium tabular-nums">{taka(b.price.total)}</TableCell>
                     <TableCell><StatusBadge tone={PAYMENT_STATUS[b.paymentStatus].tone}>{PAYMENT_STATUS[b.paymentStatus].label}</StatusBadge></TableCell>

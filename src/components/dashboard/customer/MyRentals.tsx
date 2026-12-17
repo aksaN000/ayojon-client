@@ -20,7 +20,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { BOOKING_STATUS, formatDay, PAYMENT_STATUS, taka, todayKey } from "@/lib/format";
+import { BOOKING_STATUS, formatDay, PAYMENT_STATUS, rentalLength, taka, todayKey } from "@/lib/format";
 import { imageSrc } from "@/lib/images";
 import type { Booking, Paginated } from "@/lib/types";
 import { sendJson } from "@/lib/use-api";
@@ -91,7 +91,10 @@ export default function MyRentals() {
                     </div>
                   </TableCell>
                   <TableCell className="whitespace-nowrap">{formatDay(booking.startDate)}</TableCell>
-                  <TableCell className="whitespace-nowrap">{formatDay(booking.endDate)}</TableCell>
+                  <TableCell className="whitespace-nowrap">
+                    {formatDay(booking.endDate)}
+                    <p className="text-xs text-muted-foreground">{rentalLength(booking)}</p>
+                  </TableCell>
                   <TableCell className="whitespace-nowrap text-muted-foreground">{formatDay(booking.createdAt)}</TableCell>
                   <TableCell className="text-right font-medium tabular-nums">{taka(booking.price.total)}</TableCell>
                   <TableCell>

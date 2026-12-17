@@ -4,7 +4,7 @@ import { CheckCircle2, Loader2, XCircle } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { formatDay, taka } from "@/lib/format";
+import { plural, rentalDates, rentalLength, taka } from "@/lib/format";
 import type { Booking } from "@/lib/types";
 import { sendJson } from "@/lib/use-api";
 
@@ -57,8 +57,7 @@ export default function PaymentResult({ sessionId }: { sessionId: string | null 
         <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Receipt</p>
         <h2 className="mt-2 text-xl font-bold">{booking.equipment.name}</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          {booking.quantity} {booking.quantity === 1 ? "unit" : "units"} · {formatDay(booking.startDate)} to {formatDay(booking.endDate)} ({price.days}{" "}
-          {price.days === 1 ? "day" : "days"})
+          {plural(booking.quantity, "unit")} · {rentalDates(booking)} ({rentalLength(booking)})
         </p>
         <dl className="mt-5 space-y-2 text-sm">
           <div className="flex justify-between"><dt>Rental</dt><dd className="font-medium">{taka(price.rental)}</dd></div>

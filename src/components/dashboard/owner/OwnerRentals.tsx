@@ -18,7 +18,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { BOOKING_STATUS, formatDay, PAYMENT_STATUS, taka } from "@/lib/format";
+import { BOOKING_STATUS, PAYMENT_STATUS, rentalDates, rentalLength, taka } from "@/lib/format";
 import type { Booking, Paginated } from "@/lib/types";
 import { sendJson } from "@/lib/use-api";
 import { useApiData } from "@/lib/use-api-data";
@@ -78,8 +78,8 @@ export default function OwnerRentals() {
                     <p className="text-xs text-muted-foreground">{booking.equipment.category}{booking.withService ? " · with service" : ""}</p>
                   </TableCell>
                   <TableCell className="whitespace-nowrap">
-                    {formatDay(booking.startDate, { year: undefined })} to {formatDay(booking.endDate)}
-                    <p className="text-xs text-muted-foreground">{booking.price.days} {booking.price.days === 1 ? "day" : "days"}</p>
+                    {rentalDates(booking, { short: true })}
+                    <p className="text-xs text-muted-foreground">{rentalLength(booking)}</p>
                   </TableCell>
                   <TableCell className="text-right tabular-nums">{booking.quantity}</TableCell>
                   <TableCell className="text-right tabular-nums">
