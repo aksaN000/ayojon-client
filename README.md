@@ -80,4 +80,4 @@ npm run dev
 
 ## Photo credits
 
-Equipment and page photos are openly licensed from Wikimedia Commons. Each photo's author, licence and source are listed in `public/equipment/CREDITS.md`.
+Equipment and page photos are openly licensed from Wikimedia Commons. Each photo's author, licence and source are listed in `public/gear/CREDITS.md`.

@@ -1,4 +1,4 @@
-const LOCAL_PREFIXES = ["/equipment/", "/images/", "/samples/"];
+const LOCAL_PREFIXES = ["/gear/", "/images/", "/samples/"];
 
 export function imageSrc(url: string) {
   try {
