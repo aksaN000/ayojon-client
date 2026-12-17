@@ -2,11 +2,12 @@ import { BadgeCheck, Ban, Camera, CalendarCheck2, CreditCard, PackageCheck, Rece
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
+import PageHeader from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: "How it works",
-  description: "How booking, payment, handover photos and refundable deposits work on Ayojon.",
+  description: "How renting, payment, handover photos and refundable deposits work on Ayojon.",
 };
 
 const CUSTOMER = [
@@ -23,56 +24,75 @@ const OWNER = [
   { icon: Ban, title: "Never double booked", text: "Bookings are checked inside a database transaction, so two customers can never take the last of your stock at the same time." },
 ];
 
-function Steps({ items }: { items: typeof CUSTOMER }) {
+function Steps({ title, items, id }: { title: string; items: typeof CUSTOMER; id?: string }) {
   return (
-    <div className="mt-8 grid gap-5 sm:grid-cols-2">
-      {items.map(({ icon: Icon, title, text }, i) => (
-        <Reveal key={title} delay={i * 0.06} className="rounded-2xl border bg-card p-6">
-          <div className="flex items-center gap-3">
-            <span className="flex size-10 items-center justify-center rounded-xl bg-secondary text-primary"><Icon className="size-5" /></span>
-            <h3 className="text-lg font-semibold">{title}</h3>
-          </div>
-          <p className="mt-3 leading-relaxed text-muted-foreground">{text}</p>
-        </Reveal>
-      ))}
-    </div>
+    <section id={id} className="scroll-mt-24 rounded-[1.6rem] border bg-card p-6 sm:p-8">
+      <h2 className="text-2xl font-bold">{title}</h2>
+      <ol className="mt-8 space-y-0">
+        {items.map(({ icon: Icon, title: stepTitle, text }, i) => (
+          <Reveal key={stepTitle} delay={i * 0.06}>
+            <li className="relative flex gap-5 pb-8 last:pb-0">
+              {i < items.length - 1 && <span aria-hidden="true" className="absolute bottom-0 left-5 top-12 border-l-2 border-dashed border-turmeric/60" />}
+              <span className="relative flex size-10 shrink-0 items-center justify-center rounded-xl bg-foreground text-background">
+                <Icon className="size-5" />
+              </span>
+              <div>
+                <p className="text-xs font-semibold text-muted-foreground">Step {i + 1}</p>
+                <h3 className="text-lg font-semibold">{stepTitle}</h3>
+                <p className="mt-1.5 leading-relaxed text-muted-foreground">{text}</p>
+              </div>
+            </li>
+          </Reveal>
+        ))}
+      </ol>
+    </section>
   );
 }
 
+const POLICIES = [
+  { name: "Flexible", text: "Full refund up to 24 hours before the rental starts, 50% of the rental after that." },
+  { name: "Moderate", text: "Full refund up to 5 days before, 50% of the rental up to 24 hours before, no rental refund after that." },
+  { name: "Strict", text: "50% of the rental refunded up to 7 days before, no rental refund after that." },
+];
+
 export default function HowItWorksPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
-      <p className="text-sm font-semibold uppercase tracking-[0.18em] text-maroon">How it works</p>
-      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Booking event gear, minus the guesswork</h1>
-      <p className="mt-4 max-w-3xl text-lg text-muted-foreground">
-        Most rentals in Bangladesh still run on phone calls and a 50% cash advance. Ayojon replaces that with live stock, fixed prices,
-        card payments and photo evidence at handover.
-      </p>
+    <>
+      <PageHeader
+        crumb="How it works"
+        title="How renting on Ayojon"
+        highlight="works"
+        description="Most equipment in Bangladesh is still rented through phone calls and a 50% cash advance. Ayojon replaces that with live stock, fixed rental prices, card payments and photo evidence at handover."
+      />
+      <div className="mx-auto max-w-7xl px-4 pt-14 sm:px-6">
+        <div className="grid gap-5 lg:grid-cols-2">
+          <Steps title="For renters" items={CUSTOMER} />
+          <Steps title="For owners" items={OWNER} id="owners" />
+        </div>
 
-      <section className="mt-14">
-        <h2 className="text-2xl font-bold">For customers</h2>
-        <Steps items={CUSTOMER} />
-      </section>
+        <section className="mt-16">
+          <h2 className="text-2xl font-bold">Cancellation policies</h2>
+          <p className="mt-2 text-muted-foreground">Every owner picks one of three policies, shown on the listing before you rent.</p>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {POLICIES.map(({ name, text }) => (
+              <div key={name} className="rounded-[1.4rem] border bg-card p-6">
+                <span className="rounded-full bg-turmeric/20 px-3 py-1 text-sm font-semibold">{name}</span>
+                <p className="mt-4 leading-relaxed text-muted-foreground">{text}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 text-sm text-muted-foreground">Delivery, setup and the deposit are always refunded when you cancel. If an owner cancels, you get everything back.</p>
+        </section>
 
-      <section id="owners" className="mt-16 scroll-mt-24">
-        <h2 className="text-2xl font-bold">For owners</h2>
-        <Steps items={OWNER} />
-      </section>
-
-      <section className="mt-16 rounded-3xl bg-[#0b2a30] p-8 text-[#e3eeed] sm:p-10">
-        <h2 className="text-2xl font-bold text-white">Cancellation policies</h2>
-        <ul className="mt-5 space-y-3 text-sm leading-relaxed text-[#c4d7d6]">
-          <li><span className="font-semibold text-white">Flexible:</span> full refund up to 24 hours before the rental starts, 50% of the rental after that.</li>
-          <li><span className="font-semibold text-white">Moderate:</span> full refund up to 5 days before, 50% of the rental up to 24 hours before, no rental refund after that.</li>
-          <li><span className="font-semibold text-white">Strict:</span> 50% of the rental refunded up to 7 days before, no rental refund after that.</li>
-          <li>Delivery, setup and the deposit are always refunded when you cancel. If an owner cancels, you get everything back.</li>
-        </ul>
-      </section>
-
-      <div className="mt-12 flex flex-col gap-3 sm:flex-row">
-        <Button asChild size="lg"><Link href="/equipment">Browse equipment</Link></Button>
-        <Button asChild size="lg" variant="outline"><Link href="/register?type=owner">List your equipment</Link></Button>
+        <div className="mt-12 flex flex-col gap-3 sm:flex-row">
+          <Button asChild size="lg" className="rounded-xl">
+            <Link href="/equipment">Browse rentals</Link>
+          </Button>
+          <Button asChild size="lg" variant="outline" className="rounded-xl">
+            <Link href="/register?type=owner">Rent out your equipment</Link>
+          </Button>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
