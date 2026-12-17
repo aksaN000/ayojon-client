@@ -6,7 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange storageKey="ayojon-theme">
+    <ThemeProvider attribute="class" defaultTheme="dark" disableTransitionOnChange storageKey="ayojon-theme">
       <TooltipProvider delayDuration={150}>
         {children}
         <Toaster richColors position="top-center" />
