@@ -98,8 +98,10 @@ export default function RegisterForm() {
         </FieldGroup>
       </form>
 
-      <FieldSeparator>or</FieldSeparator>
-      <GoogleButton callbackURL={destination} />
+      <div className="flex flex-col gap-4">
+        <FieldSeparator className="my-0">or</FieldSeparator>
+        <GoogleButton callbackURL={destination} />
+      </div>
       <p className="text-center text-xs text-muted-foreground">Google sign-ups start as customer accounts.</p>
 
       <p className="text-center text-sm text-muted-foreground">

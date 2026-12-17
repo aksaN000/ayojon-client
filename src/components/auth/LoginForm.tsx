@@ -62,8 +62,10 @@ export default function LoginForm() {
         </FieldGroup>
       </form>
 
-      <FieldSeparator>or</FieldSeparator>
-      <GoogleButton callbackURL={destination} />
+      <div className="flex flex-col gap-4">
+        <FieldSeparator className="my-0">or</FieldSeparator>
+        <GoogleButton callbackURL={destination} />
+      </div>
 
       <div className="rounded-2xl border border-dashed bg-muted/50 p-4">
         <p className="text-sm font-medium">Just looking around? Use a demo account</p>

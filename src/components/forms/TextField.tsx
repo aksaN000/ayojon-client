@@ -59,7 +59,7 @@ export default function TextField<T extends FieldValues>({
                 min={min}
                 step={step}
                 aria-invalid={fieldState.invalid}
-                className={isPassword ? "pr-10" : undefined}
+                className={isPassword ? "h-10 rounded-xl px-3.5 pr-10" : "h-10 rounded-xl px-3.5"}
               />
               {isPassword && (
                 <button
