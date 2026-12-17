@@ -36,7 +36,7 @@ function RequestCard({ request, onDone }: { request: Request; onDone: () => void
         <p className="break-words text-sm text-muted-foreground">{request.email} · joined {formatDay(request.createdAt)}</p>
         <p className="mt-3 text-sm">Check that the name on the NID or trade licence matches the account and the business name shown on listings.</p>
         <Input aria-label="Note for the owner" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Reason, if rejecting" className="mt-4" />
-        <div className="mt-3 flex gap-2">
+        <div className="mt-3 flex flex-wrap gap-2">
           <Button onClick={() => decide("verified")}><ShieldCheck /> Verify owner</Button>
           <Button variant="outline" className="text-destructive hover:text-destructive" onClick={() => decide("rejected")}>Reject</Button>
         </div>
