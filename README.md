@@ -1,6 +1,6 @@
 # Ayojon
 
-**Ayojon** (আয়োজন, "the arrangements made for an occasion") is an equipment rental marketplace for Bangladesh. Owners list chairs, shamiana, sound, lights, generators, cameras, tools and more. Customers see live stock for their dates, pay the full price up front with Stripe, and get a refundable deposit back after returning the gear.
+**Ayojon** (আয়োজন, "the arrangements made for an occasion") is an equipment rental marketplace for Bangladesh. Owners list chairs, shamiana, sound, lights, generators, cameras, excavators, hospital beds, camping gear and more across twelve categories, rented by the hour, day, week or month. Customers see live stock for their dates, pay the full price up front with Stripe, and get a refundable deposit back after returning the gear.
 
 **Live site:** https://ayojon-client.vercel.app
 
@@ -24,9 +24,10 @@ For payments use Stripe's test card `4242 4242 4242 4242` with any future expiry
 ## Key features
 
 - **Live stock that cannot be double booked.** Every listing knows how many units are booked on each day, including buffer days for cleaning. A booking is checked and held inside a MongoDB transaction, so two customers can never take the last 50 chairs at the same time. A test with 100 simultaneous requests proves it.
-- **The full price before you pay.** Rental by day, week or month, the optional setup crew or operator, delivery and pickup, and the refundable deposit, all in taka with lakh formatting.
+- **The full price before you pay.** Rental by the hour, day, week or month, the optional setup crew or operator, delivery and pickup, and the refundable deposit, all in taka with lakh formatting.
 - **Stripe Checkout.** Items are held for 30 minutes while the customer pays. A Stripe webhook confirms the booking and records the transaction; abandoned checkouts release the stock.
 - **Handover and return photos with deposit settlement.** The owner photographs the gear at handover and return, then either refunds the deposit in full or keeps part of it with a written reason. Refunds go back to the card through Stripe.
+- **Hourly rentals.** Excavators, threshers and photo booths are booked for one date and a number of hours, priced per hour and held for that day.
 - **Suggested dates.** If an item is booked out, the booking form suggests the nearest dates that work.
 - **Verified owners.** Owners upload an NID or trade licence; admins approve it from a queue and every listing gets a verified badge.
 - **Three roles with their own dashboards.** Customers manage rentals, favourites and reviews. Owners add equipment, hand over and take back rentals, and see earnings and utilisation charts. Admins manage users and roles, approve or reject listings, monitor all rentals and see platform analytics.
