@@ -8,7 +8,7 @@
 
 ## Why it exists
 
-Event gear in Bangladesh is still mostly booked by phone. You cannot see if 200 chairs are free on your date, prices are negotiated, delivery fees are confirmed by phone, and decorators usually ask for a 50% cash advance. Deposits are taken in cash with no record of the equipment's condition, so damage turns into an argument. Ayojon puts the stock, the price and the rules on the page, and settles deposits with photo evidence.
+Most equipment in Bangladesh, from wedding chairs and generators to cameras, mixers and power tillers, is still rented by phone. You cannot see if 200 chairs are free on your date, prices are negotiated, delivery fees are confirmed by phone, and owners usually ask for a 50% cash advance. Deposits are taken in cash with no record of the equipment's condition, so damage turns into an argument. Ayojon puts the stock, the price and the rules on the page, and settles deposits with photo evidence.
 
 ## Try it
 
@@ -32,7 +32,7 @@ For payments use Stripe's test card `4242 4242 4242 4242` with any future expiry
 - **Three roles with their own dashboards.** Customers manage rentals, favourites and reviews. Owners add equipment, hand over and take back rentals, and see earnings and utilisation charts. Admins manage users and roles, approve or reject listings, monitor all rentals and see platform analytics.
 - **Cancellation policies.** Flexible, moderate or strict, with the refund calculated automatically.
 - **Reviews only from completed rentals**, so every review comes from a real booking.
-- **Search, filters, sorting and pagination** on All Equipment, all done on the server.
+- **Search, filters, sorting and pagination** on All Equipment, all done on the server: search by name or location, filter by category, district, rental type, price range and availability.
 - **Light and dark themes**, saved in local storage, and Framer Motion animations on the home page.
 
 ## Pages
