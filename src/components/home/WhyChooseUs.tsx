@@ -25,7 +25,7 @@ const POINTS = [
     icon: ShieldCheck,
     title: "Secure payments and deposits",
     usual: "Deposit disputes settled by argument",
-    text: "Pay by card through Stripe. Pickup and return codes plus timestamped photos decide the deposit, so disputes are settled by evidence.",
+    text: "Pay by card through Stripe. Pickup and return codes plus before and after photos decide the deposit, and any damage claim can be disputed to our team.",
   },
 ];
 

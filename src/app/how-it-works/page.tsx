@@ -15,7 +15,7 @@ const CUSTOMER = [
   { icon: ReceiptText, title: "See the full price", text: "Rental, delivery, setup or operator, and the refundable deposit are added up before you pay. Prices are in taka, with nothing to negotiate." },
   { icon: CreditCard, title: "Pay with Stripe", text: "Your items are held for 30 minutes while you pay by card. If you do not finish, the hold is released automatically." },
   { icon: KeyRound, title: "Give your code at pickup and return", text: "My Rentals shows a pickup code and a return code. Give each one to the owner only when the items reach you and when you hand them back. Without your code the owner cannot record either step." },
-  { icon: Undo2, title: "Get your deposit back", text: "After the return, the deposit goes back to your card. An owner can only keep part of it with photos and a written reason." },
+  { icon: Undo2, title: "Get your deposit back", text: "After the return, the deposit goes back to your card. If the owner claims part of it for damage, that amount is held: you see their before and after photos and reason, and can accept or dispute it within 48 hours." },
 ];
 
 const OWNER = [
@@ -63,8 +63,8 @@ const SAFETY = [
   },
   {
     icon: Camera,
-    title: "Timestamped photos",
-    text: "Owners add condition photos at handover and return. Any damage claim needs a written reason and can never exceed the deposit.",
+    title: "Damage claims you can dispute",
+    text: "A claim needs before and after photos and a reason, and can never exceed the deposit. It is held, not paid: the renter has 48 hours to accept or dispute it, and our team decides disputes. Unreturned items are settled by our team, not refunded automatically.",
   },
   {
     icon: ShieldCheck,
