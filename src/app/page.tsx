@@ -11,17 +11,23 @@ import TrustedOwners from "@/components/home/TrustedOwners";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 import { CardGridSkeleton } from "@/components/equipment/Skeletons";
 import { apiFetch } from "@/lib/api";
+import type { Equipment, Paginated } from "@/lib/types";
 
 export default async function Home() {
-  const stats = await apiFetch<{ listings: number; owners: number; rentals: number }>("/equipment/stats").catch(() => ({ listings: 0, owners: 0, rentals: 0 }));
+  const [stats, showcase] = await Promise.all([
+    apiFetch<{ listings: number; owners: number; rentals: number }>("/equipment/stats").catch(() => ({ listings: 0, owners: 0, rentals: 0 })),
+    apiFetch<Paginated<Equipment>>("/equipment?limit=14&sort=newest")
+      .then((data) => data.items)
+      .catch(() => []),
+  ]);
 
   return (
     <>
-      <Hero stats={stats} />
-      <Suspense fallback={<div className="mx-auto max-w-7xl px-4 pt-20 sm:px-6"><CardGridSkeleton count={6} /></div>}>
+      <Hero stats={stats} showcase={showcase} />
+      <Suspense fallback={<div className="mx-auto max-w-7xl px-4 pt-24 sm:px-6"><CardGridSkeleton count={6} /></div>}>
         <FeaturedEquipment />
       </Suspense>
-      <Suspense fallback={<div className="mx-auto max-w-7xl px-4 pt-24 sm:px-6"><Skeleton className="h-72 w-full rounded-2xl" /></div>}>
+      <Suspense fallback={<div className="mx-auto max-w-7xl px-4 pt-28 sm:px-6"><Skeleton className="h-72 w-full rounded-2xl" /></div>}>
         <Categories />
       </Suspense>
       <HowItWorks />
