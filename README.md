@@ -75,7 +75,7 @@ If no category fits, the owner can name a new one in the form. The name is match
 
 ### Demo data and the nightly reset
 
-Listings, owners, rentals and reviews are sample data, marked as such on each listing. Every night at 2 am Dhaka time the sample data is rebuilt around the current date, so there are always upcoming rentals, rentals out now and a year of history, and anything the demo accounts changed is reset. At every reset the admin has work waiting:
+Listings, owners, rentals and reviews are sample data, marked as such on each listing. In the sample data, a varied set of listings with the clearest photos is given the most rentals and the newest dates, so the home page shows a good spread. The ranking code itself is unchanged: "Most rented this season" always sorts by real rental counts, and "Just listed" by the date a listing was added, so with real use the sections fill with real data. Every night at 2 am Dhaka time the sample data is rebuilt around the current date, so there are always upcoming rentals, rentals out now and a year of history, and anything the demo accounts changed is reset. At every reset the admin has work waiting:
 
 - Owner Verification: BuildEasy Tools (sample trade licence) and Green Field Agro Hire (sample NID).
 - All Equipment: three pending listings (diesel irrigation water pump, 43 inch LED TV, plate compactor) and one rejected listing (business laptop).
