@@ -41,7 +41,7 @@ export default function Footer() {
         <Garland className="absolute inset-x-0 top-0 text-white opacity-70" />
         <p
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-32 -z-10 select-none text-center font-heading text-[21vw] font-extrabold leading-[0.8] tracking-tighter text-white/[0.04] sm:text-[19vw] lg:bottom-12 lg:text-[17rem] 3xl:text-[21rem]"
+          className="pointer-events-none absolute inset-x-0 bottom-32 -z-10 hidden select-none sm:block text-center font-heading text-[21vw] font-extrabold leading-[0.8] tracking-tighter text-white/[0.04] sm:text-[19vw] lg:bottom-12 lg:text-[17rem] 3xl:text-[21rem]"
         >
           ayojon
         </p>
