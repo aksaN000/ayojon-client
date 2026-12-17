@@ -20,10 +20,13 @@ export default function ConditionDialog({ booking, kind, onDone }: { booking: Bo
   const [claim, setClaim] = useState(0);
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
+  const [code, setCode] = useState("");
   const deposit = booking.price.deposit;
   const isReturn = kind === "return";
+  const sampleCode = booking.sampleCodes?.[isReturn ? "return" : "pickup"];
 
   const submit = async () => {
+    if (!/^\d{6}$/.test(code)) return toast.error(`Enter the renter's 6-digit ${isReturn ? "return" : "pickup"} code`);
     if (photos.length === 0) return toast.error("Add at least one photo of the equipment");
     if (isReturn && claim > 0 && reason.trim().length < 5) return toast.error("Explain what was damaged or missing");
     if (isReturn && (claim < 0 || claim > deposit)) return toast.error(`The claim must be between ৳0 and ${taka(deposit)}`);
@@ -32,7 +35,7 @@ export default function ConditionDialog({ booking, kind, onDone }: { booking: Bo
       const { message } = await sendJson<{ message: string }>(
         `/bookings/${booking._id}/${isReturn ? "return" : "handover"}`,
         "PATCH",
-        isReturn ? { photos, note, damageClaim: claim, claimReason: reason } : { photos, note },
+        isReturn ? { code, photos, note, damageClaim: claim, claimReason: reason } : { code, photos, note },
       );
       toast.success(message);
       setOpen(false);
@@ -55,11 +58,36 @@ export default function ConditionDialog({ booking, kind, onDone }: { booking: Bo
         <DialogHeader>
           <DialogTitle>{isReturn ? "Record the return" : "Hand over the equipment"}</DialogTitle>
           <DialogDescription>
-            {booking.quantity} x {booking.equipment.name} for {booking.customer.name}. Photos are timestamped and shown to the customer if there is a
-            dispute.
+            {booking.quantity} x {booking.equipment.name} for {booking.customer.name}. The renter&apos;s code confirms they were there, and the
+            photos are timestamped.
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4">
+          <div className="space-y-2">
+            <Label htmlFor={`${kind}-code`}>Renter&apos;s {isReturn ? "return" : "pickup"} code</Label>
+            <Input
+              id={`${kind}-code`}
+              value={code}
+              onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+              inputMode="numeric"
+              autoComplete="off"
+              placeholder="6 digits"
+              className="h-12 text-center font-heading text-2xl tracking-[0.4em]"
+            />
+            <p className="text-xs text-muted-foreground">
+              {isReturn
+                ? "Ask the renter for the return code on their My Rentals page once everything is back with you."
+                : "Ask the renter for the pickup code on their My Rentals page once they have the items."}
+            </p>
+            {sampleCode && (
+              <div className="flex items-center justify-between gap-3 rounded-xl bg-muted p-3 text-xs text-muted-foreground">
+                <span>Sample renters cannot log in, so this sample booking&apos;s code is {sampleCode}.</span>
+                <Button type="button" size="sm" variant="outline" onClick={() => setCode(sampleCode)}>
+                  Fill in
+                </Button>
+              </div>
+            )}
+          </div>
           <div className="space-y-2">
             <Label>Condition photos</Label>
             <PhotoListField value={photos} onChange={setPhotos} />
