@@ -108,7 +108,7 @@ export default function EquipmentForm({
   afterSave,
 }: {
   item?: Equipment;
-  owner: { name: string; email: string };
+  owner: { name: string; email?: string };
   afterSave: string;
 }) {
   const router = useRouter();
@@ -225,7 +225,8 @@ export default function EquipmentForm({
         <div className="flex items-start gap-3 text-sm">
           <Info className="mt-0.5 size-4 shrink-0 text-primary" />
           <p>
-            Owner: <span className="font-medium">{owner.name}</span> ({owner.email}).{" "}
+            Owner: <span className="font-medium">{owner.name}</span>
+            {owner.email ? ` (${owner.email})` : ""}.{" "}
             {editing ? (
               <>Status: <span className="font-medium capitalize">{item!.status}</span>.</>
             ) : (
