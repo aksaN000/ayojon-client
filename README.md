@@ -99,7 +99,7 @@ The demo renter also has a ৳300 damage claim waiting on the deg cooking pots, 
 - **Verified owners.** Owners upload an NID or trade licence; admins approve it from a queue and every listing gets a verified badge.
 - **Three roles with their own dashboards.** Customers manage rentals, favorites and reviews. Owners add equipment, hand over and take back rentals, and see earnings and utilisation charts. Admins manage users and roles, approve or reject listings, monitor all rentals and see platform analytics.
 - **Cancellation policies.** Flexible, moderate or strict, with the refund calculated automatically.
-- **Reviews only from completed rentals**, so every review comes from a real booking.
+- **Reviews only from completed rentals**, so every review comes from a real booking. Each listing shows a rating summary with a star breakdown and the latest three reviews (a swipeable row on phones), with a "Show all" window that filters by stars, so long review lists never push the rest of the page down.
 - **Search, filters, sorting and pagination** on All Equipment, all done on the server: search by name or location, filter by category, district, rental type, price range and availability. Long category lists on the home page and in the filters can be searched and scrolled.
 - **Light and dark themes**, saved in local storage, and Framer Motion animations on the home page.
 
