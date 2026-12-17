@@ -32,7 +32,7 @@ async function main() {
       console.log(`exists ${account.email}: ${(error as Error).message}`);
     }
     await users.updateOne(
-      { email: account.email },
+      { email: account.email.toLowerCase() },
       {
         $set: {
           role: account.role,
