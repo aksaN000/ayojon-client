@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { signIn } from "@/lib/auth-client";
+import { withWelcome } from "@/lib/welcome";
 
 function GoogleIcon() {
   return (
@@ -16,18 +17,12 @@ function GoogleIcon() {
   );
 }
 
-function withWelcome(path: string) {
-  const url = new URL(path, window.location.origin);
-  url.searchParams.set("welcome", "google");
-  return `${url.pathname}${url.search}${url.hash}`;
-}
-
 export default function GoogleButton({ callbackURL = "/" }: { callbackURL?: string }) {
   const [loading, setLoading] = useState(false);
 
   const handleClick = async () => {
     setLoading(true);
-    const { error } = await signIn.social({ provider: "google", callbackURL: withWelcome(callbackURL) });
+    const { error } = await signIn.social({ provider: "google", callbackURL: withWelcome(callbackURL, "google") });
     if (error) {
       toast.error("Google login did not work. Please try again.");
       setLoading(false);

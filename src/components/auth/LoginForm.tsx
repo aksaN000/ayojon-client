@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Store, UserRound } from "lucide-react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -15,12 +15,12 @@ import { signIn } from "@/lib/auth-client";
 import { authErrorMessage, DEMO_ACCOUNTS } from "@/lib/auth-errors";
 import { loginSchema } from "@/lib/schemas";
 import { clearApiToken } from "@/lib/use-api";
+import { withWelcome } from "@/lib/welcome";
 import GoogleButton from "./GoogleButton";
 
 type Values = z.infer<typeof loginSchema>;
 
 export default function LoginForm() {
-  const router = useRouter();
   const redirect = useSearchParams().get("redirect");
   const destination = redirect?.startsWith("/") && !redirect.startsWith("//") && !redirect.startsWith("/\\") ? redirect : "/";
   const [demoLoading, setDemoLoading] = useState<string | null>(null);
@@ -32,15 +32,14 @@ export default function LoginForm() {
   }, [redirect]);
 
   const login = async (values: Values) => {
-    const { data, error } = await signIn.email(values);
+    const { error } = await signIn.email(values);
     if (error) {
       toast.error(authErrorMessage(error, "Login failed. Please try again."));
       return false;
     }
     clearApiToken();
-    toast.success(`Welcome back, ${data.user.name.split(" ")[0]}!`);
-    router.push(destination);
-    router.refresh();
+    // A full page load, so routes cached while logged out (which redirect to login) are not reused.
+    window.location.assign(withWelcome(destination, "back"));
     return true;
   };
 

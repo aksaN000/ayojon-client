@@ -13,9 +13,15 @@ export default function WelcomeToast() {
   const shown = useRef(false);
 
   useEffect(() => {
-    if (params.get("welcome") !== "google" || isPending || shown.current) return;
+    const kind = params.get("welcome");
+    if (!kind || isPending || shown.current) return;
     shown.current = true;
-    if (session) toast.success(`Welcome, ${session.user.name.split(" ")[0]}! You're logged in with Google.`);
+    if (session) {
+      const first = session.user.name.split(" ")[0];
+      const message =
+        kind === "google" ? `Welcome, ${first}! You're logged in with Google.` : kind === "new" ? `Welcome to Ayojon, ${first}! Your account is ready.` : `Welcome back, ${first}!`;
+      toast.success(message);
+    }
     const next = new URLSearchParams(params.toString());
     next.delete("welcome");
     const query = next.toString();

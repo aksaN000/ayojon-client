@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { PackageSearch, Store } from "lucide-react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import type { z } from "zod";
@@ -15,6 +15,7 @@ import { signUp } from "@/lib/auth-client";
 import { authErrorMessage } from "@/lib/auth-errors";
 import { registerSchema } from "@/lib/schemas";
 import { clearApiToken } from "@/lib/use-api";
+import { withWelcome } from "@/lib/welcome";
 import { cn } from "@/lib/utils";
 import GoogleButton from "./GoogleButton";
 
@@ -26,7 +27,6 @@ const TYPES = [
 ] as const;
 
 export default function RegisterForm() {
-  const router = useRouter();
   const params = useSearchParams();
   const redirect = params.get("redirect");
   const destination = redirect?.startsWith("/") && !redirect.startsWith("//") && !redirect.startsWith("/\\") ? redirect : "/";
@@ -43,9 +43,7 @@ export default function RegisterForm() {
       return;
     }
     clearApiToken();
-    toast.success(`Welcome to Ayojon, ${name.split(" ")[0]}! Your account is ready.`);
-    router.push(accountType === "owner" ? "/dashboard" : destination);
-    router.refresh();
+    window.location.assign(withWelcome(accountType === "owner" ? "/dashboard" : destination, "new"));
   };
 
   return (
