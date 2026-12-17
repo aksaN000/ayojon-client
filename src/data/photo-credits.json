@@ -1,1 +1,466 @@
-[]
+[
+  {
+    "path": "/images/about.jpg",
+    "subject": "About page: Islampur Road, Old Dhaka",
+    "author": "Francisco Anzola",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Early_morning_in_Islampur_road_(31022421440).jpg"
+  },
+  {
+    "path": "/images/hero.jpg",
+    "subject": "Home page banner: a decorated wedding setup",
+    "author": "David Brossard",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Wedding_in_India_(7707382358).jpg"
+  },
+  {
+    "path": "/images/owners.jpg",
+    "subject": "Owner section: a storeroom of event equipment",
+    "author": "1971markus",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Die_b%C3%B6rse_Wuppertal,_backstage_(2).jpg"
+  },
+  {
+    "path": "/gear/led-tv.jpg",
+    "subject": "43 inch LED TV with table stand",
+    "author": "CHG",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Mirai_LCD_TV.JPG"
+  },
+  {
+    "path": "/gear/laptop.jpg",
+    "subject": "Business laptop (Core i5, 16 GB)",
+    "author": "Aleksi Tappura",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Laptop_on_a_desk_(Unsplash).jpg"
+  },
+  {
+    "path": "/gear/camera-gimbal.jpg",
+    "subject": "Camera gimbal stabiliser",
+    "author": "Solomon203",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Canon_EOS_R5_C_and_DJI_RS4_Pro_on_the_ground_20260808.jpg"
+  },
+  {
+    "path": "/gear/camping-tent.jpg",
+    "subject": "Camping tent, 4 person, waterproof",
+    "author": "Jiří Bubeníček",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Alpy,_imgp1460_(2014-08).jpg"
+  },
+  {
+    "path": "/gear/telephoto-lens.jpg",
+    "subject": "Canon 70-200 mm f/2.8 telephoto lens",
+    "author": "Édouard Hue",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Pack_Fa%C3%B1ch_-_Canon_EF_70-200_mm_f-2.8_IS_II_USM_-_Facing_left.jpg"
+  },
+  {
+    "path": "/gear/chafing-dish.jpg",
+    "subject": "Chafing dishes (stainless steel)",
+    "author": "Bhaskaranaidu",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Hotel_ilapuram,_vijayawada.JPG"
+  },
+  {
+    "path": "/gear/nebulizer.jpg",
+    "subject": "Compressor nebulizer machine",
+    "author": "Air fans",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Aerosol_Boreal.jpg"
+  },
+  {
+    "path": "/gear/concrete-mixer.jpg",
+    "subject": "Concrete mixer, 1 bag",
+    "author": "Antonio.solera",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Batidora_de_Cemento.JPG"
+  },
+  {
+    "path": "/gear/pickup-van.jpg",
+    "subject": "Covered pickup van with driver",
+    "author": "Mr Thinktank (cropped by Mr.choppers)",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Tata_MiniAce_in_Bangalore.jpg"
+  },
+  {
+    "path": "/gear/covered-van.jpg",
+    "subject": "Covered van, 1.5 ton, with driver",
+    "author": "Biswarup Ganguly",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Strand_Road_-_Kolkata_2012-01-14_0794.JPG"
+  },
+  {
+    "path": "/gear/cushioned-banquet-chair.jpg",
+    "subject": "Cushioned banquet chairs with covers",
+    "author": "Dhimant12",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Dinning_tables.jpg"
+  },
+  {
+    "path": "/gear/deg-cooking-pot.jpg",
+    "subject": "Deg cooking pots, 50 litre",
+    "author": "Biswarup Ganguly",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Biryani_Cooking_-_Bangal_Para_-_Howrah_2011-11-20_00847.jpg"
+  },
+  {
+    "path": "/gear/water-pump.jpg",
+    "subject": "Diesel irrigation water pump",
+    "author": "Longhair",
+    "licence": "CC BY 2.5",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.5/",
+    "source": "https://commons.wikimedia.org/wiki/File:Diesel_pump_irrigation.jpg"
+  },
+  {
+    "path": "/gear/camera-drone.jpg",
+    "subject": "DJI Mini 4 Pro drone kit",
+    "author": "Jacek Halicki",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:2024_Dron_DJI_Mini_4_Pro_(18).jpg"
+  },
+  {
+    "path": "/gear/hospital-bed.jpg",
+    "subject": "Electric hospital bed with mattress",
+    "author": "Blogotron",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Hospital_Bed_2011.JPG"
+  },
+  {
+    "path": "/gear/air-cooler.jpg",
+    "subject": "Evaporative air coolers",
+    "author": "SAHAYA RAJAN S",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Air_cooler_standing_type.jpg"
+  },
+  {
+    "path": "/gear/fog-machine.jpg",
+    "subject": "Fog machine with fluid",
+    "author": "Sgt. Ian Kummer",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "source": "https://commons.wikimedia.org/wiki/File:195th_CST,_civilian_first_responders,_train_for_disaster_at_Determined_Defense_exercise_130717-Z-JK353-028.jpg"
+  },
+  {
+    "path": "/gear/wheelchair.jpg",
+    "subject": "Folding wheelchair",
+    "author": "Old MaMa Carol",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:HK_CB_new_Wheelchair_side_top_view_idle_Dec-2015_DSC.JPG"
+  },
+  {
+    "path": "/gear/projector.jpg",
+    "subject": "Full HD projector with 120 inch screen",
+    "author": "Solomon203",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Panasonic_PT-VMZ71T_on_the_table_20230708.jpg"
+  },
+  {
+    "path": "/gear/gas-burner.jpg",
+    "subject": "Industrial gas burner with stand",
+    "author": "Gausanchennai",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Gas_stove_1.jpg"
+  },
+  {
+    "path": "/gear/cool-box.jpg",
+    "subject": "Insulated cool box, 120 litre",
+    "author": "Greg Gjerdingen",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:1961_Rambler_Classic_Cross_Country_(28828006956).jpg"
+  },
+  {
+    "path": "/gear/ips-inverter.jpg",
+    "subject": "IPS inverter with battery, 1,000 VA",
+    "author": "Deepanshu.sr9",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Inverter_%26_Battery-_The_power_cut_fighter.jpg"
+  },
+  {
+    "path": "/gear/led-par-light.jpg",
+    "subject": "LED par lights (RGBW)",
+    "author": "Jeff Wilcox",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:LED_washlight_-_DMX_512_(1123417564).jpg"
+  },
+  {
+    "path": "/gear/microbus.jpg",
+    "subject": "Microbus with driver, 11 seats",
+    "author": "Aashaa",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:A_DSNG_car_of_a_news_station,_Dhaka.jpg"
+  },
+  {
+    "path": "/gear/excavator.jpg",
+    "subject": "Mini excavator with operator",
+    "author": "Lionel Allorge",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Chantier_de_fouilles_%C3%A0_Morigny-Champigny_en_juin_2012_33.jpg"
+  },
+  {
+    "path": "/gear/moving-head-light.jpg",
+    "subject": "Moving head beam lights",
+    "author": "Scoreed",
+    "licence": "CC BY 2.5",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.5/",
+    "source": "https://commons.wikimedia.org/wiki/File:MovingYoke.JPG"
+  },
+  {
+    "path": "/gear/oxygen-concentrator.jpg",
+    "subject": "Oxygen concentrator, 5 litre",
+    "author": "BrokenSphere",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Invacare_Perfecto_2_Oxygen_Concentrator.JPG"
+  },
+  {
+    "path": "/gear/pa-sound-system.jpg",
+    "subject": "PA sound system 2,000 W with operator",
+    "author": "ben dalton",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Breaking_the_Illusion.jpg"
+  },
+  {
+    "path": "/gear/paddy-thresher.jpg",
+    "subject": "Paddy thresher with operator",
+    "author": "Judgefloro",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Jf08663Lubao_Harvest_Saug_Roads_Pampangafvf_06.JPG"
+  },
+  {
+    "path": "/gear/photo-booth.jpg",
+    "subject": "Photo booth with instant prints and operator",
+    "author": "Yullia.Matviikiv",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Photobox_party_box_side16.jpg"
+  },
+  {
+    "path": "/gear/plastic-chair.jpg",
+    "subject": "Plastic chairs with armrests (white)",
+    "author": "Hrrg123",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Plastic_chairs_openair.jpg"
+  },
+  {
+    "path": "/gear/plate-compactor.jpg",
+    "subject": "Plate compactor (petrol)",
+    "author": "Mr.checker",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Plate_compactor.jpg"
+  },
+  {
+    "path": "/gear/ps5-console.jpg",
+    "subject": "PlayStation 5 with two controllers",
+    "author": "Toukai1017",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:PS5_Stand.jpg"
+  },
+  {
+    "path": "/gear/camping-stove.jpg",
+    "subject": "Portable gas camping stove with pot set",
+    "author": "fxnn",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/10696535@N06/1386923112"
+  },
+  {
+    "path": "/gear/portable-generator-3kva.jpg",
+    "subject": "Portable inverter generator 3 kVA",
+    "author": "TaurusEmerald",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:DeWalt_Gas-Powered_Portable_Generator.jpg"
+  },
+  {
+    "path": "/gear/knapsack-sprayer.jpg",
+    "subject": "Power knapsack sprayer, 20 litre",
+    "author": "玄史生",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Field_Sprayer_Display_on_Ground_20121006.jpg"
+  },
+  {
+    "path": "/gear/power-tiller.jpg",
+    "subject": "Power tiller (two-wheel tractor)",
+    "author": "Scott E. Justice",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "source": "https://commons.wikimedia.org/wiki/File:2011_Dec_Bangladesh_014.JPG"
+  },
+  {
+    "path": "/gear/rotary-hammer.jpg",
+    "subject": "Rotary hammer drill (Milwaukee)",
+    "author": "Dmitry G",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Milwaukee_PLH28XE.JPG"
+  },
+  {
+    "path": "/gear/round-table.jpg",
+    "subject": "Round banquet tables (8 seater)",
+    "author": "Shixart1985",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Elegant_banquet_setup_for_wedding_reception_with_beautifully_arranged_tables_in_soft_lighting.jpg"
+  },
+  {
+    "path": "/gear/shamiana-section.jpg",
+    "subject": "Shamiana section, 20 x 20 ft, waterproof",
+    "author": "Biswarup Ganguly",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Hindu_Wedding_Pavillion_-_Fagu_2014-05-08_1645.JPG"
+  },
+  {
+    "path": "/gear/generator-20kva.jpg",
+    "subject": "Silent diesel generator 20 kVA with operator",
+    "author": "Aurora Generators",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Aurora_Diesel_Generator.jpg"
+  },
+  {
+    "path": "/gear/generator-60kva.jpg",
+    "subject": "Silent diesel generator 60 kVA with operator",
+    "author": "Mbrickn",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Cummins_Generator.jpg"
+  },
+  {
+    "path": "/gear/sleeping-bag.jpg",
+    "subject": "Sleeping bag, comfort 10°C",
+    "author": "Mike Burns",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:A_person_adjusting_a_sleeping_bag_inside_a_tent.jpg"
+  },
+  {
+    "path": "/gear/mirrorless-camera.jpg",
+    "subject": "Sony A7 IV mirrorless camera with 24-105 mm lens",
+    "author": "Henry Söderlund",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Sony_A7_IV_(ILCE-7M4)_-_by_Henry_S%C3%B6derlund_(51739988735).jpg"
+  },
+  {
+    "path": "/gear/stage-platform.jpg",
+    "subject": "Stage platform with backdrop frame",
+    "author": "Dhimant12",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Reception_Stage.jpg"
+  },
+  {
+    "path": "/gear/stand-fan.jpg",
+    "subject": "Stand fans, 18 inch",
+    "author": "Ben plc",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Hatari_standing_fan.jpg"
+  },
+  {
+    "path": "/gear/scaffolding-set.jpg",
+    "subject": "Steel scaffolding set (frame system)",
+    "author": "NPS photo (US National Park Service)",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "source": "https://commons.wikimedia.org/wiki/File:Preservationists_erect_scaffolding_on_the_gable_ends_of_the_house_to_complete_roofing_and_masonry_work._(c1494935-810d-40ea-b2cc-d04cb9d066bd).jpg"
+  },
+  {
+    "path": "/gear/studio-light-kit.jpg",
+    "subject": "Studio strobe light kit (3 heads)",
+    "author": "Hubertl",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Lichttisch_mit_Studioblitzen_f%C3%BCr_Produktfotografie_(1_von_1).jpg"
+  },
+  {
+    "path": "/gear/flower-stand.jpg",
+    "subject": "Tall flower vases on plinths (pair)",
+    "author": "Pinybal",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Courtyard_wedding.jpg"
+  },
+  {
+    "path": "/gear/trekking-backpack.jpg",
+    "subject": "Trekking backpack, 60 litre",
+    "author": "J Doll",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Blue_Pack_(140443601).jpeg"
+  },
+  {
+    "path": "/gear/stage-sofa.jpg",
+    "subject": "Tufted stage sofa for bride and groom",
+    "author": "Sharankrishna VP",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://wordpress.org/photos/photo/7256540432/"
+  },
+  {
+    "path": "/gear/vr-headset.jpg",
+    "subject": "VR headset with games",
+    "author": "J. Barande / École polytechnique",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Institut_polytechnique_de_Paris_IP_Paris_(52149486575).jpg"
+  },
+  {
+    "path": "/gear/walkie-talkie.jpg",
+    "subject": "Walkie-talkie set (4 radios)",
+    "author": "Adirach Toumlamoon",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Handheld-radio-Amateur-ThaiCB.jpg"
+  },
+  {
+    "path": "/gear/fairy-lights.jpg",
+    "subject": "Warm fairy lights, 100 m",
+    "author": "Sreeram R",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Diwali_light_decoration.jpg"
+  },
+  {
+    "path": "/gear/wireless-microphone.jpg",
+    "subject": "Wireless microphone set (2 handheld)",
+    "author": "A S M Jobaer",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Sennheiser_evolution_wireless_handheld_microphone_with_orange_anti-roll_ring_on_a_stand_03.jpg"
+  }
+]
