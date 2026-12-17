@@ -1,4 +1,4 @@
-import type { BookingStatus, PaymentStatus, RentalType } from "./types";
+import type { BookingStatus, ClaimStatus, PaymentStatus, RentalType } from "./types";
 
 export function taka(amount: number) {
   return `৳${Math.round(amount).toLocaleString("en-IN")}`;
@@ -78,3 +78,12 @@ export function paymentBadge(booking: { status: BookingStatus; paymentStatus: Pa
   if (booking.paymentStatus === "partially_refunded" && booking.status === "cancelled") return { label: "Partly refunded", tone: "warning" as const };
   return PAYMENT_STATUS[booking.paymentStatus];
 }
+
+export const CLAIM_STATUS: Record<ClaimStatus, { label: string; tone: "info" | "success" | "warning" | "muted" | "danger" }> = {
+  pending: { label: "Claim awaiting renter", tone: "warning" },
+  accepted: { label: "Claim accepted", tone: "muted" },
+  disputed: { label: "Claim disputed", tone: "danger" },
+  upheld: { label: "Claim upheld", tone: "muted" },
+  refunded: { label: "Claim refunded", tone: "success" },
+  split: { label: "Claim split", tone: "info" },
+};

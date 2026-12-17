@@ -20,12 +20,13 @@ import {
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { BOOKING_STATUS, formatDay, paymentBadge, rentalLength, taka, todayKey } from "@/lib/format";
+import { BOOKING_STATUS, CLAIM_STATUS, formatDay, paymentBadge, rentalLength, taka, todayKey } from "@/lib/format";
 import { imageSrc } from "@/lib/images";
 import type { Booking, Paginated } from "@/lib/types";
 import { sendJson } from "@/lib/use-api";
 import { useApiData } from "@/lib/use-api-data";
 import { EmptyState, StatusBadge, TableCard } from "../ui";
+import ClaimDialog from "./ClaimDialog";
 import RentalCode from "./RentalCode";
 import ReviewDialog from "./ReviewDialog";
 
@@ -103,10 +104,18 @@ export default function MyRentals() {
                   </TableCell>
                   <TableCell>
                     <StatusBadge tone={status.tone}>{status.label}</StatusBadge>
+                    {booking.overdue && <p className="mt-1 text-xs font-medium text-destructive">Overdue: please return it to the owner</p>}
+                    {booking.claim && (
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {CLAIM_STATUS[booking.claim.status].label}:{" "}
+                        {booking.claim.decision ? `${taka(booking.claim.decision.keep)} kept of ${taka(booking.claim.amount)}` : taka(booking.claim.amount)}
+                      </p>
+                    )}
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="flex justify-end gap-2">
                       {(booking.status === "confirmed" || booking.status === "handed_over") && <RentalCode booking={booking} />}
+                      {booking.claim && <ClaimDialog booking={booking} onDone={reload} />}
                       {booking.status === "completed" && !booking.reviewed && <ReviewDialog booking={booking} onDone={reload} />}
                       {booking.status === "completed" && booking.reviewed && <span className="text-xs text-muted-foreground">Reviewed</span>}
                       {canCancel && (

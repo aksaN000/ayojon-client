@@ -109,6 +109,22 @@ export type Booking = {
   pickupCode?: string;
   returnCode?: string;
   sampleCodes?: { pickup: string; return: string };
+  claim?: Claim | null;
+  overdue?: boolean;
+  ownerRecord?: { rentals: number; claims: number; overturned: number };
+};
+
+export type ClaimStatus = "pending" | "accepted" | "disputed" | "upheld" | "refunded" | "split";
+
+export type Claim = {
+  amount: number;
+  reason: string;
+  status: ClaimStatus;
+  respondBy: string;
+  reply: string | null;
+  replyPhotos: string[];
+  decision: { keep: number; note: string; at: string } | null;
+  settledAt: string | null;
 };
 
 export type Review = {
