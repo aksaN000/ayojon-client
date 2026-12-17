@@ -70,7 +70,7 @@ function FilterFields({ counts }: { counts: Partial<Record<string, number>> }) {
     <div className={cn("transition-opacity", pending && "opacity-60")}>
       <Group title="Category">
         {names.length > 8 && <CategorySearch value={categoryQuery} onChange={setCategoryQuery} className="mb-2" />}
-        <div className="scrollbar-thin -mr-1 max-h-64 space-y-px overflow-y-auto pr-1">
+        <div className="scrollbar-thin -mr-1 max-h-[34rem] space-y-px overflow-y-auto pr-1">
           {visibleNames.length === 0 && <p className="px-2.5 py-2 text-sm text-muted-foreground">No category matches.</p>}
           {[null, ...visibleNames].filter((option) => option !== null || !needle).map((option) => {
             const selected = (option ?? undefined) === category;
