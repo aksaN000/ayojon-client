@@ -17,10 +17,10 @@ import type { Equipment } from "@/lib/types";
 const QUICK = [
   { label: "Chairs", search: "chair" },
   { label: "Generator", search: "generator" },
-  { label: "Sound system", search: "sound" },
-  { label: "DSLR camera", search: "camera" },
-  { label: "Concrete mixer", search: "mixer" },
-  { label: "Projector", search: "projector" },
+  { label: "Camera", search: "camera" },
+  { label: "Excavator", search: "excavator" },
+  { label: "Hospital bed", search: "hospital bed" },
+  { label: "Camping tent", search: "tent" },
 ];
 
 const ANYWHERE = "anywhere";
@@ -91,8 +91,8 @@ export default function Hero({ stats, showcase }: { stats: Stats; showcase: Equi
             <span className="block text-turmeric">for exactly the days you need it.</span>
           </motion.h1>
           <motion.p {...fade(0.2)} className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/75">
-            Chairs for a wedding, a generator for load-shedding, a camera for a shoot or a mixer for a roof casting. Rent from verified owners by
-            the day, week or month, see live stock for your dates and get your deposit back on return.
+            Chairs for a wedding, a generator for load-shedding, an excavator by the hour or a hospital bed for care at home. Rent from verified
+            owners by the hour, day, week or month, see live stock for your dates and get your deposit back on return.
           </motion.p>
 
           <motion.form

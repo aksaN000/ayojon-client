@@ -16,7 +16,7 @@ export default async function Categories() {
       <SectionHeading
         title="Rent by"
         highlight="category"
-        description="Event gear and generators are the busiest in wedding season, but you can rent cameras, tools, vehicles and farm machines all year."
+        description="Twelve categories, from wedding chairs and generators to excavators, hospital beds and camping tents. Event gear is busiest in wedding season; the rest rents all year."
       />
       <Stagger className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {categories.map((category) => {
