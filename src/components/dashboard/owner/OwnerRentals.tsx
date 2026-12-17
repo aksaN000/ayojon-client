@@ -22,12 +22,15 @@ import { BOOKING_STATUS, CLAIM_STATUS, paymentBadge, rentalDates, rentalLength, 
 import type { Booking, Paginated } from "@/lib/types";
 import { sendJson } from "@/lib/use-api";
 import { useApiData } from "@/lib/use-api-data";
+import RentalDetails, { CLICKABLE_ROW, openOnRowClick } from "../RentalDetails";
 import { EmptyState, StatusBadge, TableCard } from "../ui";
 import ConditionDialog from "./ConditionDialog";
 
 export default function OwnerRentals() {
   const [page, setPage] = useState(1);
   const { data, error, reload } = useApiData<Paginated<Booking>>(`/bookings/owner?page=${page}&limit=10`);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const selected = data?.items.find((b) => b._id === selectedId) ?? null;
 
   const cancel = async (booking: Booking) => {
     try {
@@ -63,7 +66,7 @@ export default function OwnerRentals() {
               const status = BOOKING_STATUS[booking.status];
               const payment = paymentBadge(booking);
               return (
-                <TableRow key={booking._id}>
+                <TableRow key={booking._id} className={CLICKABLE_ROW} onClick={openOnRowClick(() => setSelectedId(booking._id))}>
                   <TableCell className="max-w-36 whitespace-normal 2xl:max-w-48">
                     <p className="font-medium">{booking.customer.name}</p>
                     <p className="text-xs text-muted-foreground">{booking.seed ? "Sample booking" : booking.contactNumber}</p>
@@ -73,7 +76,7 @@ export default function OwnerRentals() {
                     </p>
                   </TableCell>
                   <TableCell className="min-w-40 max-w-52 whitespace-normal">
-                    <p className="line-clamp-2 font-medium leading-snug">{booking.equipment.name}</p>
+                    <button type="button" onClick={() => setSelectedId(booking._id)} className="line-clamp-2 text-left font-medium leading-snug hover:underline">{booking.equipment.name}</button>
                     <p className="text-xs text-muted-foreground">{booking.equipment.category}{booking.withService ? " · with service" : ""}</p>
                   </TableCell>
                   <TableCell className="min-w-28 whitespace-normal 2xl:whitespace-nowrap">
@@ -129,6 +132,7 @@ export default function OwnerRentals() {
         </Table>
       </TableCard>
       <Pagination page={data.page} pages={data.pages} onChange={setPage} />
+      <RentalDetails booking={selected} viewer="owner" onOpenChange={(open) => !open && setSelectedId(null)} />
     </div>
   );
 }

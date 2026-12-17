@@ -4,7 +4,7 @@ import { imageSrc } from "@/lib/images";
 import type { Booking } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-function PhotoRow({ title, photos, note }: { title: string; photos: string[]; note?: string }) {
+export function PhotoRow({ title, photos, note }: { title: string; photos: string[]; note?: string }) {
   return (
     <div className="min-w-0 rounded-xl border p-3">
       <p className="text-xs font-semibold">{title}</p>

@@ -25,6 +25,7 @@ import { imageSrc } from "@/lib/images";
 import type { Booking, Paginated } from "@/lib/types";
 import { sendJson } from "@/lib/use-api";
 import { useApiData } from "@/lib/use-api-data";
+import RentalDetails, { CLICKABLE_ROW, openOnRowClick } from "../RentalDetails";
 import { EmptyState, StatusBadge, TableCard } from "../ui";
 import ClaimDialog from "./ClaimDialog";
 import RentalCode from "./RentalCode";
@@ -33,6 +34,8 @@ import ReviewDialog from "./ReviewDialog";
 export default function MyRentals() {
   const [page, setPage] = useState(1);
   const { data, error, reload } = useApiData<Paginated<Booking>>(`/bookings/mine?page=${page}&limit=10`);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const selected = data?.items.find((b) => b._id === selectedId) ?? null;
 
   const cancel = async (booking: Booking) => {
     try {
@@ -77,16 +80,16 @@ export default function MyRentals() {
               const payment = paymentBadge(booking);
               const canCancel = booking.status === "confirmed" && booking.startDate.slice(0, 10) > todayKey();
               return (
-                <TableRow key={booking._id}>
+                <TableRow key={booking._id} className={CLICKABLE_ROW} onClick={openOnRowClick(() => setSelectedId(booking._id))}>
                   <TableCell className="min-w-48 max-w-60 whitespace-normal">
                     <div className="flex items-center gap-3">
                       <div className="relative size-11 shrink-0 overflow-hidden rounded-lg bg-muted">
                         <Image src={imageSrc(booking.equipment.image)} alt="" fill sizes="44px" className="object-cover" />
                       </div>
                       <div className="min-w-0">
-                        <Link href={`/equipment/${booking.equipment.id}`} className="line-clamp-2 font-medium leading-snug hover:underline">
+                        <button type="button" onClick={() => setSelectedId(booking._id)} className="line-clamp-2 text-left font-medium leading-snug hover:underline">
                           {booking.equipment.name}
-                        </Link>
+                        </button>
                         <p className="mt-0.5 truncate text-xs text-muted-foreground">Qty {booking.quantity} · from {booking.owner.name}</p>
                       </div>
                     </div>
@@ -146,6 +149,7 @@ export default function MyRentals() {
         </Table>
       </TableCard>
       <Pagination page={data.page} pages={data.pages} onChange={setPage} />
+      <RentalDetails booking={selected} viewer="customer" onOpenChange={(open) => !open && setSelectedId(null)} />
     </div>
   );
 }

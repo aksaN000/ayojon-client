@@ -1,6 +1,7 @@
 "use client";
 
 import { Search } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import Pagination from "@/components/Pagination";
@@ -24,19 +25,23 @@ import { BOOKING_STATUS, paymentBadge, plural, rentalDates, rentalLength, taka }
 import type { Booking, BookingStatus, Paginated } from "@/lib/types";
 import { sendJson } from "@/lib/use-api";
 import { useApiData } from "@/lib/use-api-data";
+import RentalDetails, { CLICKABLE_ROW, openOnRowClick } from "../RentalDetails";
 import { StatusBadge, TableCard } from "../ui";
 
 const FILTERS: BookingStatus[] = ["confirmed", "handed_over", "completed", "cancelled"];
 
 export default function AllRentals() {
   const [page, setPage] = useState(1);
-  const [status, setStatus] = useState("all");
+  const fromUrl = useSearchParams().get("status");
+  const [status, setStatus] = useState(fromUrl && FILTERS.includes(fromUrl as BookingStatus) ? fromUrl : "all");
   const [search, setSearch] = useState("");
   const [query, setQuery] = useState("");
   const qs = new URLSearchParams({ page: String(page), limit: "15" });
   if (status !== "all") qs.set("status", status);
   if (query) qs.set("search", query);
   const { data, error, reload } = useApiData<Paginated<Booking>>(`/admin/rentals?${qs}`);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const selected = data?.items.find((b) => b._id === selectedId) ?? null;
 
   const cancel = async (booking: Booking) => {
     try {
@@ -87,7 +92,7 @@ export default function AllRentals() {
               </TableHeader>
               <TableBody>
                 {data.items.map((b) => (
-                  <TableRow key={b._id}>
+                  <TableRow key={b._id} className={CLICKABLE_ROW} onClick={openOnRowClick(() => setSelectedId(b._id))}>
                     <TableCell className="max-w-36 2xl:max-w-48">
                       <p className="truncate font-medium">{b.customer.name}</p>
                       <p className="truncate text-xs text-muted-foreground" title={b.customer.email}>{b.customer.email}</p>
@@ -97,7 +102,7 @@ export default function AllRentals() {
                       <p className="truncate text-xs text-muted-foreground" title={b.owner.email}>{b.owner.email}</p>
                     </TableCell>
                     <TableCell className="min-w-40 max-w-52 whitespace-normal">
-                      <p className="line-clamp-2 leading-snug">{b.equipment.name}</p>
+                      <button type="button" onClick={() => setSelectedId(b._id)} className="line-clamp-2 text-left font-medium leading-snug hover:underline">{b.equipment.name}</button>
                       <p className="text-xs text-muted-foreground">Qty {b.quantity}</p>
                     </TableCell>
                     <TableCell className="whitespace-nowrap">
@@ -139,6 +144,7 @@ export default function AllRentals() {
             </Table>
           </TableCard>
           <Pagination page={data.page} pages={data.pages} onChange={setPage} />
+          <RentalDetails booking={selected} viewer="admin" onOpenChange={(open) => !open && setSelectedId(null)} />
           <p className="text-sm text-muted-foreground">{plural(data.total, "rental")} in total</p>
         </>
       )}
