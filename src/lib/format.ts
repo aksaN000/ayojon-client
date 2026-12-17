@@ -1,0 +1,61 @@
+import type { BookingStatus, PaymentStatus, RentalType } from "./types";
+
+export function taka(amount: number) {
+  return `৳${Math.round(amount).toLocaleString("en-IN")}`;
+}
+
+export const RENTAL_UNIT: Record<RentalType, string> = { daily: "day", weekly: "week", monthly: "month" };
+export const RENTAL_LABEL: Record<RentalType, string> = { daily: "Daily", weekly: "Weekly", monthly: "Monthly" };
+
+export function perUnit(rentalType: RentalType) {
+  return `/ ${RENTAL_UNIT[rentalType]}`;
+}
+
+export function formatDay(value: string | Date, options: Intl.DateTimeFormatOptions = {}) {
+  const date = typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) ? new Date(`${value}T00:00:00Z`) : new Date(value);
+  return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC", ...options }).format(date);
+}
+
+export function formatDateTime(value: string | Date) {
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: "Asia/Dhaka",
+  }).format(new Date(value));
+}
+
+export function todayKey() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka" }).format(new Date());
+}
+
+export function addDaysKey(key: string, days: number) {
+  const date = new Date(`${key}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+export const BOOKING_STATUS: Record<BookingStatus, { label: string; tone: "info" | "success" | "warning" | "muted" | "danger" }> = {
+  pending_payment: { label: "Awaiting payment", tone: "warning" },
+  confirmed: { label: "Confirmed", tone: "info" },
+  handed_over: { label: "With customer", tone: "info" },
+  returned: { label: "Returned", tone: "success" },
+  completed: { label: "Completed", tone: "success" },
+  cancelled: { label: "Cancelled", tone: "danger" },
+  expired: { label: "Expired", tone: "muted" },
+};
+
+export const PAYMENT_STATUS: Record<PaymentStatus, { label: string; tone: "info" | "success" | "warning" | "muted" | "danger" }> = {
+  unpaid: { label: "Unpaid", tone: "warning" },
+  paid: { label: "Paid", tone: "success" },
+  refunded: { label: "Refunded", tone: "muted" },
+  partially_refunded: { label: "Deposit refunded", tone: "success" },
+};
+
+export const POLICY_TEXT = {
+  flexible: "Full refund up to 24 hours before the rental starts, 50% of the rental after that.",
+  moderate: "Full refund up to 5 days before, 50% of the rental up to 24 hours before, no rental refund after that.",
+  strict: "50% of the rental refunded up to 7 days before, no rental refund after that.",
+} as const;
