@@ -30,10 +30,13 @@ function NavLinks({ vertical = false }: { vertical?: boolean }) {
       <Link
         key={href}
         href={href}
+        aria-current={active ? "page" : undefined}
         className={cn(
-          "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-          vertical && "text-base",
-          active ? "bg-secondary text-secondary-foreground" : "text-muted-foreground hover:text-foreground",
+          "relative px-3 py-2 text-sm font-medium transition-colors",
+          vertical ? "rounded-lg text-base" : "after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-turmeric after:transition-transform",
+          active
+            ? cn("text-foreground", vertical ? "bg-muted" : "after:scale-x-100")
+            : cn("text-muted-foreground hover:text-foreground", !vertical && "after:scale-x-0"),
         )}
       >
         {label}
@@ -55,24 +58,25 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur-md print:hidden">
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Logo />
-
-        <div className="hidden items-center gap-1 lg:flex">
-          <NavLinks />
+    <header className="sticky top-0 z-40 flex h-16 items-center px-2 sm:px-4 print:hidden">
+      <nav className="mx-auto flex h-13 w-full max-w-7xl items-center justify-between gap-4 rounded-2xl border bg-background/80 pl-4 pr-2 shadow-[0_10px_30px_-18px_rgb(0_0_0/0.35)] backdrop-blur-xl">
+        <div className="flex items-center gap-6">
+          <Logo />
+          <div className="hidden items-center lg:flex">
+            <NavLinks />
+          </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           <ThemeToggle />
           {isPending ? (
-            <Skeleton className="h-9 w-40 rounded-lg" />
+            <Skeleton className="h-9 w-40 rounded-xl" />
           ) : session ? (
             <>
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Link href="/dashboard/profile" aria-label="My profile">
-                    <Avatar className="size-9 border-2 border-primary/20">
+                    <Avatar className="size-9 ring-2 ring-turmeric/60 ring-offset-2 ring-offset-background">
                       {session.user.image && <AvatarImage src={session.user.image} alt={session.user.name} />}
                       <AvatarFallback className="bg-secondary text-sm font-semibold">{initials(session.user.name)}</AvatarFallback>
                     </Avatar>
@@ -80,21 +84,21 @@ export default function Navbar() {
                 </TooltipTrigger>
                 <TooltipContent side="bottom">{session.user.name}</TooltipContent>
               </Tooltip>
-              <Button asChild className="hidden sm:inline-flex">
+              <Button asChild className="ml-1 hidden rounded-xl sm:inline-flex">
                 <Link href="/dashboard">
                   <LayoutDashboard /> Dashboard
                 </Link>
               </Button>
-              <Button variant="outline" onClick={logout} aria-label="Logout" className="hidden sm:inline-flex">
+              <Button variant="ghost" onClick={logout} aria-label="Logout" className="hidden rounded-xl sm:inline-flex">
                 <LogOut /> Logout
               </Button>
             </>
           ) : (
             <>
-              <Button asChild variant="ghost" className="hidden sm:inline-flex">
+              <Button asChild variant="ghost" className="hidden rounded-xl sm:inline-flex">
                 <Link href="/login">Login</Link>
               </Button>
-              <Button asChild>
+              <Button asChild className="rounded-xl">
                 <Link href="/register">Register</Link>
               </Button>
             </>
