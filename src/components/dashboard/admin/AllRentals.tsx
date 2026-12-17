@@ -25,7 +25,8 @@ import { BOOKING_STATUS, paymentBadge, plural, rentalDates, rentalLength, taka }
 import type { Booking, BookingStatus, Paginated } from "@/lib/types";
 import { sendJson } from "@/lib/use-api";
 import { useApiData } from "@/lib/use-api-data";
-import RentalDetails, { CLICKABLE_ROW, openOnRowClick } from "../RentalDetails";
+import { ChevronHead, ClickHint, CLICKABLE_ROW, openOnRowClick, RowChevron } from "../clickable";
+import RentalDetails from "../RentalDetails";
 import { StatusBadge, TableCard } from "../ui";
 
 const FILTERS: BookingStatus[] = ["confirmed", "handed_over", "completed", "cancelled"];
@@ -77,6 +78,7 @@ export default function AllRentals() {
         <Skeleton className="h-96 w-full rounded-2xl" />
       ) : (
         <>
+          <ClickHint>Click a rental to see its details, progress and invoice.</ClickHint>
           <TableCard>
             <Table>
               <TableHeader>
@@ -88,6 +90,7 @@ export default function AllRentals() {
                   <TableHead className="text-right">Amount</TableHead>
                   <TableHead>Payment</TableHead>
                   <TableHead>Booking</TableHead>
+                  <ChevronHead />
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -138,6 +141,7 @@ export default function AllRentals() {
                         </div>
                       )}
                     </TableCell>
+                    <RowChevron />
                   </TableRow>
                 ))}
               </TableBody>

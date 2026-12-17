@@ -16,7 +16,7 @@ import type { Paginated, Role } from "@/lib/types";
 import { sendJson } from "@/lib/use-api";
 import { useApiData } from "@/lib/use-api-data";
 import { initials } from "@/lib/utils";
-import { CLICKABLE_ROW, openOnRowClick } from "../RentalDetails";
+import { ChevronHead, ClickHint, CLICKABLE_ROW, openOnRowClick, RowChevron } from "../clickable";
 import { StatusBadge, TableCard } from "../ui";
 import UserDetails from "./UserDetails";
 
@@ -90,6 +90,7 @@ export default function AllUsers() {
         <Skeleton className="h-96 w-full rounded-2xl" />
       ) : (
         <>
+          <ClickHint>Click a user to see their account, listings and rental history.</ClickHint>
           <TableCard>
             <Table>
               <TableHeader>
@@ -100,6 +101,7 @@ export default function AllUsers() {
                   <TableHead>Registered</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead className="text-right">Manage</TableHead>
+                  <ChevronHead />
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -142,6 +144,7 @@ export default function AllUsers() {
                           </Button>
                         )}
                       </TableCell>
+                      <RowChevron />
                     </TableRow>
                   );
                 })}

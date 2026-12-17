@@ -24,7 +24,7 @@ import { imageSrc } from "@/lib/images";
 import type { Equipment } from "@/lib/types";
 import { sendJson } from "@/lib/use-api";
 import { useApiData } from "@/lib/use-api-data";
-import { CLICKABLE_ROW, openOnRowClick } from "../RentalDetails";
+import { ChevronHead, ClickHint, CLICKABLE_ROW, openOnRowClick, RowChevron } from "../clickable";
 import { EmptyState, StatusBadge, TableCard } from "../ui";
 
 export const EQUIPMENT_STATUS = {
@@ -77,54 +77,59 @@ export default function MyEquipment() {
   }
 
   return (
-    <TableCard>
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Equipment name</TableHead>
-            <TableHead>Category</TableHead>
-            <TableHead className="text-right">Rental price</TableHead>
-            <TableHead className="text-right">Available quantity</TableHead>
-            <TableHead>Status</TableHead>
-            <TableHead className="text-right">Actions</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {data.map((item) => (
-            <TableRow key={item._id} className={CLICKABLE_ROW} onClick={openOnRowClick(() => router.push(`/equipment/${item._id}`))}>
-              <TableCell className="min-w-56 max-w-72 whitespace-normal">
-                <div className="flex items-center gap-3">
-                  <div className="relative size-11 shrink-0 overflow-hidden rounded-lg bg-muted">
-                    <Image src={imageSrc(item.image)} alt="" fill sizes="44px" className="object-cover" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="line-clamp-2 font-medium leading-snug">{item.name}</p>
-                    <p className="text-xs text-muted-foreground">{plural(item.bookingCount, "rental")} · {item.location.area}</p>
-                  </div>
-                </div>
-              </TableCell>
-              <TableCell className="whitespace-nowrap text-muted-foreground">{item.category}</TableCell>
-              <TableCell className="whitespace-nowrap text-right font-medium">
-                {taka(item.rentalPrice)} <span className="text-xs text-muted-foreground">{perUnit(item.rentalType)}</span>
-              </TableCell>
-              <TableCell className="text-right tabular-nums">
-                {item.availableToday} <span className="text-muted-foreground">/ {item.totalQuantity}</span>
-              </TableCell>
-              <TableCell>
-                <StatusBadge tone={EQUIPMENT_STATUS[item.status].tone}>{EQUIPMENT_STATUS[item.status].label}</StatusBadge>
-                {item.status === "rejected" && item.rejectionReason && <p className="mt-1 max-w-56 text-xs text-destructive">{item.rejectionReason}</p>}
-              </TableCell>
-              <TableCell className="text-right">
-                <div className="flex justify-end gap-1">
-                  <Button asChild size="sm" variant="outline"><Link href={`/dashboard/owner/equipment/${item._id}/edit`}>Update</Link></Button>
-                  <Button asChild size="sm" variant="ghost"><Link href={`/equipment/${item._id}`}>View Details</Link></Button>
-                  <DeleteEquipment item={item} onDone={reload} />
-                </div>
-              </TableCell>
+    <div className="space-y-4">
+      <ClickHint>Click a listing to open its page.</ClickHint>
+      <TableCard>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Equipment name</TableHead>
+              <TableHead>Category</TableHead>
+              <TableHead className="text-right">Rental price</TableHead>
+              <TableHead className="text-right">Available quantity</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead className="text-right">Actions</TableHead>
+              <ChevronHead />
             </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </TableCard>
+          </TableHeader>
+          <TableBody>
+            {data.map((item) => (
+              <TableRow key={item._id} className={CLICKABLE_ROW} onClick={openOnRowClick(() => router.push(`/equipment/${item._id}`))}>
+                <TableCell className="min-w-56 max-w-72 whitespace-normal">
+                  <div className="flex items-center gap-3">
+                    <div className="relative size-11 shrink-0 overflow-hidden rounded-lg bg-muted">
+                      <Image src={imageSrc(item.image)} alt="" fill sizes="44px" className="object-cover" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="line-clamp-2 font-medium leading-snug">{item.name}</p>
+                      <p className="text-xs text-muted-foreground">{plural(item.bookingCount, "rental")} · {item.location.area}</p>
+                    </div>
+                  </div>
+                </TableCell>
+                <TableCell className="whitespace-nowrap text-muted-foreground">{item.category}</TableCell>
+                <TableCell className="whitespace-nowrap text-right font-medium">
+                  {taka(item.rentalPrice)} <span className="text-xs text-muted-foreground">{perUnit(item.rentalType)}</span>
+                </TableCell>
+                <TableCell className="text-right tabular-nums">
+                  {item.availableToday} <span className="text-muted-foreground">/ {item.totalQuantity}</span>
+                </TableCell>
+                <TableCell>
+                  <StatusBadge tone={EQUIPMENT_STATUS[item.status].tone}>{EQUIPMENT_STATUS[item.status].label}</StatusBadge>
+                  {item.status === "rejected" && item.rejectionReason && <p className="mt-1 max-w-56 text-xs text-destructive">{item.rejectionReason}</p>}
+                </TableCell>
+                <TableCell className="text-right">
+                  <div className="flex justify-end gap-1">
+                    <Button asChild size="sm" variant="outline"><Link href={`/dashboard/owner/equipment/${item._id}/edit`}>Update</Link></Button>
+                    <Button asChild size="sm" variant="ghost"><Link href={`/equipment/${item._id}`}>View Details</Link></Button>
+                    <DeleteEquipment item={item} onDone={reload} />
+                  </div>
+                </TableCell>
+                <RowChevron />
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableCard>
+    </div>
   );
 }

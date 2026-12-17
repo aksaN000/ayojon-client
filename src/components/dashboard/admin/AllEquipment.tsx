@@ -20,7 +20,7 @@ import { imageSrc } from "@/lib/images";
 import type { Equipment, Paginated } from "@/lib/types";
 import { sendJson } from "@/lib/use-api";
 import { useApiData } from "@/lib/use-api-data";
-import { CLICKABLE_ROW, openOnRowClick } from "../RentalDetails";
+import { ChevronHead, ClickHint, CLICKABLE_ROW, openOnRowClick, RowChevron } from "../clickable";
 import { DeleteEquipment, EQUIPMENT_STATUS } from "../owner/MyEquipment";
 import { StatusBadge, TableCard } from "../ui";
 
@@ -104,6 +104,7 @@ export default function AllEquipment() {
         <p className="rounded-2xl border border-dashed p-10 text-center text-muted-foreground">No equipment here.</p>
       ) : (
         <>
+          <ClickHint>Click a listing to open its page.</ClickHint>
           <TableCard>
             <Table>
               <TableHeader>
@@ -114,6 +115,7 @@ export default function AllEquipment() {
                   <TableHead className="text-right">Quantity</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead className="text-right">Actions</TableHead>
+                  <ChevronHead />
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -150,6 +152,7 @@ export default function AllEquipment() {
                         <DeleteEquipment item={item} onDone={reload} />
                       </div>
                     </TableCell>
+                    <RowChevron />
                   </TableRow>
                 ))}
               </TableBody>
