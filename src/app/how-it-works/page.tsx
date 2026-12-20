@@ -2,6 +2,7 @@ import { BadgeCheck, Ban, CalendarCheck2, Camera, CreditCard, EyeOff, KeyRound, 
 import type { Metadata } from "next";
 import { Reveal } from "@/components/motion/Reveal";
 import PageHeader from "@/components/PageHeader";
+import { getSite } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "How it works",
@@ -52,7 +53,7 @@ const SAFETY = [
   {
     icon: EyeOff,
     title: "Codes only the renter sees",
-    text: "Each rental gets a random 6-digit pickup code and return code. Only the renter can see them; they are never shown to owners or admins, except on sample bookings in this demo.",
+    text: "Each rental gets a random 6-digit pickup code and return code. Only the renter can see them; they are never shown to owners or admins.",
   },
   {
     icon: LockKeyhole,
@@ -77,7 +78,8 @@ const POLICIES = [
   { name: "Strict", text: "50% of the rental refunded up to 7 days before, no rental refund after that." },
 ];
 
-export default function HowItWorksPage() {
+export default async function HowItWorksPage() {
+  const demo = (await getSite()).mode === "demo";
   return (
     <>
       <PageHeader
@@ -96,7 +98,7 @@ export default function HowItWorksPage() {
           <h2 className="text-2xl font-bold">Keeping both sides safe</h2>
           <p className="mt-2 text-muted-foreground">How the codes, photos and payments protect renters and owners.</p>
           <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {SAFETY.map(({ icon: Icon, title, text }) => (
+            {SAFETY.map(({ icon: Icon, title, text: base }) => ({ Icon, title, text: demo && title === "Codes only the renter sees" ? base.replace(/\.$/, ", except on sample bookings in this demo.") : base })).map(({ Icon, title, text }) => (
               <div key={title} className="rounded-[1.4rem] border bg-card p-6">
                 <span className="flex size-10 items-center justify-center rounded-xl bg-turmeric/20 dark:text-turmeric">
                   <Icon className="size-5" />

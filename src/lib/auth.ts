@@ -4,10 +4,12 @@ import { APIError, createAuthMiddleware } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
 import { jwt } from "better-auth/plugins";
 import { MongoClient, ObjectId } from "mongodb";
+import { DEMO_ACCOUNTS } from "./auth-errors";
 
 const client = new MongoClient(process.env.MONGODB_URI ?? "mongodb://127.0.0.1:27017");
 const db = client.db(process.env.DB_NAME ?? "ayojon");
 const siteUrl = process.env.BETTER_AUTH_URL ?? "http://localhost:3000";
+const DEMO_EMAILS: string[] = Object.values(DEMO_ACCOUNTS).map((account) => account.email);
 
 export function connectAuthDb() {
   return client.connect();
@@ -61,10 +63,14 @@ export const auth = betterAuth({
       create: {
         before: async (session) => {
           const user = ObjectId.isValid(session.userId)
-            ? await db.collection("user").findOne({ _id: new ObjectId(session.userId) }, { projection: { disabled: 1 } })
+            ? await db.collection("user").findOne({ _id: new ObjectId(session.userId) }, { projection: { disabled: 1, email: 1 } })
             : null;
           if (user?.disabled) {
             throw new APIError("FORBIDDEN", { message: "Your account has been suspended. Contact support for help." });
+          }
+          if (DEMO_EMAILS.includes(String(user?.email ?? "").toLowerCase())) {
+            const mode = await db.collection<{ _id: string; mode: string }>("meta").findOne({ _id: "site-mode" });
+            if (mode?.mode === "live") throw new APIError("FORBIDDEN", { message: "Demo accounts are closed now that Ayojon is live. Create your own account to continue." });
           }
         },
       },

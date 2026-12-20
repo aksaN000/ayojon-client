@@ -17,10 +17,12 @@ import { loginSchema } from "@/lib/schemas";
 import { clearApiToken } from "@/lib/use-api";
 import { withWelcome } from "@/lib/welcome";
 import GoogleButton from "./GoogleButton";
+import { useSite } from "@/components/SiteContext";
 
 type Values = z.infer<typeof loginSchema>;
 
 export default function LoginForm() {
+  const site = useSite();
   const redirect = useSearchParams().get("redirect");
   const destination = redirect?.startsWith("/") && !redirect.startsWith("//") && !redirect.startsWith("/\\") ? redirect : "/";
   const [demoLoading, setDemoLoading] = useState<string | null>(null);
@@ -66,6 +68,7 @@ export default function LoginForm() {
         <GoogleButton callbackURL={destination} />
       </div>
 
+      {site.mode === "demo" && (
       <div className="rounded-2xl border border-dashed bg-muted/50 p-4">
         <p className="text-sm font-medium">Just looking around? Use a demo account</p>
         <p className="mt-1 text-xs text-muted-foreground">Demo data resets every night at 2 am Dhaka time.</p>
@@ -78,6 +81,7 @@ export default function LoginForm() {
           </Button>
         </div>
       </div>
+      )}
 
       <p className="text-center text-sm text-muted-foreground">
         New to Ayojon?{" "}

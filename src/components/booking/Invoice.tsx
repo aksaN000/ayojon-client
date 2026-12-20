@@ -10,6 +10,7 @@ import { formatDateTime, formatDay, perUnit, plural, rentalDates, rentalLength, 
 import type { Booking, PaymentStatus } from "@/lib/types";
 import { authedFetch } from "@/lib/use-api";
 import { cn } from "@/lib/utils";
+import { useSite } from "@/components/SiteContext";
 
 type InvoiceData = {
   number: string;
@@ -45,6 +46,7 @@ function depositNote(data: InvoiceData) {
 }
 
 export default function Invoice({ id }: { id: string }) {
+  const site = useSite();
   const [data, setData] = useState<InvoiceData | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -202,7 +204,7 @@ export default function Invoice({ id }: { id: string }) {
 
         <footer className="mt-8 flex flex-col gap-1 border-t border-[#e7e6e1] pt-6 text-xs text-[#8a8f98] sm:flex-row sm:justify-between">
           <p>Thank you for renting with Ayojon. Booking ID {booking._id}</p>
-          <p>Stripe test mode: no real money moved.</p>
+          {site.testPayments && <p>Stripe test mode: no real money moved.</p>}
         </footer>
       </article>
     </div>

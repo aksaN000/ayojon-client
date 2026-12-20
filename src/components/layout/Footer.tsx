@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import Garland from "./Garland";
 import { LogoMark } from "./Logo";
 import { FacebookLogo, GitHubLogo, LinkedInLogo, XLogo } from "./SocialIcons";
+import { getSite, siteNote } from "@/lib/site";
 
 const COLUMNS = [
   {
@@ -34,7 +35,8 @@ const SOCIALS = [
   { href: "https://github.com/aksaN000", label: "GitHub", Icon: GitHubLogo },
 ];
 
-export default function Footer() {
+export default async function Footer() {
+  const note = siteNote(await getSite());
   return (
     <footer className="mt-28 px-2 pb-2 sm:px-4 sm:pb-4 print:hidden">
       <div className="relative isolate mx-auto max-w-none overflow-hidden rounded-[2rem] bg-[#121418] text-white/70 dark:ring-1 dark:ring-white/10">
@@ -130,7 +132,7 @@ export default function Footer() {
         <div className="border-t border-white/10">
           <div className="mx-auto flex max-w-7xl 2xl:max-w-[88rem] 3xl:max-w-[104rem] flex-col gap-2 px-4 py-5 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <p>&copy; {new Date().getFullYear()} Ayojon. Made in Dhaka.</p>
-            <p>Listings, owners and reviews are sample data. Payments run in Stripe test mode, so no real money moves.</p>
+            {note && <p>{note}</p>}
           </div>
         </div>
       </div>

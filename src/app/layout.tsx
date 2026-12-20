@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import HideOnDashboard from "@/components/layout/HideOnDashboard";
 import Navbar from "@/components/layout/Navbar";
 import Providers from "@/components/Providers";
+import { getSite } from "@/lib/site";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"] });
@@ -17,11 +18,12 @@ export const metadata: Metadata = {
     "Rent event gear, generators, cameras, tools, vehicles, medical equipment and more from verified owners in Bangladesh, by the hour, day, week or month. Live stock, fixed prices and refundable deposits.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const site = await getSite();
   return (
     <html lang="en" suppressHydrationWarning className={`${bricolage.variable} ${instrument.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <Providers>
+        <Providers site={site}>
           <Navbar />
           <main className="flex-1">{children}</main>
           <HideOnDashboard>

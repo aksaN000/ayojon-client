@@ -19,6 +19,7 @@ import { MAX_HOURS } from "@/lib/types";
 import type { EquipmentDetails, Quote } from "@/lib/types";
 import { authedFetch, sendJson } from "@/lib/use-api";
 import { cn } from "@/lib/utils";
+import { useSite } from "@/components/SiteContext";
 
 const PHONE = /^(?:\+?88)?01[3-9]\d{8}$/;
 
@@ -59,6 +60,7 @@ function Line({ label, value, muted }: { label: string; value: string; muted?: b
 }
 
 export default function BookingDialog({ item }: { item: EquipmentDetails }) {
+  const site = useSite();
   const [open, setOpen] = useState(false);
   const [quote, setQuote] = useState<Quote | null>(null);
   const [quoting, setQuoting] = useState(false);
@@ -300,11 +302,13 @@ export default function BookingDialog({ item }: { item: EquipmentDetails }) {
               {redirecting ? <Loader2 className="animate-spin" /> : <CreditCard />}
               {redirecting ? "Opening secure payment..." : quote ? `Confirm and pay ${taka(quote.price.total)}` : "Confirm booking"}
             </Button>
+            {site.testPayments && (
             <p className="mt-2 text-center text-xs text-muted-foreground">
               Payments are processed by Stripe in test mode, so no real money moves. Use card <span className="font-medium text-foreground">4242 4242 4242 4242</span>, any
               future expiry date such as <span className="font-medium text-foreground">12/34</span> and any 3-digit CVC such as{" "}
               <span className="font-medium text-foreground">123</span>.
             </p>
+            )}
           </div>
         </form>
       </DialogContent>

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Reveal } from "@/components/motion/Reveal";
 import PageHeader from "@/components/PageHeader";
+import { getSite, siteNote } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -15,7 +16,8 @@ const VALUES = [
   { icon: HeartHandshake, title: "Trust you can check", text: "Verified owners, reviews only from completed rentals, and payments that go through the platform." },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const note = siteNote(await getSite());
   return (
     <>
       <PageHeader
@@ -58,9 +60,7 @@ export default function AboutPage() {
           ))}
         </div>
 
-        <p className="mt-12 rounded-2xl border border-dashed p-5 text-sm text-muted-foreground">
-          Ayojon is a portfolio project. Listings, owners and reviews are sample data, and payments run in Stripe test mode, so no real money moves.
-        </p>
+        {note && <p className="mt-12 rounded-2xl border border-dashed p-5 text-sm text-muted-foreground">{note}</p>}
       </div>
     </>
   );
