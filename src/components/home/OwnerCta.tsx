@@ -14,7 +14,7 @@ const PERKS = [
 export default function OwnerCta() {
   return (
     <section className="mx-auto max-w-7xl 2xl:max-w-[88rem] 3xl:max-w-[104rem] px-4 pt-28 sm:px-6">
-      <Reveal className="grid overflow-hidden rounded-[1.8rem] border bg-card lg:grid-cols-2">
+      <Reveal className="grid grid-cols-1 overflow-hidden rounded-[1.8rem] border bg-card lg:grid-cols-2">
         <div className="relative min-h-64 bg-muted">
           <Image src="/images/owners.jpg" alt="Event equipment stacked in a storeroom between jobs" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         </div>

@@ -27,7 +27,7 @@ function RequestCard({ request, onDone }: { request: Request; onDone: () => void
     }
   };
   return (
-    <div className="grid gap-5 rounded-2xl border bg-card p-5 md:grid-cols-[260px_1fr]">
+    <div className="grid grid-cols-1 gap-5 rounded-2xl border bg-card p-5 md:grid-cols-[260px_1fr]">
       <a href={request.ownerVerification.documentUrl} target="_blank" rel="noreferrer" className="relative block aspect-[4/3] overflow-hidden rounded-xl border bg-muted">
         <Image src={request.ownerVerification.documentUrl} alt={`Document from ${request.name}`} fill unoptimized sizes="260px" className="object-cover" />
       </a>

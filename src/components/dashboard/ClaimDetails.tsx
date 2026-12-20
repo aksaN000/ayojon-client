@@ -42,7 +42,7 @@ export default function ClaimDetails({ booking, className }: { booking: Booking;
         </p>
         <p className="mt-1 text-muted-foreground">&ldquo;{claim.reason}&rdquo;</p>
       </div>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <PhotoRow
           title="Before: at handover"
           photos={booking.handover?.photos ?? []}

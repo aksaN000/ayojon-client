@@ -87,7 +87,7 @@ export default async function EquipmentPage({ params }: PageProps<"/equipment/[i
         </p>
       )}
 
-      <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_380px]">
+      <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_380px]">
         <div className="min-w-0">
           <div className="rounded-[1.8rem] border bg-card p-2">
             <div className="relative aspect-[16/10] overflow-hidden rounded-[1.4rem] bg-muted">
@@ -124,7 +124,7 @@ export default async function EquipmentPage({ params }: PageProps<"/equipment/[i
             </span>
           </div>
 
-          <div className="mt-8 grid gap-3 sm:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
             <Info icon={Tag} label="Rental price" value={`${taka(item.rentalPrice)} per ${RENTAL_UNIT[item.rentalType]}`} />
             <Info icon={CalendarClock} label="Rental type" value={RENTAL_LABEL[item.rentalType]} />
             <Info icon={Box} label="Available quantity" value={`${item.availableToday} free today, ${item.totalQuantity} in total`} />
@@ -136,7 +136,7 @@ export default async function EquipmentPage({ params }: PageProps<"/equipment/[i
           <section className="mt-10">
             <h2 className="text-2xl font-bold">About this equipment</h2>
             <p className="mt-3 whitespace-pre-line leading-relaxed text-muted-foreground">{item.description}</p>
-            <ul className="mt-5 grid gap-2 text-sm sm:grid-cols-2">
+            <ul className="mt-5 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
               <li className="flex items-center gap-2 rounded-xl bg-muted p-3">
                 <Truck className="size-4" />{" "}
                 {item.deliveryFee > 0 ? `Delivery and pickup for ${taka(item.deliveryFee)}` : "Self pickup only"}
@@ -159,7 +159,7 @@ export default async function EquipmentPage({ params }: PageProps<"/equipment/[i
             </ul>
           </section>
 
-          <section className="mt-10 grid gap-6 md:grid-cols-2">
+          <section className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
             <div className="rounded-[1.4rem] border bg-card p-5">
               <h2 className="text-lg font-bold">Rental terms and conditions</h2>
               <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{item.terms}</p>

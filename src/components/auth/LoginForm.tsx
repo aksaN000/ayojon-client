@@ -72,7 +72,7 @@ export default function LoginForm() {
       <div className="rounded-2xl border border-dashed bg-muted/50 p-4">
         <p className="text-sm font-medium">Just looking around? Use a demo account</p>
         <p className="mt-1 text-xs text-muted-foreground">Demo data resets every night at 2 am Dhaka time.</p>
-        <div className="mt-3 grid gap-2 sm:grid-cols-2">
+        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
           <Button variant="secondary" disabled={demoLoading !== null} onClick={() => loginAsDemo("customer")}>
             <UserRound /> {demoLoading === "customer" ? "Opening..." : DEMO_ACCOUNTS.customer.label}
           </Button>

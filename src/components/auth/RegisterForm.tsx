@@ -56,7 +56,7 @@ export default function RegisterForm() {
             render={({ field }) => (
               <Field>
                 <FieldLabel>Account type</FieldLabel>
-                <div className="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Account type">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Account type">
                   {TYPES.map(({ value, title, text, icon: Icon }) => (
                     <button
                       key={value}

@@ -37,7 +37,7 @@ export default function WhyChooseUs() {
         highlight="Ayojon"
         description="Most equipment in Bangladesh is still rented by phone with a cash advance and no written terms. Here is what changes."
       />
-      <div className="mt-12 grid gap-4 lg:grid-cols-[0.85fr_1.15fr]">
+      <div className="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-[0.85fr_1.15fr]">
         <Reveal className="rounded-[1.6rem] border border-dashed bg-muted/40 p-6 sm:p-8">
           <p className="text-sm font-semibold text-muted-foreground">Renting the usual way</p>
           <ul className="mt-6 space-y-5">
@@ -56,7 +56,7 @@ export default function WhyChooseUs() {
           <p className="relative flex items-center gap-2 text-sm font-semibold text-turmeric">
             <Check className="size-4" /> Renting on Ayojon
           </p>
-          <div className="relative mt-6 grid gap-6 sm:grid-cols-2">
+          <div className="relative mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
             {POINTS.map(({ icon: Icon, title, text }) => (
               <div key={title}>
                 <Icon className="size-6 text-turmeric" />

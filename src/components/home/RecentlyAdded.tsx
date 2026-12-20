@@ -15,7 +15,7 @@ export default async function RecentlyAdded() {
   return (
     <section className="mx-auto max-w-7xl 2xl:max-w-[88rem] 3xl:max-w-[104rem] px-4 pt-28 sm:px-6">
       <SectionHeading title="Just listed" highlight="for rent" description="The newest equipment approved by our team." />
-      <Stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <Stagger className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((item) => (
           <StaggerItem key={item._id} className="h-full">
             <Link href={`/equipment/${item._id}`} className="group flex h-full flex-col rounded-[1.4rem] border bg-card p-2 transition hover:border-turmeric/60">

@@ -22,7 +22,7 @@ export default function CreditsPage() {
         {PHOTO_CREDITS.length === 0 ? (
           <p className="rounded-2xl border border-dashed p-10 text-center text-muted-foreground">Photo credits will appear here.</p>
         ) : (
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {PHOTO_CREDITS.map((credit) => (
               <li key={credit.path} className="flex min-w-0 gap-4 rounded-[1.2rem] border bg-card p-3">
                 <div className="relative size-20 shrink-0 overflow-hidden rounded-xl bg-muted">

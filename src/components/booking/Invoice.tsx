@@ -111,7 +111,7 @@ export default function Invoice({ id }: { id: string }) {
           </div>
         </header>
 
-        <section className="grid gap-6 border-b border-[#e7e6e1] py-8 text-sm sm:grid-cols-3">
+        <section className="grid grid-cols-1 gap-6 border-b border-[#e7e6e1] py-8 text-sm sm:grid-cols-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-[#8a8f98]">Billed to</p>
             <p className="mt-2 font-semibold">{booking.customer.name}</p>
@@ -189,7 +189,7 @@ export default function Invoice({ id }: { id: string }) {
           </div>
         </section>
 
-        <section className="grid gap-6 rounded-2xl bg-[#f6f5f1] p-5 text-sm sm:grid-cols-2 print:bg-[#f6f5f1]">
+        <section className="grid grid-cols-1 gap-6 rounded-2xl bg-[#f6f5f1] p-5 text-sm sm:grid-cols-2 print:bg-[#f6f5f1]">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-[#8a8f98]">Payment</p>
             <p className="mt-2">Card, processed by Stripe</p>

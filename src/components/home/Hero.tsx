@@ -98,7 +98,7 @@ export default function Hero({ stats, showcase }: { stats: Stats; showcase: Equi
           <motion.form
             {...fade(0.3)}
             onSubmit={submit}
-            className="mx-auto mt-9 grid max-w-3xl gap-1 rounded-2xl bg-white p-1.5 text-left text-[#16181d] shadow-[0_30px_80px_-20px_rgba(255,179,26,0.35)] sm:grid-cols-[1.5fr_1fr_auto]"
+            className="mx-auto mt-9 grid grid-cols-1 max-w-3xl gap-1 rounded-2xl bg-white p-1.5 text-left text-[#16181d] shadow-[0_30px_80px_-20px_rgba(255,179,26,0.35)] sm:grid-cols-[1.5fr_1fr_auto]"
           >
             <label className="flex flex-col rounded-xl px-4 py-2 transition focus-within:bg-[#f3f3ef] hover:bg-[#f3f3ef]">
               <span className="text-xs font-semibold">What do you want to rent?</span>

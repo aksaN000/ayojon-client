@@ -53,7 +53,7 @@ export default function ReviewsSection({ reviews, average, total }: { reviews: R
         {reviews.length > PREVIEW && <AllReviews reviews={reviews} filtered={filtered} counts={counts} filter={filter} setFilter={setFilter} />}
       </div>
 
-      <div className="mt-5 grid gap-5 rounded-[1.4rem] border bg-card p-5 sm:grid-cols-[auto_1fr] sm:items-center">
+      <div className="mt-5 grid grid-cols-1 gap-5 rounded-[1.4rem] border bg-card p-5 sm:grid-cols-[auto_1fr] sm:items-center">
         <div className="text-center sm:pr-4">
           <p className="font-heading text-4xl font-bold">{average.toFixed(1)}</p>
           <Stars value={average} className="mt-1 justify-center" />

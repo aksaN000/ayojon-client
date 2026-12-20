@@ -145,7 +145,7 @@ export default function BookingDialog({ item }: { item: EquipmentDetails }) {
           </DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={form.handleSubmit(onSubmit, () => toast.error("Please fix the highlighted fields"))} noValidate className="grid gap-6 md:grid-cols-[auto_1fr]">
+        <form onSubmit={form.handleSubmit(onSubmit, () => toast.error("Please fix the highlighted fields"))} noValidate className="grid grid-cols-1 gap-6 md:grid-cols-[auto_1fr]">
           <div className="space-y-2">
             <Controller
               control={form.control}

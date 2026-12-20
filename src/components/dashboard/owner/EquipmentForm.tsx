@@ -192,7 +192,7 @@ export default function EquipmentForm({
           <FieldGroup>
             <TextField control={control} name="name" label="Equipment name" placeholder="e.g. Silent diesel generator 20 kVA" />
             <TextField control={control} name="description" label="Description" multiline placeholder="What it is, what it is good for, what is included" description="At least 30 characters" />
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {select("category", "Category", categoryOptions, "Choose a category")}
               {select("condition", "Equipment condition", asOptions(CONDITIONS))}
               <TextField control={control} name="brand" label="Brand" placeholder="e.g. Cummins" />
@@ -216,7 +216,7 @@ export default function EquipmentForm({
         <FieldSet>
           <FieldLegend className="mb-5 font-heading font-semibold data-[variant=legend]:text-xl">Location and pricing</FieldLegend>
           <FieldGroup>
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <TextField control={control} name="area" label="Area" placeholder="e.g. Mirpur 10" />
               {select("district", "District", asOptions(DISTRICTS))}
               <TextField control={control} name="rentalPrice" label="Rental price (৳)" type="number" min={1} />
@@ -234,7 +234,7 @@ export default function EquipmentForm({
         <FieldSet>
           <FieldLegend className="mb-5 font-heading font-semibold data-[variant=legend]:text-xl">Service, terms and policy</FieldLegend>
           <FieldGroup>
-            <div className="grid gap-6 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               {select("serviceKind", "Setup or operator", [
                 { value: "none", label: "Not offered" },
                 { value: "setup", label: "Setup crew" },

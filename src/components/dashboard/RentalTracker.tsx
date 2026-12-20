@@ -182,7 +182,7 @@ export default function ActiveRentals({
           <Radio className="size-3.5 text-success" /> Live, updates every 30 seconds
         </span>
       </div>
-      <div className="grid gap-4 lg:grid-cols-2 3xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 3xl:grid-cols-3">
         {shown.map((booking) => {
           const t = trackerFor(booking, viewer);
           const other = viewer === "owner" ? `for ${booking.customer.name}` : `from ${booking.owner.name}`;

@@ -64,7 +64,7 @@ export default async function Footer() {
             </div>
           </div>
 
-          <div className="grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
+          <div className="grid grid-cols-1 gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
             <div>
               <Link href="/" className="flex items-center gap-2 text-white">
                 <LogoMark />

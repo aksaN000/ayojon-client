@@ -109,7 +109,7 @@ export default function ProfileView() {
   if (!profile) return <Skeleton className="h-96 w-full rounded-2xl" />;
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[340px_1fr]">
+    <div className="grid grid-cols-1 gap-6 xl:grid-cols-[340px_1fr]">
       <aside className="h-fit rounded-2xl border bg-card p-6 text-center">
         <Avatar className="mx-auto size-24 border-4 border-secondary">
           {profile.image && <AvatarImage src={profile.image} alt={profile.name} />}
@@ -136,7 +136,7 @@ export default function ProfileView() {
           </p>
           <form onSubmit={form.handleSubmit(save, () => toast.error("Please fix the highlighted fields"))} noValidate className="mt-6">
             <FieldGroup>
-              <div className="grid gap-6 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 <TextField control={form.control} name="name" label="Name" autoComplete="name" />
                 <TextField control={form.control} name="phone" label="Phone number" placeholder="01712345678" autoComplete="tel" />
               </div>

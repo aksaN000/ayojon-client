@@ -89,7 +89,7 @@ export default async function HowItWorksPage() {
         description="Most equipment in Bangladesh is still rented through phone calls and a 50% cash advance. Ayojon replaces that with live stock, fixed rental prices, card payments, and pickup and return codes backed by photos."
       />
       <div className="mx-auto max-w-7xl 2xl:max-w-[88rem] 3xl:max-w-[104rem] px-4 pt-14 sm:px-6">
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <Steps title="For renters" items={CUSTOMER} />
           <Steps title="For owners" items={OWNER} id="owners" />
         </div>
@@ -97,7 +97,7 @@ export default async function HowItWorksPage() {
         <section className="mt-16">
           <h2 className="text-2xl font-bold">Keeping both sides safe</h2>
           <p className="mt-2 text-muted-foreground">How the codes, photos and payments protect renters and owners.</p>
-          <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
             {SAFETY.map(({ icon: Icon, title, text: base }) => ({ Icon, title, text: demo && title === "Codes only the renter sees" ? base.replace(/\.$/, ", except on sample bookings in this demo.") : base })).map(({ Icon, title, text }) => (
               <div key={title} className="rounded-[1.4rem] border bg-card p-6">
                 <span className="flex size-10 items-center justify-center rounded-xl bg-turmeric/20 dark:text-turmeric">
@@ -113,7 +113,7 @@ export default async function HowItWorksPage() {
         <section className="mt-16">
           <h2 className="text-2xl font-bold">Cancellation policies</h2>
           <p className="mt-2 text-muted-foreground">Every owner picks one of three policies, shown on the listing before you rent.</p>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
             {POLICIES.map(({ name, text }) => (
               <div key={name} className="rounded-[1.4rem] border bg-card p-6">
                 <span className="rounded-full bg-turmeric/20 px-3 py-1 text-sm font-semibold">{name}</span>

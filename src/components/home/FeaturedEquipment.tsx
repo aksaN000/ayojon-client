@@ -22,7 +22,7 @@ export default async function FeaturedEquipment() {
       {!items ? (
         <p className="mt-12 rounded-2xl border border-dashed p-10 text-center text-muted-foreground">Equipment could not be loaded right now. Please refresh in a moment.</p>
       ) : (
-        <Stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <Stagger className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item, i) => (
             <StaggerItem key={item._id} className="h-full">
               <EquipmentCard item={item} priority={i < 3} />

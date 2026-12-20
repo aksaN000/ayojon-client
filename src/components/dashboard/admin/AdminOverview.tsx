@@ -39,7 +39,7 @@ export default function AdminOverview() {
   if (error) return <p className="rounded-2xl border border-dashed p-8 text-center text-muted-foreground">{error}</p>;
   if (!data) {
     return (
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-32 rounded-2xl" />)}
       </div>
     );
@@ -60,7 +60,7 @@ export default function AdminOverview() {
         <StatCard icon={CheckCircle2} label="Completed rentals" value={String(totals.completedRentals)} hint="Returned, with the deposit settled" href="/dashboard/admin/rentals?status=completed" />
         <StatCard icon={Wallet} label="Total revenue" value={taka(totals.revenue)} hint="Payments received minus refunds" href="/dashboard/admin/rentals" />
       </div>
-      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         <ChartCard title="Monthly bookings" description="By rental start month. Winter is wedding season.">
           <MonthlyBookingsChart data={data.monthly} />
         </ChartCard>

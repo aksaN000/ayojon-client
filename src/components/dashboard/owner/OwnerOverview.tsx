@@ -38,7 +38,7 @@ export default function OwnerOverview() {
   if (error) return <p className="rounded-2xl border border-dashed p-8 text-center text-muted-foreground">{error}</p>;
   if (!data) {
     return (
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-32 rounded-2xl" />)}
       </div>
     );
@@ -58,7 +58,7 @@ export default function OwnerOverview() {
         <StatCard icon={CalendarClock} label="Handovers this week" value={String(totals.upcomingHandovers)} hint="Confirmed rentals starting in the next 7 days" href="/dashboard/owner/rentals" />
         <StatCard icon={Gauge} label="Average utilisation" value={`${totals.averageUtilisation}%`} hint="Share of your stock rented over the last 30 days" href="/dashboard/owner/equipment" />
       </div>
-      <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.4fr_1fr]">
         <ChartCard title="Monthly earnings" description={best && best.earnings > 0 ? `Best month: ${new Date(`${best.month}-01`).toLocaleString("en-GB", { month: "long" })} with ${taka(best.earnings)}` : "Payments received each month"}>
           <MoneyAreaChart data={data.monthly} dataKey="earnings" label="Earnings" />
         </ChartCard>

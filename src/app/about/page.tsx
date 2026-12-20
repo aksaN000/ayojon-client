@@ -27,7 +27,7 @@ export default async function AboutPage() {
         description="Ayojon (আয়োজন) means the arrangements made for an occasion. We built it so that anyone in Bangladesh can rent the equipment they need for exactly as long as they need it."
       />
       <div className="mx-auto max-w-7xl 2xl:max-w-[88rem] 3xl:max-w-[104rem] px-4 pt-14 sm:px-6">
-        <div className="grid items-center gap-10 lg:grid-cols-2">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[1.6rem] bg-muted">
             <Image src="/images/about.jpg" alt="A crew building a large bamboo and thatch pandal for an event" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
           </div>
@@ -48,7 +48,7 @@ export default async function AboutPage() {
           </div>
         </div>
 
-        <div className="mt-16 grid gap-4 md:grid-cols-3">
+        <div className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-3">
           {VALUES.map(({ icon: Icon, title, text }, i) => (
             <Reveal key={title} delay={i * 0.08} className="h-full rounded-[1.4rem] border bg-card p-6">
               <span className="flex size-11 items-center justify-center rounded-xl bg-turmeric/20 dark:text-turmeric">

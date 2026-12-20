@@ -129,7 +129,7 @@ function Details({ booking, viewer }: { booking: Booking; viewer: Viewer }) {
         </Section>
 
         <Section title="People">
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {viewer !== "customer" && <Person role="Renter" name={booking.customer.name} email={booking.customer.email} showEmail={viewer === "admin"} />}
             {viewer !== "owner" && <Person role="Owner" name={booking.owner.name} email={booking.owner.email} showEmail={viewer === "admin"} />}
           </div>
@@ -174,7 +174,7 @@ function Details({ booking, viewer }: { booking: Booking; viewer: Viewer }) {
         ) : (
           (booking.handover || booking.returned) && (
             <Section title="Condition photos">
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {booking.handover && <PhotoRow title="At handover" photos={booking.handover.photos} note={booking.handover.note || undefined} />}
                 {booking.returned && <PhotoRow title="At return" photos={booking.returned.photos} note={booking.returned.note || undefined} />}
               </div>
