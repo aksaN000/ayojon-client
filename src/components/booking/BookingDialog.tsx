@@ -160,7 +160,7 @@ export default function BookingDialog({ item }: { item: EquipmentDetails }) {
                         form.setValue("startDate", key, { shouldValidate: true });
                         form.setValue("endDate", key, { shouldValidate: true });
                       }}
-                      disabled={{ before: fromKey(todayKey()) }}
+                      disabled={[{ before: fromKey(todayKey()) }, { after: fromKey(addDaysKey(todayKey(), 365)) }]}
                       className="rounded-xl border"
                     />
                   ) : (
@@ -171,7 +171,7 @@ export default function BookingDialog({ item }: { item: EquipmentDetails }) {
                         form.setValue("startDate", next?.from ? dateKey(next.from) : "", { shouldValidate: true });
                         form.setValue("endDate", next?.to ? dateKey(next.to) : next?.from ? dateKey(next.from) : "", { shouldValidate: true });
                       }}
-                      disabled={{ before: fromKey(todayKey()) }}
+                      disabled={[{ before: fromKey(todayKey()) }, { after: fromKey(addDaysKey(todayKey(), 365)) }]}
                       className="rounded-xl border"
                     />
                   )}

@@ -43,6 +43,26 @@ export default function PaymentResult({ sessionId }: { sessionId: string | null 
     );
   }
 
+  if (booking.status === "cancelled") {
+    return (
+      <div className="text-center">
+        <XCircle className="mx-auto size-16 text-destructive" />
+        <h1 className="mt-6 text-3xl font-bold">These dates are no longer available</h1>
+        <p className="mx-auto mt-3 max-w-lg text-muted-foreground">
+          Your payment came through after the item was booked by someone else or taken off Ayojon, so the booking was not made. We refunded the full {taka(booking.price.total)} to your card. Banks usually show it within 5 to 10 working days.
+        </p>
+        <div className="mt-8 flex justify-center gap-3">
+          <Button asChild>
+            <Link href="/equipment">Find other equipment</Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link href="/dashboard/rentals">My rentals</Link>
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
   const { price } = booking;
   return (
     <div>
