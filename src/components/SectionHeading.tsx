@@ -1,12 +1,7 @@
 import { cn } from "@/lib/utils";
 
 export function Highlight({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="relative whitespace-nowrap dark:text-turmeric">
-      <span aria-hidden="true" className="absolute inset-x-[-0.12em] bottom-[0.08em] -z-10 h-[0.34em] -skew-x-6 rounded-sm bg-turmeric/80 dark:bottom-[0.02em] dark:h-[0.12em] dark:bg-turmeric/70" />
-      {children}
-    </span>
-  );
+  return <span className="text-muted-foreground">{children}</span>;
 }
 
 export default function SectionHeading({
