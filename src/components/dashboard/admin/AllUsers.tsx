@@ -49,7 +49,7 @@ export default function AllUsers() {
   if (query) params.set("search", query);
   if (role !== "all") params.set("role", role);
   sortParams(sort, params);
-  const { data, error, reload } = useApiData<Paginated<AdminUser>>(`/admin/users?${params}`);
+  const { data, error, reload, pending } = useApiData<Paginated<AdminUser>>(`/admin/users?${params}`);
   const [openId, setOpenId] = useState<string | null>(null);
 
   const exportCsv = async () => {
@@ -107,7 +107,7 @@ export default function AllUsers() {
         <>
           <ClickHint>Click a user to see their account, listings and rental history.</ClickHint>
           <TableSummary page={data.page} limit={15} total={data.total} noun="people" onExport={exportCsv} />
-          <TableCard>
+          <TableCard className={pending ? "opacity-60 transition-opacity" : "transition-opacity"}>
             <Table>
               <TableHeader>
                 <TableRow>

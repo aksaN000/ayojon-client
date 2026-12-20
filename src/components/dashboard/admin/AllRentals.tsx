@@ -43,7 +43,7 @@ export default function AllRentals() {
   if (status !== "all") qs.set("status", status);
   if (query) qs.set("search", query);
   sortParams(sort, qs);
-  const { data, error, reload } = useApiData<Paginated<Booking>>(`/admin/rentals?${qs}`);
+  const { data, error, reload, pending } = useApiData<Paginated<Booking>>(`/admin/rentals?${qs}`);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = data?.items.find((b) => b._id === selectedId) ?? null;
 
@@ -95,7 +95,7 @@ export default function AllRentals() {
         <>
           <ClickHint>Click a rental to see its details, progress and invoice.</ClickHint>
           <TableSummary page={data.page} limit={15} total={data.total} noun="rentals" onExport={exportCsv} />
-          <TableCard>
+          <TableCard className={pending ? "opacity-60 transition-opacity" : "transition-opacity"}>
             <Table>
               <TableHeader>
                 <TableRow>

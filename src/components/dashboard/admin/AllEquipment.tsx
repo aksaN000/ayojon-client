@@ -70,7 +70,7 @@ export default function AllEquipment() {
   if (status !== "all") qs.set("status", status);
   if (query) qs.set("search", query);
   sortParams(sort, qs);
-  const { data, error, reload } = useApiData<Paginated<Equipment>>(`/admin/equipment?${qs}`);
+  const { data, error, reload, pending } = useApiData<Paginated<Equipment>>(`/admin/equipment?${qs}`);
 
   const exportCsv = async () => {
     const filters = new URLSearchParams(qs);
@@ -121,7 +121,7 @@ export default function AllEquipment() {
         <>
           <ClickHint>Click a listing to open its page.</ClickHint>
           <TableSummary page={data.page} limit={12} total={data.total} noun="listings" onExport={exportCsv} />
-          <TableCard>
+          <TableCard className={pending ? "opacity-60 transition-opacity" : "transition-opacity"}>
             <Table>
               <TableHeader>
                 <TableRow>

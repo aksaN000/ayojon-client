@@ -38,7 +38,7 @@ export default function MyRentals() {
   const [page, setPage] = useState(1);
   const { sort, toggle } = useSort(() => setPage(1));
   const qs = sortParams(sort, new URLSearchParams({ page: String(page), limit: "10" }));
-  const { data, error, reload } = useApiData<Paginated<Booking>>(`/bookings/mine?${qs}`);
+  const { data, error, reload, pending } = useApiData<Paginated<Booking>>(`/bookings/mine?${qs}`);
   const exportCsv = async () => {
     const rows = await fetchAllPages<Booking>(`/bookings/mine?${sortParams(sort, new URLSearchParams())}`, 50);
     downloadCsv(
@@ -96,7 +96,7 @@ export default function MyRentals() {
       <ClickHint>Click a rental to see its details, live progress and invoice.</ClickHint>
       <TableSummary page={data.page} limit={10} total={data.total} noun="rentals" onExport={exportCsv} />
       {!sort && <p className="-mt-2 text-xs text-muted-foreground">Rentals that need you come first. Click a column to sort by it instead.</p>}
-      <TableCard>
+      <TableCard className={pending ? "opacity-60 transition-opacity" : "transition-opacity"}>
         <Table>
           <TableHeader>
             <TableRow>
