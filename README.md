@@ -79,7 +79,7 @@ If no category fits, the owner can name a new one in the form. The name is match
 
 ### Demo data and the nightly reset
 
-Listings, owners, rentals and reviews are sample data, marked as such on each listing. In the sample data, a varied set of listings with the clearest photos is given the most rentals and the newest dates, so the home page shows a good spread. The ranking code itself is unchanged: "Most rented this season" always sorts by real rental counts, and "Just listed" by the date a listing was added, so with real use the sections fill with real data. Every night at 2 am Dhaka time the sample data is rebuilt around the current date, so there are always upcoming rentals, rentals out now and a year of history, and anything the demo accounts changed is reset. At every reset the admin has work waiting:
+While the site is in demo mode, listings, owners, rentals and reviews are sample data, marked as such on each listing. In the sample data, a varied set of listings with the clearest photos is given the most rentals and the newest dates, so the home page shows a good spread. The ranking code itself is unchanged: "Most rented this season" always sorts by real rental counts, and "Just listed" by the date a listing was added, so with real use the sections fill with real data. Every night at 2 am Dhaka time the sample data is rebuilt around the current date, so there are always upcoming rentals, rentals out now and a year of history, and anything the demo accounts changed is reset. At every reset the admin has work waiting:
 
 - Owner Verification: BuildEasy Tools (sample trade licence) and Green Field Agro Hire (sample NID).
 - All Equipment: three pending listings (motorised treadmill, 43 inch LED TV, plate compactor) and one rejected listing (business laptop).
@@ -102,6 +102,9 @@ The demo renter also has a ৳300 damage claim waiting on the deg cooking pots, 
 - **Cancellation policies.** Flexible, moderate or strict, with the refund calculated automatically.
 - **Invoices.** Every paid rental has an invoice with its own number, the line items, the deposit, the Stripe payment reference, any refunds and the net amount paid. The renter, the owner and admins can open it, and it prints cleanly to one A4 page or saves as a PDF from the browser.
 - **Clickable dashboards.** Rental rows open a details panel, user rows open the account with its history, listing rows open the listing, and overview cards link to the page behind each number.
+- **Overviews that say what to do next.** Every role has an overview with a 7 day, 30 day, 90 day or 12 month view: key numbers with the change against the period before, a sparkline and a note on how each is worked out, a "needs your attention" list (claims to answer, returns due, listings to review and so on) and a recent activity feed. The sidebar is grouped, shows the same counts as badges, and Ctrl K jumps to any page.
+- **Tables built for work.** Users, equipment and rental tables sort by any main column on the server, say "Showing 1 to 15 of 270", and export the whole filtered list as CSV.
+- **Demo or live with one switch.** The admin overview moves the site between demo and live. Live hides every sample listing and review, closes the demo accounts, drops the sample and test notes from the site, and counts only real records in admin numbers. Switching back brings the samples back exactly as they were.
 - **Reviews only from completed rentals**, so every review comes from a real booking. Each listing shows a rating summary with a star breakdown and the latest three reviews (a swipeable row on phones), with a "Show all" window that filters by stars, so long review lists never push the rest of the page down.
 - **Search, filters, sorting and pagination** on All Equipment, all done on the server: search by name or location, filter by category, district, rental type, price range and availability. Long category lists on the home page and in the filters can be searched and scrolled.
 - **Responsive from phones to very wide screens.** Content widens in steps (1280, 1408 and 1664 px) on large monitors, while the hero, page headers and footer span the full width; dashboards always use the full width.
@@ -111,7 +114,7 @@ The demo renter also has a ৳300 damage claim waiting on the deg cooking pots, 
 
 - Public: Home, All Equipment, How it works, About, Photo credits, Login, Register
 - Private: Equipment details with booking, payment success, invoice
-- Customer dashboard: My Rentals, Favorites, Profile
+- Customer dashboard: Overview, My Rentals, Favorites, Profile
 - Owner dashboard: Overview, Add Equipment, My Equipment, My Equipment Rental, My Profile
 - Admin dashboard: Overview, All Users, All Equipment, All Rentals, Owner Verification, Disputes, My Profile
 
