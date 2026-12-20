@@ -115,7 +115,7 @@ export default function DashboardShell({
     .filter((href) => pathname === href || pathname.startsWith(`${href}/`))
     .sort((a, b) => b.length - a.length)[0];
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const { data: insights } = useApiData<{ attention: { count: number; href: string }[] }>(`/insights?range=7d&at=${encodeURIComponent(pathname)}`);
+  const { data: insights } = useApiData<{ attention: { count: number; href: string }[] }>("/insights?range=7d");
   const badges = new Map<string, number>();
   for (const item of insights?.attention ?? []) {
     const href = item.href.split("?")[0];
