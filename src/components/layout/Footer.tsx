@@ -14,6 +14,7 @@ const COLUMNS = [
       { href: "/equipment?category=Power+%26+Generators", label: "Generators" },
       { href: "/how-it-works", label: "How it works" },
       { href: "/credits", label: "Photo credits" },
+      { href: "/terms", label: "Terms and privacy" },
     ],
   },
   {
