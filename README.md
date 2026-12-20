@@ -183,6 +183,10 @@ The site signs people in with Better Auth and hands the browser a short-lived JW
 | `sonner` | Toast messages |
 | `tailwindcss`, `@tailwindcss/turbopack`, `typescript`, `eslint`, `babel-plugin-react-compiler`, `tsx` | Build, styling and tooling |
 
+## Tests
+
+`npm test` runs the unit tests in `tests/` with Node's built-in test runner: taka formatting, booking date arithmetic, rental summaries, payment badges, category search, the demo and live site notes and the account rules. CI runs them, along with the typecheck and lint, on every push. The double-booking test lives in the [server repository](https://github.com/aksaN000/ayojon-server).
+
 ## Running locally
 
 1. Start the API from the `ayojon-server` repository.
