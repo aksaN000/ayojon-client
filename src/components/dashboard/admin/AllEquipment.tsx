@@ -23,6 +23,7 @@ import { useApiData } from "@/lib/use-api-data";
 import { ChevronHead, ClickHint, CLICKABLE_ROW, openOnRowClick, RowChevron } from "../clickable";
 import { DeleteEquipment, EQUIPMENT_STATUS } from "../owner/MyEquipment";
 import { StatusBadge, TableCard } from "../ui";
+import { downloadCsv, fetchAllPages, SortHead, sortParams, TableSummary, useSort } from "../table-tools";
 
 function RejectDialog({ item, onDone }: { item: Equipment; onDone: () => void }) {
   const [open, setOpen] = useState(false);
@@ -62,12 +63,26 @@ export default function AllEquipment() {
   const params = useSearchParams();
   const status = ["pending", "approved", "rejected"].find((s) => s === params.get("status")) ?? "all";
   const [page, setPage] = useState(1);
+  const { sort, toggle } = useSort(() => setPage(1));
   const [search, setSearch] = useState("");
   const [query, setQuery] = useState("");
   const qs = new URLSearchParams({ page: String(page), limit: "12" });
   if (status !== "all") qs.set("status", status);
   if (query) qs.set("search", query);
+  sortParams(sort, qs);
   const { data, error, reload } = useApiData<Paginated<Equipment>>(`/admin/equipment?${qs}`);
+
+  const exportCsv = async () => {
+    const filters = new URLSearchParams(qs);
+    filters.delete("page");
+    filters.delete("limit");
+    const rows = await fetchAllPages<Equipment>(`/admin/equipment?${filters}`, 100);
+    downloadCsv(
+      `ayojon-equipment-${new Date().toISOString().slice(0, 10)}.csv`,
+      ["Equipment", "Category", "Owner", "Area", "District", "Price (BDT)", "Per", "Quantity", "Status", "Listed on"],
+      rows.map((e) => [e.name, e.category, e.owner.name, e.location.area, e.location.district, e.rentalPrice, e.rentalType, e.totalQuantity, e.status, e.createdAt.slice(0, 10)]),
+    );
+  };
 
   const setStatus = async (item: Equipment, next: "approved" | "pending") => {
     try {
@@ -105,15 +120,16 @@ export default function AllEquipment() {
       ) : (
         <>
           <ClickHint>Click a listing to open its page.</ClickHint>
+          <TableSummary page={data.page} limit={12} total={data.total} noun="listings" onExport={exportCsv} />
           <TableCard>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Equipment</TableHead>
-                  <TableHead>Owner</TableHead>
-                  <TableHead className="text-right">Price</TableHead>
-                  <TableHead className="text-right">Quantity</TableHead>
-                  <TableHead>Status</TableHead>
+                  <SortHead label="Equipment" column="name" sort={sort} onSort={toggle} />
+                  <SortHead label="Owner" column="owner" sort={sort} onSort={toggle} />
+                  <SortHead label="Price" column="price" sort={sort} onSort={toggle} first="desc" className="text-right" />
+                  <SortHead label="Quantity" column="quantity" sort={sort} onSort={toggle} first="desc" className="text-right" />
+                  <SortHead label="Status" column="status" sort={sort} onSort={toggle} />
                   <TableHead className="text-right">Actions</TableHead>
                   <ChevronHead />
                 </TableRow>

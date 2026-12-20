@@ -19,6 +19,7 @@ import { initials } from "@/lib/utils";
 import { ChevronHead, ClickHint, CLICKABLE_ROW, openOnRowClick, RowChevron } from "../clickable";
 import { StatusBadge, TableCard } from "../ui";
 import UserDetails from "./UserDetails";
+import { downloadCsv, fetchAllPages, SortHead, sortParams, TableSummary, useSort } from "../table-tools";
 
 type AdminUser = {
   _id: string;
@@ -40,14 +41,28 @@ const ROLES: { value: Role; label: string }[] = [
 export default function AllUsers() {
   const { data: session } = useSession();
   const [page, setPage] = useState(1);
+  const { sort, toggle } = useSort(() => setPage(1));
   const [search, setSearch] = useState("");
   const [query, setQuery] = useState("");
   const [role, setRole] = useState("all");
   const params = new URLSearchParams({ page: String(page), limit: "15" });
   if (query) params.set("search", query);
   if (role !== "all") params.set("role", role);
+  sortParams(sort, params);
   const { data, error, reload } = useApiData<Paginated<AdminUser>>(`/admin/users?${params}`);
   const [openId, setOpenId] = useState<string | null>(null);
+
+  const exportCsv = async () => {
+    const filters = new URLSearchParams(params);
+    filters.delete("page");
+    filters.delete("limit");
+    const rows = await fetchAllPages<AdminUser>(`/admin/users?${filters}`, 100);
+    downloadCsv(
+      `ayojon-people-${new Date().toISOString().slice(0, 10)}.csv`,
+      ["Name", "Email", "Role", "Owner verification", "Status", "Registered"],
+      rows.map((u) => [u.name, u.email, u.role, u.role === "owner" ? (u.ownerVerification?.status ?? "none") : "", u.disabled ? "Suspended" : "Active", u.createdAt.slice(0, 10)]),
+    );
+  };
 
   const act = async (path: string, body: unknown) => {
     try {
@@ -91,14 +106,15 @@ export default function AllUsers() {
       ) : (
         <>
           <ClickHint>Click a user to see their account, listings and rental history.</ClickHint>
+          <TableSummary page={data.page} limit={15} total={data.total} noun="people" onExport={exportCsv} />
           <TableCard>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Email</TableHead>
-                  <TableHead>Role</TableHead>
-                  <TableHead>Registered</TableHead>
+                  <SortHead label="Name" column="name" sort={sort} onSort={toggle} />
+                  <SortHead label="Email" column="email" sort={sort} onSort={toggle} />
+                  <SortHead label="Role" column="role" sort={sort} onSort={toggle} />
+                  <SortHead label="Registered" column="createdAt" sort={sort} onSort={toggle} first="desc" />
                   <TableHead>Status</TableHead>
                   <TableHead className="text-right">Manage</TableHead>
                   <ChevronHead />

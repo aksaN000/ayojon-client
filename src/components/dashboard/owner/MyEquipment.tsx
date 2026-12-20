@@ -26,6 +26,7 @@ import { sendJson } from "@/lib/use-api";
 import { useApiData } from "@/lib/use-api-data";
 import { ChevronHead, ClickHint, CLICKABLE_ROW, openOnRowClick, RowChevron } from "../clickable";
 import { EmptyState, StatusBadge, TableCard } from "../ui";
+import { downloadCsv, SortHead, sortRows, TableSummary, useSort } from "../table-tools";
 
 export const EQUIPMENT_STATUS = {
   pending: { label: "Pending", tone: "warning" },
@@ -65,6 +66,7 @@ export function DeleteEquipment({ item, onDone }: { item: Equipment; onDone: () 
 export default function MyEquipment() {
   const { data, error, reload } = useApiData<Equipment[]>("/equipment/mine");
   const router = useRouter();
+  const { sort, toggle } = useSort();
 
   if (error) return <p className="rounded-2xl border border-dashed p-8 text-center text-muted-foreground">{error}</p>;
   if (!data) return <Skeleton className="h-96 w-full rounded-2xl" />;
@@ -79,21 +81,36 @@ export default function MyEquipment() {
   return (
     <div className="space-y-4">
       <ClickHint>Click a listing to open its page.</ClickHint>
+      <TableSummary
+        page={1}
+        limit={data.length}
+        total={data.length}
+        noun="listings"
+        onExport={() =>
+          downloadCsv(
+            `ayojon-my-equipment-${new Date().toISOString().slice(0, 10)}.csv`,
+            ["Equipment", "Category", "Price (BDT)", "Per", "Free today", "Total quantity", "Status", "Listed on"],
+            data.map((e) => [e.name, e.category, e.rentalPrice, e.rentalType, e.availableToday, e.totalQuantity, e.status, e.createdAt.slice(0, 10)]),
+          )
+        }
+      />
       <TableCard>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Equipment name</TableHead>
-              <TableHead>Category</TableHead>
-              <TableHead className="text-right">Rental price</TableHead>
-              <TableHead className="text-right">Available quantity</TableHead>
-              <TableHead>Status</TableHead>
+              <SortHead label="Equipment name" column="name" sort={sort} onSort={toggle} />
+              <SortHead label="Category" column="category" sort={sort} onSort={toggle} />
+              <SortHead label="Rental price" column="price" sort={sort} onSort={toggle} first="desc" className="text-right" />
+              <SortHead label="Available quantity" column="available" sort={sort} onSort={toggle} first="desc" className="text-right" />
+              <SortHead label="Status" column="status" sort={sort} onSort={toggle} />
               <TableHead className="text-right">Actions</TableHead>
               <ChevronHead />
             </TableRow>
           </TableHeader>
           <TableBody>
-            {data.map((item) => (
+            {sortRows(data, sort, (item, key) =>
+              key === "price" ? item.rentalPrice : key === "available" ? (item.availableToday ?? 0) : key === "category" ? item.category : key === "status" ? item.status : item.name,
+            ).map((item) => (
               <TableRow key={item._id} className={CLICKABLE_ROW} onClick={openOnRowClick(() => router.push(`/equipment/${item._id}`))}>
                 <TableCell className="min-w-56 max-w-72 whitespace-normal">
                   <div className="flex items-center gap-3">

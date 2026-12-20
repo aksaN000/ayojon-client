@@ -27,10 +27,21 @@ import RentalDetails from "../RentalDetails";
 import ActiveRentals from "../RentalTracker";
 import { EmptyState, StatusBadge, TableCard } from "../ui";
 import ConditionDialog from "./ConditionDialog";
+import { downloadCsv, fetchAllPages, SortHead, sortParams, TableSummary, useSort } from "../table-tools";
 
 export default function OwnerRentals() {
   const [page, setPage] = useState(1);
-  const { data, error, reload } = useApiData<Paginated<Booking>>(`/bookings/owner?page=${page}&limit=10`);
+  const { sort, toggle } = useSort(() => setPage(1));
+  const qs = sortParams(sort, new URLSearchParams({ page: String(page), limit: "10" }));
+  const { data, error, reload } = useApiData<Paginated<Booking>>(`/bookings/owner?${qs}`);
+  const exportCsv = async () => {
+    const rows = await fetchAllPages<Booking>(`/bookings/owner?${sortParams(sort, new URLSearchParams())}`, 50);
+    downloadCsv(
+      `ayojon-my-equipment-rentals-${new Date().toISOString().slice(0, 10)}.csv`,
+      ["Booking ID", "Customer", "Equipment", "Quantity", "Start", "End", "Amount (BDT)", "Payment", "Status", "Booked on"],
+      rows.map((b) => [b._id, b.customer.name, b.equipment.name, b.quantity, b.startDate.slice(0, 10), b.endDate.slice(0, 10), b.price.total, paymentBadge(b).label, BOOKING_STATUS[b.status].label, b.createdAt.slice(0, 10)]),
+    );
+  };
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = data?.items.find((b) => b._id === selectedId) ?? null;
   useEffect(() => {
@@ -70,17 +81,19 @@ export default function OwnerRentals() {
         />
       )}
       <ClickHint>Click a rental to see its details, live progress and invoice.</ClickHint>
+      <TableSummary page={data.page} limit={10} total={data.total} noun="rentals" onExport={exportCsv} />
+      {!sort && <p className="-mt-2 text-xs text-muted-foreground">Rentals that need you come first. Click a column to sort by it instead.</p>}
       <TableCard>
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Customer</TableHead>
-              <TableHead>Equipment</TableHead>
-              <TableHead>Rental duration</TableHead>
-              <TableHead className="text-right">Quantity</TableHead>
-              <TableHead className="text-right">Booking amount</TableHead>
+              <SortHead label="Customer" column="customer" sort={sort} onSort={toggle} />
+              <SortHead label="Equipment" column="equipment" sort={sort} onSort={toggle} />
+              <SortHead label="Rental duration" column="startDate" sort={sort} onSort={toggle} first="desc" />
+              <SortHead label="Quantity" column="quantity" sort={sort} onSort={toggle} first="desc" className="text-right" />
+              <SortHead label="Booking amount" column="total" sort={sort} onSort={toggle} first="desc" className="text-right" />
               <TableHead>Payment</TableHead>
-              <TableHead>Booking</TableHead>
+              <SortHead label="Booking" column="status" sort={sort} onSort={toggle} />
               <ChevronHead />
             </TableRow>
           </TableHeader>

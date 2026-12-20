@@ -21,18 +21,20 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { BOOKING_STATUS, paymentBadge, plural, rentalDates, rentalLength, taka } from "@/lib/format";
+import { BOOKING_STATUS, paymentBadge, rentalDates, rentalLength, taka } from "@/lib/format";
 import type { Booking, BookingStatus, Paginated } from "@/lib/types";
 import { sendJson } from "@/lib/use-api";
 import { useApiData } from "@/lib/use-api-data";
 import { ChevronHead, ClickHint, CLICKABLE_ROW, openOnRowClick, RowChevron } from "../clickable";
 import RentalDetails from "../RentalDetails";
+import { downloadCsv, fetchAllPages, SortHead, sortParams, TableSummary, useSort } from "../table-tools";
 import { StatusBadge, TableCard } from "../ui";
 
 const FILTERS: BookingStatus[] = ["confirmed", "handed_over", "completed", "cancelled"];
 
 export default function AllRentals() {
   const [page, setPage] = useState(1);
+  const { sort, toggle } = useSort(() => setPage(1));
   const fromUrl = useSearchParams().get("status");
   const [status, setStatus] = useState(fromUrl && FILTERS.includes(fromUrl as BookingStatus) ? fromUrl : "all");
   const [search, setSearch] = useState("");
@@ -40,6 +42,7 @@ export default function AllRentals() {
   const qs = new URLSearchParams({ page: String(page), limit: "15" });
   if (status !== "all") qs.set("status", status);
   if (query) qs.set("search", query);
+  sortParams(sort, qs);
   const { data, error, reload } = useApiData<Paginated<Booking>>(`/admin/rentals?${qs}`);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = data?.items.find((b) => b._id === selectedId) ?? null;
@@ -52,6 +55,18 @@ export default function AllRentals() {
     } catch (e) {
       toast.error((e as Error).message);
     }
+  };
+
+  const exportCsv = async () => {
+    const filters = new URLSearchParams(qs);
+    filters.delete("page");
+    filters.delete("limit");
+    const rows = await fetchAllPages<Booking>(`/admin/rentals?${filters}`, 100);
+    downloadCsv(
+      `ayojon-rentals-${new Date().toISOString().slice(0, 10)}.csv`,
+      ["Booking ID", "Customer", "Customer email", "Owner", "Equipment", "Quantity", "Start", "End", "Amount (BDT)", "Payment", "Status", "Booked on"],
+      rows.map((b) => [b._id, b.customer.name, b.customer.email, b.owner.name, b.equipment.name, b.quantity, b.startDate.slice(0, 10), b.endDate.slice(0, 10), b.price.total, paymentBadge(b).label, BOOKING_STATUS[b.status].label, b.createdAt.slice(0, 10)]),
+    );
   };
 
   return (
@@ -79,17 +94,18 @@ export default function AllRentals() {
       ) : (
         <>
           <ClickHint>Click a rental to see its details, progress and invoice.</ClickHint>
+          <TableSummary page={data.page} limit={15} total={data.total} noun="rentals" onExport={exportCsv} />
           <TableCard>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Customer</TableHead>
-                  <TableHead>Owner</TableHead>
-                  <TableHead>Equipment</TableHead>
-                  <TableHead>Rental duration</TableHead>
-                  <TableHead className="text-right">Amount</TableHead>
+                  <SortHead label="Customer" column="customer" sort={sort} onSort={toggle} />
+                  <SortHead label="Owner" column="owner" sort={sort} onSort={toggle} />
+                  <SortHead label="Equipment" column="equipment" sort={sort} onSort={toggle} />
+                  <SortHead label="Rental duration" column="startDate" sort={sort} onSort={toggle} first="desc" />
+                  <SortHead label="Amount" column="total" sort={sort} onSort={toggle} first="desc" className="text-right" />
                   <TableHead>Payment</TableHead>
-                  <TableHead>Booking</TableHead>
+                  <SortHead label="Booking" column="status" sort={sort} onSort={toggle} />
                   <ChevronHead />
                 </TableRow>
               </TableHeader>
@@ -149,7 +165,6 @@ export default function AllRentals() {
           </TableCard>
           <Pagination page={data.page} pages={data.pages} onChange={setPage} />
           <RentalDetails booking={selected} viewer="admin" onOpenChange={(open) => !open && setSelectedId(null)} />
-          <p className="text-sm text-muted-foreground">{plural(data.total, "rental")} in total</p>
         </>
       )}
     </div>
