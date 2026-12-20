@@ -31,11 +31,14 @@ async function Results({ params }: { params: Params }) {
     return <p className="rounded-2xl border border-dashed p-10 text-center text-muted-foreground">Equipment could not be loaded. Please try again.</p>;
   }
   if (data.items.length === 0) {
+    const filtered = KEYS.some((key) => key !== "sort" && key !== "page" && params[key]);
     return (
       <div className="flex flex-col items-center rounded-2xl border border-dashed p-14 text-center">
         <PackageSearch className="size-10 text-muted-foreground" />
-        <p className="mt-4 text-lg font-medium">No equipment matches these filters</p>
-        <p className="mt-1 text-muted-foreground">Try a wider price range, another category or clear the filters.</p>
+        <p className="mt-4 text-lg font-medium">{filtered ? "No equipment matches these filters" : "No equipment is listed yet"}</p>
+        <p className="mt-1 text-muted-foreground">
+          {filtered ? "Try a wider price range, another category or clear the filters." : "Owners are adding their gear. Check back soon, or list your own."}
+        </p>
       </div>
     );
   }
