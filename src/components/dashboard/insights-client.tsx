@@ -1,7 +1,7 @@
 "use client";
 
 import { Info } from "lucide-react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { Area, AreaChart, ResponsiveContainer } from "recharts";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
@@ -40,7 +40,6 @@ export function Sparkline({ series }: { series: { t: string; v: number }[] }) {
 }
 
 export function RangeTabs() {
-  const router = useRouter();
   const pathname = usePathname();
   const range = useRange();
   return (
@@ -51,7 +50,7 @@ export function RangeTabs() {
           type="button"
           role="tab"
           aria-selected={range === value}
-          onClick={() => router.push(`${pathname}?range=${value}`, { scroll: false })}
+          onClick={() => window.history.pushState(null, "", `${pathname}?range=${value}`)}
           className={cn(
             "rounded-full px-3 py-1.5 text-sm transition-colors sm:px-3.5",
             range === value ? "bg-turmeric font-medium text-turmeric-foreground" : "text-muted-foreground hover:text-foreground",
