@@ -1,11 +1,20 @@
 "use client";
 
-import { CheckCircle2, ClipboardList, Hourglass, Package, Users, Wallet } from "lucide-react";
+import { CalendarCheck, CheckCircle2, ClipboardList, Hourglass, Package, PackagePlus, UserPlus, Users, Wallet } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { plural, taka } from "@/lib/format";
 import { useApiData } from "@/lib/use-api-data";
 import { ChartCard, DonutChart, HorizontalBars, MoneyAreaChart, MonthlyBookingsChart } from "../charts/charts";
+import InsightsPanel, { type Kpi } from "../InsightsPanel";
 import { StatCard } from "../ui";
+import SiteModeCard from "./SiteModeCard";
+
+const KPIS: Kpi[] = [
+  { key: "revenue", label: "Revenue", icon: Wallet, money: true, href: "/dashboard/admin/rentals", info: "Card payments received in the period, minus refunds made on them." },
+  { key: "bookings", label: "New bookings", icon: CalendarCheck, href: "/dashboard/admin/rentals", info: "Paid bookings made in the period, including ones cancelled later." },
+  { key: "people", label: "New people", icon: UserPlus, href: "/dashboard/admin/users", info: "Accounts created in the period, customers and owners together." },
+  { key: "listings", label: "New listings", icon: PackagePlus, href: "/dashboard/admin/equipment", info: "Equipment added in the period, whatever its review status." },
+];
 
 type AdminAnalytics = {
   totals: {
@@ -39,8 +48,11 @@ export default function AdminOverview() {
   const cancellationRate = totals.bookings ? Math.round((totals.cancelled / totals.bookings) * 100) : 0;
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    <div className="space-y-8">
+      <SiteModeCard />
+      <InsightsPanel kpis={KPIS} />
+      <h2 className="text-lg font-semibold">All time</h2>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <StatCard icon={Users} label="Total users" value={String(totals.users)} hint={`${plural(totals.customers, "customer")}, ${plural(totals.owners, "owner")}, ${plural(totals.admins, "admin")}`} href="/dashboard/admin/users" />
         <StatCard icon={Package} label="Total equipment" value={String(totals.equipment)} hint={`${totals.equipment - totals.pendingApprovals} reviewed, ${totals.pendingApprovals} waiting`} href="/dashboard/admin/equipment" />
         <StatCard icon={ClipboardList} label="Total bookings" value={String(totals.bookings)} hint={`${totals.activeRentals} active, ${cancellationRate}% cancelled`} href="/dashboard/admin/rentals" />

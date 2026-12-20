@@ -1,13 +1,21 @@
 "use client";
 
-import { CalendarClock, CheckCircle2, Gauge, Package, ShieldCheck, Wallet } from "lucide-react";
+import { CalendarCheck, CalendarClock, CalendarDays, CheckCircle2, Gauge, Package, ShieldCheck, Star, Wallet } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { taka } from "@/lib/format";
 import { useApiData } from "@/lib/use-api-data";
 import { ChartCard, MoneyAreaChart } from "../charts/charts";
+import InsightsPanel, { type Kpi } from "../InsightsPanel";
 import { StatCard } from "../ui";
+
+const KPIS: Kpi[] = [
+  { key: "earnings", label: "Earnings", icon: Wallet, money: true, href: "/dashboard/owner/rentals", info: "Card payments for your gear in the period, minus refunds. Deposits are included until they are returned." },
+  { key: "bookings", label: "New bookings", icon: CalendarCheck, href: "/dashboard/owner/rentals", info: "Paid bookings of your equipment made in the period." },
+  { key: "days", label: "Unit days rented", icon: CalendarDays, unit: "days", href: "/dashboard/owner/equipment", info: "Rental days times units, for rentals that started in the period. Two chairs for three days count as six." },
+  { key: "reviews", label: "New reviews", icon: Star, href: "/dashboard/owner/rentals", info: "Reviews customers left on your equipment in the period." },
+];
 
 type OwnerAnalytics = {
   totals: {
@@ -39,8 +47,10 @@ export default function OwnerOverview() {
   const best = data.monthly.reduce((a, b) => (b.earnings > a.earnings ? b : a), data.monthly[0]);
 
   return (
-    <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    <div className="space-y-8">
+      <InsightsPanel kpis={KPIS} />
+      <h2 className="text-lg font-semibold">All time</h2>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <StatCard icon={Package} label="Total listed equipment" value={String(totals.equipment)} hint={`${totals.approved} approved, ${totals.pending} waiting for approval`} href="/dashboard/owner/equipment" />
         <StatCard icon={CheckCircle2} label="Completed rentals" value={String(totals.completedRentals)} hint={`${totals.activeRentals} active right now`} href="/dashboard/owner/rentals" />
         <StatCard icon={Wallet} label="Total earnings" value={taka(totals.earnings)} hint="Paid rentals, minus refunds and deposits still held" href="/dashboard/owner/rentals" />
