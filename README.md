@@ -198,3 +198,9 @@ npm run dev
 ## Photo credits
 
 Equipment and page photos are openly licensed from Wikimedia Commons. Each photo's author, licence and source are listed in `public/gear/CREDITS.md`.
+
+## License
+
+Copyright (c) 2026 Aksan Gony Alif. All rights reserved.
+
+The source code is public so it can be read and reviewed. Copying, modifying, redistributing or running it, in whole or in part, needs written permission.
