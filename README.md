@@ -19,6 +19,17 @@
 | **My Rentals with the rental tracker** | **Owner dashboard** |
 | ![My Rentals page with each rental's progress and its pickup or return code](docs/screenshots/rentals.webp) | ![Owner overview with earnings, bookings, attention items and recent activity](docs/screenshots/owner.webp) |
 
+<details>
+<summary>More screenshots</summary>
+
+| Booking with a date range | How it works |
+|---|---|
+| ![Booking dialog with a calendar, quantity, delivery and setup options](docs/screenshots/booking.webp) | ![How it works page for renters and owners](docs/screenshots/how-it-works.webp) |
+| **Owner's equipment table** | **Owner's rental tracker** |
+| ![Owner's equipment table with price, stock and approval status](docs/screenshots/owner-equipment.webp) | ![Owner's rentals with handover, return and deposit steps](docs/screenshots/owner-rentals.webp) |
+
+</details>
+
 ## Why it exists
 
 Most equipment in Bangladesh, from wedding chairs and generators to cameras, mixers and power tillers, is still rented by phone. You cannot see if 200 chairs are free on your date, prices are negotiated, delivery fees are confirmed by phone, and owners usually ask for a 50% cash advance. Deposits are taken in cash with no record of the equipment's condition, so damage turns into an argument. Ayojon puts the stock, the price and the rules on the page, and settles deposits with photo evidence.
