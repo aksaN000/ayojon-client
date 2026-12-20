@@ -1,10 +1,23 @@
 # Ayojon
 
+[![CI](https://github.com/aksaN000/ayojon-client/actions/workflows/ci.yml/badge.svg)](https://github.com/aksaN000/ayojon-client/actions/workflows/ci.yml)
+
 **Ayojon** (আয়োজন, "the arrangements made for an occasion") is an equipment rental marketplace for Bangladesh. Owners list chairs, shamiana, sound, lights, generators, cameras, excavators, hospital beds, camping gear, sports kits, venues and tools across fifteen categories, rented by the hour, day, week or month. Customers see live stock for their dates, pay the full price up front with Stripe, and get a refundable deposit back after returning the gear.
 
 **Live site:** https://ayojon-rentals.vercel.app
 
 **Server repository:** https://github.com/aksaN000/ayojon-server
+
+<p align="center">
+  <img src="docs/screenshots/home.webp" width="74%" alt="Home page with search, live counts and the newest listings" />
+  <img src="docs/screenshots/phone.webp" width="22%" alt="Home page on a phone" />
+</p>
+
+| Browse with filters | A listing with live stock |
+|---|---|
+| ![All Equipment page with category, rental type and price filters](docs/screenshots/browse.webp) | ![Listing page with photos, price, stock for today and the Book Now panel](docs/screenshots/detail.webp) |
+| **My Rentals with the rental tracker** | **Owner dashboard** |
+| ![My Rentals page with each rental's progress and its pickup or return code](docs/screenshots/rentals.webp) | ![Owner overview with earnings, bookings, attention items and recent activity](docs/screenshots/owner.webp) |
 
 ## Why it exists
 
@@ -86,6 +99,23 @@ While the site is in demo mode, listings, owners, rentals and reviews are sample
 - Disputes: a disputed claim on round banquet tables (burnt tablecloths) and an overdue 20 kVA generator.
 
 The demo renter also has a ৳300 damage claim waiting on the deg cooking pots, so the accept and dispute flow can be tried from My Rentals.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  user([Browser]) --> site["Next.js site<br/>Vercel, Mumbai"]
+  site -- "Better Auth sessions<br/>and Google sign-in" --> db[("MongoDB Atlas")]
+  site -- "REST with a short-lived JWT" --> api["Express API<br/>Vercel, Mumbai"]
+  api -- "verifies the JWT with<br/>the site's public keys" --> site
+  api --> db
+  api -- "Checkout and refunds" --> stripe["Stripe"]
+  stripe -- "webhook confirms payment" --> api
+  api -- "photo uploads" --> imgbb["imgbb"]
+  cron["Vercel cron, 2 am Dhaka"] -- "booking status job" --> api
+```
+
+The site signs people in with Better Auth and hands the browser a short-lived JWT. The API checks that token against the site's public keys, so the two apps never share a secret. Bookings are reserved inside a MongoDB transaction, which is what keeps stock from being double booked.
 
 ## Key features
 
