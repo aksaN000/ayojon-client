@@ -6,7 +6,8 @@ import { jwt } from "better-auth/plugins";
 import { MongoClient, ObjectId } from "mongodb";
 import { DEMO_ACCOUNTS } from "./auth-errors";
 
-const client = new MongoClient(process.env.MONGODB_URI ?? "mongodb://127.0.0.1:27017");
+const cache = globalThis as typeof globalThis & { ayojonAuthMongo?: MongoClient };
+const client = (cache.ayojonAuthMongo ??= new MongoClient(process.env.MONGODB_URI ?? "mongodb://127.0.0.1:27017", { maxPoolSize: 5, maxIdleTimeMS: 30_000 }));
 const db = client.db(process.env.DB_NAME ?? "ayojon");
 const siteUrl = process.env.BETTER_AUTH_URL ?? "http://localhost:3000";
 const DEMO_EMAILS: string[] = Object.values(DEMO_ACCOUNTS).map((account) => account.email);
