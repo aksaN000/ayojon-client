@@ -62,8 +62,7 @@ export default function Hero({ stats, showcase }: { stats: Stats; showcase: Equi
   const reduce = useReducedMotion();
   const [query, setQuery] = useState("");
   const [district, setDistrict] = useState(ANYWHERE);
-  const fade = (delay: number) =>
-    reduce ? {} : { initial: { opacity: 0, y: 22 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] as const } };
+  const fade = (delay: number) => ({ "data-rise": "", style: { animationDelay: `${delay}s` } });
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
