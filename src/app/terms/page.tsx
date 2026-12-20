@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
+import { getSite, siteNote } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms and privacy",
@@ -42,18 +43,21 @@ const SECTIONS = [
     id: "project",
     title: "About this project",
     items: [
-      "Ayojon is a student portfolio project. Listings, owners and reviews are sample data, and payments run in Stripe test mode, so no real money moves.",
       "To ask about your data or have your account removed, contact the team through the GitHub link at the bottom of every page.",
     ],
   },
 ];
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const note = siteNote(await getSite());
+  const sections = SECTIONS.map((section) =>
+    section.id === "project" && note ? { ...section, items: [`Ayojon is a student portfolio project. ${note}`, ...section.items] } : section,
+  );
   return (
     <>
       <PageHeader crumb="Terms and privacy" title="Terms and" highlight="privacy" description="The short rules for renting and listing on Ayojon, and how your information is used." />
       <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
-        {SECTIONS.map((section) => (
+        {sections.map((section) => (
           <section key={section.id} id={section.id} className="mb-12 scroll-mt-24">
             <h2 className="text-2xl font-bold">{section.title}</h2>
             <ul className="mt-4 list-disc space-y-3 pl-5 leading-relaxed text-muted-foreground">
