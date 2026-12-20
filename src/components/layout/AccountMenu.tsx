@@ -57,12 +57,12 @@ export default function AccountMenu({ user, onLogout }: { user: User; onLogout: 
       <DropdownMenuContent align="end" className="w-72">
         <DropdownMenuLabel className="flex items-center gap-3 py-2 font-normal text-foreground">
           <UserAvatar user={user} className="size-10" />
-          <span className="min-w-0">
+          <span className="min-w-0 flex-1">
             <span className="block truncate text-sm font-semibold">{user.name}</span>
             <span className="block truncate text-xs text-muted-foreground">{user.email}</span>
-          </span>
-          <span className="ml-auto shrink-0 rounded-full bg-turmeric/15 px-2 py-0.5 text-[0.7rem] font-semibold text-amber-700 dark:text-turmeric">
-            {ROLE_LABEL[role]}
+            <span className="mt-1.5 inline-block rounded-full bg-turmeric/15 px-2 py-0.5 text-[0.7rem] font-semibold text-amber-700 dark:text-turmeric">
+              {ROLE_LABEL[role]}
+            </span>
           </span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
