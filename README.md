@@ -9,7 +9,8 @@
 **Server repository:** https://github.com/aksaN000/ayojon-server
 
 <p align="center">
-  <img src="docs/screenshots/home.webp" width="100%" alt="Home page with search, live counts and the newest listings" />
+  <img src="docs/screenshots/home.webp" width="74%" alt="Home page with search, live counts and the newest listings" />
+  <img src="docs/screenshots/phone.webp" width="22%" alt="Home page on a phone" />
 </p>
 
 | Browse with filters | A listing with live stock |
